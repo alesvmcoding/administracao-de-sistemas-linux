@@ -1,0 +1,123 @@
+
+# ==========================================
+# Documentação privada e avaliações
+# ==========================================
+
+/avaliacoes/
+/privado/
+/anotacoes-pessoais/
+**/historico-de-desempenho.md
+
+# ==========================================
+# Credenciais e informações sensíveis
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+senhas.txt
+
+# ==========================================
+# Arquivos do VirtualBox
+# ==========================================
+
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.vbox
+*.vbox-prev
+*.ova
+*.ovf
+*.sav
+*.iso
+
+Snapshots/
+VirtualBox VMs/
+
+# ==========================================
+# Arquivos temporários e backups
+# ==========================================
+
+*.tmp
+*.temp
+*.bak
+*.old
+*.swp
+*.swo
+*~
+*.log
+
+backup/
+backups/
+temp/
+tmp/
+
+# ==========================================
+# Arquivos do Windows
+# ==========================================
+
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# Arquivos do macOS
+# ==========================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ==========================================
+# Editores e IDEs
+# ==========================================
+
+.vscode/
+.idea/
+*.code-workspace
+.history/
+
+# ==========================================
+# Python e automações futuras
+# ==========================================
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# ==========================================
+# Arquivos compactados
+# ==========================================
+
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# ==========================================
+# Relatórios e arquivos locais
+# ==========================================
+
+/relatorios-privados/
+/evidencias-privadas/
+/dados-locais/

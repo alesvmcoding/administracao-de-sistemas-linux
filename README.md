@@ -1,3 +1,4 @@
+
 # Administração de Sistemas Linux
 
 ![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)
@@ -14,6 +15,23 @@ A iniciativa surgiu da necessidade de aprofundar meus conhecimentos em Linux, co
 O laboratório busca reproduzir situações encontradas em ambientes corporativos, permitindo desenvolver habilidades técnicas por meio de atividades práticas, simulações de incidentes e requisições de serviço.
 
 Mais do que reunir comandos e conteúdos teóricos, este repositório documenta minha evolução técnica, meu raciocínio durante a resolução de problemas e as competências adquiridas ao longo dos estudos.
+
+## Índice
+
+- [Objetivos](#objetivos)
+- [Ambiente de laboratório](#ambiente-de-laboratório)
+- [Metodologia de estudo](#metodologia-de-estudo)
+- [Trilha de aprendizado](#trilha-de-aprendizado)
+- [Aulas](#aulas)
+- [Laboratórios e chamados técnicos](#laboratórios-e-chamados-técnicos)
+- [Base de conhecimento](#base-de-conhecimento)
+- [Evolução técnica](#evolução-técnica)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Projeto prático final](#projeto-prático-final--servidor-linux-do-zero)
+- [Integridade documental](#integridade-documental)
+- [Perspectivas de evolução](#perspectivas-de-evolução)
+- [Referências](#referências)
+- [Autor](#autor)
 
 ## Objetivos
 
@@ -37,7 +55,9 @@ As atividades são realizadas em um ambiente virtualizado, permitindo simular ce
 | Sistema operacional | Ubuntu Server |
 | Virtualização | Oracle VirtualBox |
 | Hostname | LAB-LINUX-01 |
-| Memória RAM | Aproximadamente 3,3 GiB |
+| Processadores virtuais | 2 vCPUs |
+| Memória RAM alocada | 4 GB |
+| Memória RAM identificada | Aproximadamente 3,3 GiB |
 | Armazenamento | 40 GB |
 | Interface de rede | enp0s3 |
 | Modo de rede | NAT |
@@ -81,29 +101,86 @@ Cada etapa de estudo contempla:
 4. Simulação de chamados técnicos.
 5. Investigação e resolução dos problemas apresentados.
 6. Validação dos resultados.
-7. Avaliação de desempenho.
+7. Revisão e aprimoramento dos procedimentos.
 8. Documentação dos conhecimentos adquiridos.
 
 Os chamados simulados buscam desenvolver não apenas o conhecimento dos comandos, mas também a capacidade de interpretar sintomas, formular hipóteses, identificar causas e aplicar soluções adequadas.
 
+### Fluxo de atendimento dos chamados
+
+```mermaid
+flowchart TD
+    A["Recebimento do chamado"]
+    B["Análise da solicitação"]
+    C["Levantamento de informações"]
+    D["Diagnóstico técnico"]
+    E["Aplicação da solução"]
+    F{"Problema resolvido?"}
+    G["Validação dos resultados"]
+    H["Documentação técnica"]
+    I["Encerramento do chamado"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -->|Não| D
+    F -->|Sim| G
+    G --> H
+    H --> I
+```
+
 ## Trilha de aprendizado
+
+### Fundamentos Linux
 
 - [x] Fundamentos do Linux e terminal
 - [x] Comandos básicos do sistema operacional
+- [x] Identificação de servidores
+- [x] Análise básica de recursos computacionais
 - [x] Diagnóstico inicial de infraestrutura
 - [x] Configuração de acesso remoto via SSH
+- [x] Fundamentos de gerenciamento de pacotes
+- [x] Fundamentos de gerenciamento de serviços
+
+### Administração de sistemas
+
 - [x] Administração de usuários e grupos
 - [x] Gerenciamento de proprietários e permissões
+- [x] Controle e revogação de acessos
+- [ ] Gerenciamento de arquivos e diretórios
 - [ ] Administração de processos e sinais
-- [ ] Gerenciamento de serviços com systemd
+- [ ] Gerenciamento avançado de serviços com systemd
+- [ ] Administração de pacotes e dependências
 - [ ] Análise de logs com journald
-- [ ] Gerenciamento de pacotes
-- [ ] Automação com Bash Script
+
+### Automação
+
+- [ ] Fundamentos de Bash Script
+- [ ] Automação de tarefas administrativas
 - [ ] Agendamento de tarefas com Cron
-- [ ] Administração de discos e sistemas de arquivos
+
+### Armazenamento
+
+- [ ] Administração de discos
+- [ ] Gerenciamento de partições
+- [ ] Sistemas de arquivos
+- [ ] Montagem de dispositivos
 - [ ] Gerenciamento de volumes com LVM
-- [ ] Segurança e hardening de servidores
+
+### Segurança
+
+- [ ] Segurança de servidores Linux
+- [ ] Configuração de firewall
+- [ ] Hardening de servidores
+- [ ] Boas práticas de autenticação
+
+### Projeto integrador
+
 - [ ] Projeto final de administração Linux
+- [ ] Documentação completa da infraestrutura
+- [ ] Simulação de incidentes integrados
 
 A trilha será atualizada conforme a evolução dos estudos.
 
@@ -115,19 +192,39 @@ A trilha será atualizada conforme a evolução dos estudos.
 | 02 | [Usuários, grupos e permissões](aulas/aula-02-usuarios-grupos-permissoes.md) | Concluída |
 | 03 a 05 | [Planejamento das próximas aulas](aulas/planejamento-aulas-03-a-05.md) | Planejadas |
 
+Cada aula possui documentação própria, contemplando os conceitos estudados, comandos utilizados, atividades práticas, dificuldades encontradas e conhecimentos adquiridos.
+
 ## Laboratórios e chamados técnicos
 
 Os chamados técnicos representam cenários simulados de atendimento e administração de infraestrutura Linux.
 
-| Chamado | Descrição | Aula | Nota | Documentação |
-|---|---|---|---|---|
-| [001](chamados/chamado-001.md) | Identificação e diagnóstico Linux | 01 | N/D | Reconstruída |
-| [002](chamados/chamado-002.md) | Conectividade e SSH | 01 | N/D | Reconstruída |
-| [003](chamados/chamado-003.md) | Usuários e grupos | 02 | N/D | Parcial |
-| [004](chamados/chamado-004.md) | Proprietários e permissões | 02 | N/D | Reconstruída |
-| [005](chamados/chamado-005.md) | Revogação de acessos | 02 | N/D | Reconstruída |
-| [006](chamados/chamado-006.md) | Provisionamento de ambiente de suporte | 02 | 8,50 | Parcial |
-| [007](chamados/chamado-007.md) | Validação de permissões e revogação | 02 | 9,67 | Detalhada |
+O objetivo é aproximar o aprendizado das atividades realizadas no cotidiano de profissionais de suporte técnico e administração de sistemas.
+
+| Chamado | Descrição | Aula | Documentação |
+|---|---|---|---|
+| [001](chamados/chamado-001.md) | Identificação e diagnóstico Linux | 01 | Reconstruída |
+| [002](chamados/chamado-002.md) | Conectividade e SSH | 01 | Reconstruída |
+| [003](chamados/chamado-003.md) | Usuários e grupos | 02 | Parcial |
+| [004](chamados/chamado-004.md) | Proprietários e permissões | 02 | Reconstruída |
+| [005](chamados/chamado-005.md) | Revogação de acessos | 02 | Reconstruída |
+| [006](chamados/chamado-006.md) | Provisionamento de ambiente de suporte | 02 | Parcial |
+| [007](chamados/chamado-007.md) | Validação de permissões e revogação | 02 | Detalhada |
+
+### Estrutura da documentação dos chamados
+
+Os chamados são organizados considerando, quando disponíveis, as seguintes informações:
+
+- Contexto da solicitação.
+- Descrição do problema.
+- Requisitos técnicos.
+- Levantamento de informações.
+- Diagnóstico realizado.
+- Comandos utilizados.
+- Dificuldades encontradas.
+- Soluções aplicadas.
+- Evidências técnicas.
+- Validação dos resultados.
+- Conhecimentos adquiridos.
 
 [Consultar documentação dos chamados](chamados/README.md)
 
@@ -139,7 +236,48 @@ Além das aulas e atividades práticas, o projeto mantém uma base de conhecimen
 |---|---|
 | [Catálogo de comandos](comandos/catalogo-de-comandos.md) | Comandos Linux e suas aplicações |
 | [Troubleshooting](troubleshooting/README.md) | Procedimentos de diagnóstico e resolução de problemas |
-| [Histórico de desempenho](avaliacoes/historico-de-desempenho.md) | Registro das avaliações e evolução técnica |
+
+A base de conhecimento será ampliada conforme novos comandos, procedimentos e soluções forem utilizados durante os laboratórios.
+
+## Evolução técnica
+
+Esta seção apresenta os conhecimentos desenvolvidos ao longo do projeto e sua aplicação prática.
+
+| Área | Conhecimentos desenvolvidos |
+|---|---|
+| Fundamentos Linux | Identificação do sistema operacional, navegação e utilização do terminal |
+| Infraestrutura | Análise de memória, armazenamento e recursos computacionais |
+| Redes | Identificação de interfaces, endereçamento IP, gateway e diagnóstico de conectividade |
+| Acesso remoto | Instalação e configuração do OpenSSH e redirecionamento de portas |
+| Serviços | Consulta, inicialização e configuração básica de serviços com systemctl |
+| Pacotes | Atualização de índices, instalação de pacotes e fundamentos do APT |
+| Usuários | Criação, identificação e administração de contas |
+| Grupos | Administração de grupos principais e suplementares |
+| Permissões | Configuração e interpretação de permissões de arquivos e diretórios |
+| Segurança | Bloqueio de senhas, expiração de contas e revogação de acessos |
+| Troubleshooting | Investigação de erros de autenticação, permissões e configuração |
+| Documentação | Registro de procedimentos, soluções e evidências técnicas |
+
+### Dificuldades e aprendizados
+
+Durante as atividades práticas, foram identificadas situações que contribuíram para o aprofundamento dos conhecimentos.
+
+| Dificuldade encontrada | Aprendizado adquirido |
+|---|---|
+| Interpretação da memória RAM | Diferenciação entre memória livre e disponível |
+| Configuração de acesso remoto | Compreensão da relação entre SSH, portas e rede NAT |
+| Gerenciamento de serviços | Diferenciação entre serviços ativos e habilitados |
+| Administração de grupos | Compreensão dos parâmetros -g, -G e -aG |
+| Permissões Linux | Diferenciação entre permissões de arquivos e diretórios |
+| Falhas de acesso | Validação de proprietários, grupos e permissões |
+| Redirecionamento de conteúdo | Compreensão da relação entre privilégios e operações de escrita |
+| Caminhos de arquivos | Diferenciação entre caminhos absolutos e relativos |
+| Revogação de acessos | Diferenciação entre bloqueio de senha e expiração de conta |
+| Preservação de dados | Importância da retenção de arquivos para auditoria |
+
+O desenvolvimento dessas competências ocorre de maneira progressiva, por meio da prática, investigação de problemas e revisão dos conhecimentos.
+
+As competências apresentadas representam conteúdos estudados e praticados em laboratório, não certificações profissionais.
 
 ## Estrutura do repositório
 
@@ -150,9 +288,6 @@ administracao-de-sistemas-linux/
 │   ├── aula-01-fundamentos-linux.md
 │   ├── aula-02-usuarios-grupos-permissoes.md
 │   └── planejamento-aulas-03-a-05.md
-│
-├── avaliacoes/
-│   └── historico-de-desempenho.md
 │
 ├── chamados/
 │   ├── chamado-001.md
@@ -173,42 +308,62 @@ administracao-de-sistemas-linux/
 └── README.md
 ```
 
+### Organização dos diretórios
+
+| Diretório | Finalidade |
+|---|---|
+| `aulas/` | Documentação dos conteúdos estudados |
+| `chamados/` | Registro dos cenários técnicos e atividades práticas |
+| `comandos/` | Catálogo de comandos Linux |
+| `troubleshooting/` | Base de conhecimento para diagnóstico e resolução de problemas |
+
 ## Projeto prático final — Servidor Linux do zero
 
 O projeto final tem como objetivo consolidar os conhecimentos adquiridos ao longo da trilha de aprendizado por meio da configuração e administração de um servidor Linux.
 
 O ambiente deverá contemplar:
 
-- Instalação e configuração do sistema operacional.
-- Configuração de rede e acesso remoto.
-- Administração de usuários e grupos.
-- Controle de acesso e permissões.
-- Gerenciamento de processos e serviços.
-- Monitoramento de recursos.
-- Análise de logs.
-- Automação de tarefas administrativas.
-- Gerenciamento de armazenamento.
-- Aplicação de boas práticas de segurança.
-- Documentação da infraestrutura.
-- Simulação e resolução de incidentes.
+- [ ] Instalação e configuração do sistema operacional.
+- [ ] Configuração de rede e acesso remoto.
+- [ ] Administração de usuários e grupos.
+- [ ] Controle de acesso e permissões.
+- [ ] Gerenciamento de processos e serviços.
+- [ ] Monitoramento de recursos.
+- [ ] Análise de logs.
+- [ ] Automação de tarefas administrativas.
+- [ ] Gerenciamento de armazenamento.
+- [ ] Aplicação de boas práticas de segurança.
+- [ ] Documentação da infraestrutura.
+- [ ] Simulação e resolução de incidentes.
 
-**Status:** Em desenvolvimento.
+**Status:** Planejado.
 
 ## Integridade documental
 
-Os chamados 001 a 005 foram consolidados retrospectivamente com base nos conteúdos estudados.
+Os chamados iniciais foram consolidados retrospectivamente com base nos conteúdos estudados e nas informações disponíveis sobre os laboratórios.
 
-Os títulos e a distribuição dos cenários são reconstruções documentais, pois os enunciados originais não foram integralmente recuperados.
+Os chamados 001, 002, 004 e 005 possuem documentação reconstruída como referência técnica, pois os enunciados originais não foram integralmente recuperados.
 
-As notas não recuperadas estão identificadas como N/D.
+Os chamados 003 e 006 possuem documentação parcialmente recuperada.
 
-A partir do chamado 008, a documentação será produzida imediatamente após a conclusão de cada atividade, preservando enunciados, comandos, evidências, erros, correções e avaliações.
+O Chamado 007 possui documentação detalhada das evidências disponíveis durante sua execução.
+
+A partir do Chamado 008, a documentação será produzida imediatamente após a conclusão de cada atividade, preservando:
+
+- Enunciados.
+- Comandos executados.
+- Evidências técnicas.
+- Erros encontrados.
+- Procedimentos de diagnóstico.
+- Soluções aplicadas.
+- Validação dos resultados.
+- Conhecimentos adquiridos.
 
 Todos os cenários apresentados neste repositório são realizados em ambiente de laboratório.
 
 ## Perspectivas de evolução
 
-Este projeto representa uma etapa inicial do meu desenvolvimento profissional em infraestrutura de TI.
+Este projeto representa uma etapa do meu desenvolvimento profissional em infraestrutura de TI.
 
 Após a consolidação dos conhecimentos em administração Linux, pretendo expandir meus estudos para:
 
@@ -221,6 +376,30 @@ Após a consolidação dos conhecimentos em administração Linux, pretendo expa
 - Monitoramento e observabilidade.
 - Engenharia de confiabilidade de sistemas (SRE).
 
+### Direcionamento profissional
+
+```mermaid
+flowchart TD
+    A["Administração de Sistemas Linux"]
+    B["Redes e Infraestrutura"]
+    C["Programação e Automação"]
+    D["Computação em Nuvem"]
+    E["Containers e Orquestração"]
+    F["Infraestrutura como Código"]
+    G["CI/CD e GitOps"]
+    H["Monitoramento e Observabilidade"]
+    I["DevOps e SRE"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+```
+
 A evolução será realizada de maneira progressiva, priorizando a consolidação dos fundamentos e a aplicação prática dos conhecimentos.
 
 ## Referências
@@ -229,6 +408,7 @@ A evolução será realizada de maneira progressiva, priorizando a consolidaçã
 - [Documentação do VirtualBox](https://www.virtualbox.org/manual/)
 - [Linux Manual Pages](https://man7.org/linux/man-pages/)
 - [Roadmap DevOps](https://roadmap.sh/devops)
+- [Roadmap Linux](https://roadmap.sh/linux)
 
 ## Autor
 
@@ -236,8 +416,10 @@ A evolução será realizada de maneira progressiva, priorizando a consolidaçã
 
 Profissional de Tecnologia da Informação e estudante de Análise e Desenvolvimento de Sistemas, com experiência em suporte técnico, administração de sistemas, automação de processos e documentação técnica.
 
-[GitHub](https://github.com/alesvmcoding)
+Atualmente, direciono meus estudos para infraestrutura, administração Linux, automação e computação em nuvem, construindo uma base técnica para futura atuação em DevOps e SRE.
+
+[![GitHub](https://img.shields.io/badge/GitHub-alesvmcoding-181717?logo=github)](https://github.com/alesvmcoding)
 
 ---
 
-Projeto de aprendizado contínuo, atualizado conforme a realização de novas atividades, laboratórios e avaliações.
+Projeto de aprendizado contínuo, atualizado conforme a realização de novas atividades, laboratórios e documentação técnica.
