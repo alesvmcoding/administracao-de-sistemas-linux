@@ -1,0 +1,111 @@
+
+site_name: Administração de Sistemas Linux
+
+site_description: >-
+  Laboratório prático de administração Linux,
+  infraestrutura, segurança e automação.
+
+site_author: Alex Sandro Vieira de Melo
+
+site_url: https://alesvmcoding.github.io/administracao-de-sistemas-linux/
+
+repo_name: alesvmcoding/administracao-de-sistemas-linux
+repo_url: https://github.com/alesvmcoding/administracao-de-sistemas-linux
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: pt-BR
+
+  icon:
+    logo: material/linux
+    repo: fontawesome/brands/github
+
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Ativar tema escuro
+
+    - scheme: slate
+      primary: blue grey
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Ativar tema claro
+
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - navigation.tracking
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+
+plugins:
+  - search:
+      lang: pt
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Início: index.md
+
+  - Aulas:
+      - Fundamentos Linux: aulas/aula-01-fundamentos-linux.md
+      - Usuários, grupos e permissões: aulas/aula-02-usuarios-grupos-permissoes.md
+      - Próximas aulas: aulas/planejamento-aulas-03-a-05.md
+
+  - Chamados técnicos:
+      - Visão geral: chamados/README.md
+      - Chamado 001 - Diagnóstico Linux: chamados/chamado-001.md
+      - Chamado 002 - Conectividade e SSH: chamados/chamado-002.md
+      - Chamado 003 - Usuários e grupos: chamados/chamado-003.md
+      - Chamado 004 - Proprietários e permissões: chamados/chamado-004.md
+      - Chamado 005 - Revogação de acessos: chamados/chamado-005.md
+      - Chamado 006 - Ambiente de suporte: chamados/chamado-006.md
+      - Chamado 007 - Validação de permissões: chamados/chamado-007.md
+
+  - Base de conhecimento:
+      - Catálogo de comandos: comandos/catalogo-de-comandos.md
+      - Troubleshooting: troubleshooting/README.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/alesvmcoding
+
+  generator: false
+
+copyright: Copyright &copy; 2026 Alex Sandro Vieira de Melo

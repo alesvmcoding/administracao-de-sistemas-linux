@@ -121,3 +121,9 @@ build/
 /relatorios-privados/
 /evidencias-privadas/
 /dados-locais/
+
+
+# MkDocs
+/site/
+.cache/
+
