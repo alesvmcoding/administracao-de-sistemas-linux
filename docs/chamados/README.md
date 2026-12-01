@@ -1,6 +1,12 @@
 # Índice de chamados
 
-Os arquivos individuais abaixo são fichas de recuperação. A conversa acessível informa que os chamados anteriores não estavam integralmente disponíveis para a sessão de documentação. Não foram inventados solicitantes, enunciados, comandos executados, evidências, diagnósticos, soluções ou notas.
+
+Os chamados apresentados neste catálogo documentam cenários práticos de administração de sistemas Linux, desenvolvidos em ambiente de laboratório.
+
+Os registros foram organizados com base nas atividades realizadas, nos conhecimentos adquiridos e nas evidências técnicas disponíveis.
+
+Quando o registro original não está integralmente disponível, o cenário é identificado como reconstruído, preservando a integridade da documentação.
+
 
 | Chamado | Situação da fonte acessível |
 |---|---|
