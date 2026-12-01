@@ -1,4 +1,4 @@
-
+﻿
 # Administração de Sistemas Linux
 
 ![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)
@@ -188,9 +188,9 @@ A trilha será atualizada conforme a evolução dos estudos.
 
 | Aula | Conteúdo | Status |
 |---|---|---|
-| 01 | [Fundamentos do Linux](aulas/aula-01-fundamentos-linux.md) | Concluída |
-| 02 | [Usuários, grupos e permissões](aulas/aula-02-usuarios-grupos-permissoes.md) | Concluída |
-| 03 a 05 | [Planejamento das próximas aulas](aulas/planejamento-aulas-03-a-05.md) | Planejadas |
+| 01 | [Fundamentos do Linux](docs/aulas/aula-01-fundamentos-linux.md) | Concluída |
+| 02 | [Usuários, grupos e permissões](docs/aulas/aula-02-usuarios-grupos-permissoes.md) | Concluída |
+| 03 a 05 | [Planejamento das próximas aulas](docs/aulas/planejamento-aulas-03-a-05.md) | Planejadas |
 
 Cada aula possui documentação própria, contemplando os conceitos estudados, comandos utilizados, atividades práticas, dificuldades encontradas e conhecimentos adquiridos.
 
@@ -202,13 +202,13 @@ O objetivo é aproximar o aprendizado das atividades realizadas no cotidiano de 
 
 | Chamado | Descrição | Aula | Documentação |
 |---|---|---|---|
-| [001](chamados/chamado-001.md) | Identificação e diagnóstico Linux | 01 | Reconstruída |
-| [002](chamados/chamado-002.md) | Conectividade e SSH | 01 | Reconstruída |
-| [003](chamados/chamado-003.md) | Usuários e grupos | 02 | Parcial |
-| [004](chamados/chamado-004.md) | Proprietários e permissões | 02 | Reconstruída |
-| [005](chamados/chamado-005.md) | Revogação de acessos | 02 | Reconstruída |
-| [006](chamados/chamado-006.md) | Provisionamento de ambiente de suporte | 02 | Parcial |
-| [007](chamados/chamado-007.md) | Validação de permissões e revogação | 02 | Detalhada |
+| [001](docs/chamados/chamado-001.md) | Identificação e diagnóstico Linux | 01 | Reconstruída |
+| [002](docs/chamados/chamado-002.md) | Conectividade e SSH | 01 | Reconstruída |
+| [003](docs/chamados/chamado-003.md) | Usuários e grupos | 02 | Parcial |
+| [004](docs/chamados/chamado-004.md) | Proprietários e permissões | 02 | Reconstruída |
+| [005](docs/chamados/chamado-005.md) | Revogação de acessos | 02 | Reconstruída |
+| [006](docs/chamados/chamado-006.md) | Provisionamento de ambiente de suporte | 02 | Parcial |
+| [007](docs/chamados/chamado-007.md) | Validação de permissões e revogação | 02 | Detalhada |
 
 ### Estrutura da documentação dos chamados
 
@@ -226,7 +226,7 @@ Os chamados são organizados considerando, quando disponíveis, as seguintes inf
 - Validação dos resultados.
 - Conhecimentos adquiridos.
 
-[Consultar documentação dos chamados](chamados/README.md)
+[Consultar documentação dos chamados](docs/chamados/README.md)
 
 ## Base de conhecimento
 
@@ -234,8 +234,8 @@ Além das aulas e atividades práticas, o projeto mantém uma base de conhecimen
 
 | Material | Descrição |
 |---|---|
-| [Catálogo de comandos](comandos/catalogo-de-comandos.md) | Comandos Linux e suas aplicações |
-| [Troubleshooting](troubleshooting/README.md) | Procedimentos de diagnóstico e resolução de problemas |
+| [Catálogo de comandos](docs/comandos/catalogo-de-comandos.md) | Comandos Linux e suas aplicações |
+| [Troubleshooting](docs/troubleshooting/README.md) | Procedimentos de diagnóstico e resolução de problemas |
 
 A base de conhecimento será ampliada conforme novos comandos, procedimentos e soluções forem utilizados durante os laboratórios.
 
@@ -423,3 +423,11 @@ Atualmente, direciono meus estudos para infraestrutura, administração Linux, a
 ---
 
 Projeto de aprendizado contínuo, atualizado conforme a realização de novas atividades, laboratórios e documentação técnica.
+
+
+## Portal de documentação
+
+A documentação completa do projeto está disponível em um portal desenvolvido com MkDocs Material e hospedado no GitHub Pages.
+
+[![Acessar documentação](https://img.shields.io/badge/Acessar-Documentação-2196F3?logo=materialformkdocs&logoColor=white)](https://alesvmcoding.github.io/administracao-de-sistemas-linux/)
+
