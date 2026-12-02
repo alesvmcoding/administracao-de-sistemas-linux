@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://alesvmcoding.github.io/administracao-de-sistemas-linux/comandos/catalogo-de-comandos/">
       
       
-        <link rel="prev" href="../../chamados/chamado-007/">
+        <link rel="prev" href="../../chamados/chamado-008/">
       
       
         <link rel="next" href="../../troubleshooting/">
@@ -402,6 +402,8 @@
       
         
       
+        
+      
     
     
     
@@ -461,7 +463,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 01 — Fundamentos Linux
+    Aula 01 - Fundamentos Linux
   
 
     
@@ -489,7 +491,35 @@
   <span class="md-ellipsis">
     
   
-    Aula 02 — Usuários, grupos e permissões
+    Aula 02 - Usuários, grupos e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-03-arquivos-e-diretorios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 03 - Arquivos e diretórios
   
 
     
@@ -517,7 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Planejamento — Aulas 03 a 05
+    Planejamento das próximas aulas
   
 
     
@@ -549,6 +579,8 @@
       
         
           
+        
+      
         
       
         
@@ -633,7 +665,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 001 — Identificação e diagnóstico de servidor Linux
+    Chamado 001 - Identificação do servidor
   
 
     
@@ -661,7 +693,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 002 — Diagnóstico de conectividade e SSH
+    Chamado 002 - Conectividade e SSH
   
 
     
@@ -689,7 +721,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 003 — Provisionamento de usuários e grupos
+    Chamado 003 - Usuários e grupos
   
 
     
@@ -717,7 +749,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 004 — Configuração de proprietários e permissões
+    Chamado 004 - Proprietários e permissões
   
 
     
@@ -745,7 +777,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 005 — Revogação de acessos de usuário
+    Chamado 005 - Revogação de acessos
   
 
     
@@ -773,7 +805,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 006 — Provisionamento de ambiente de suporte
+    Chamado 006 - Provisionamento e revogação
   
 
     
@@ -801,7 +833,35 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 — Validação de permissões e revogação de acessos
+    Chamado 007 - Investigação de permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-008/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 008 - Análise de incidentes
   
 
     
@@ -1027,6 +1087,736 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gerenciamento-de-arquivos-e-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerenciamento de arquivos e diretórios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gerenciamento de arquivos e diretórios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navegação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#referências-de-caminhos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências de caminhos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listagem-de-arquivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listagem de arquivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criação-de-arquivos-e-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criação de arquivos e diretórios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cópia-de-arquivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cópia de arquivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#movimentação-e-renomeação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Movimentação e renomeação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exclusão-de-arquivos-e-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exclusão de arquivos e diretórios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pesquisa-de-arquivos-e-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa de arquivos e diretórios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pesquisa de arquivos e diretórios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        find
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-nome-e-tipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por nome e tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-proprietário-e-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por proprietário e grupo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-tamanho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por tamanho
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-data-de-modificação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por data de modificação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitação-da-profundidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitação da profundidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#locate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        locate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparação-entre-find-e-locate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparação entre find e locate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visualização-de-conteúdo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualização de conteúdo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visualização de conteúdo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#less" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        less
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#head" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        head
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pesquisa-textual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa textual
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pesquisa textual">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        grep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#principais-parâmetros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principais parâmetros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expressões-regulares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressões regulares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-múltiplos-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por múltiplos eventos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-classificação-do-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por classificação do evento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#códigos-de-saída-do-grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Códigos de saída do grep
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipes-e-redirecionamentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipes e redirecionamentos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipes e redirecionamentos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fluxos-padrão" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluxos padrão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplos-de-aplicação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplos de aplicação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escrita-e-manipulação-de-conteúdo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escrita e manipulação de conteúdo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Escrita e manipulação de conteúdo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#echo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        echo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tee
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparação-de-arquivos-e-validação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparação de arquivos e validação
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comparação de arquivos e validação">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#código-de-saída" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código de saída
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consulta-de-metadados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta de metadados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#receitas-práticas-de-administração-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receitas práticas de administração Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Receitas práticas de administração Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos de log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-vazios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos vazios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-diretórios-vazios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar diretórios vazios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-modificados-nas-últimas-24-horas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos modificados nas últimas 24 horas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-modificados-nos-últimos-30-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos modificados nos últimos 30 minutos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-de-um-proprietário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos de um proprietário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-os-últimos-registros-de-um-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consultar os últimos registros de um log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acompanhar-novos-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acompanhar novos registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contabilizar-eventos-de-erro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contabilizar eventos de erro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisar-eventos-relacionados-ao-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisar eventos relacionados ao backup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identificar-alertas-e-erros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identificar alertas e erros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gerar-relatórios-de-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerar relatórios de eventos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validar-a-quantidade-de-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validar a quantidade de registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validar-a-organização-das-evidências" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validar a organização das evidências
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparar-a-evidência-com-o-arquivo-de-origem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparar a evidência com o arquivo de origem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consulta-de-documentação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta de documentação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atalhos-úteis-do-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atalhos úteis do terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boas-práticas-na-utilização-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boas práticas na utilização de comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referências-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências práticas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#7-navegação" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1141,6 +1931,736 @@
     <span class="md-ellipsis">
       
         6. Privilégios administrativos (sudo)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gerenciamento-de-arquivos-e-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerenciamento de arquivos e diretórios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gerenciamento de arquivos e diretórios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navegação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#referências-de-caminhos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências de caminhos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listagem-de-arquivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listagem de arquivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criação-de-arquivos-e-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criação de arquivos e diretórios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cópia-de-arquivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cópia de arquivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#movimentação-e-renomeação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Movimentação e renomeação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exclusão-de-arquivos-e-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exclusão de arquivos e diretórios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pesquisa-de-arquivos-e-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa de arquivos e diretórios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pesquisa de arquivos e diretórios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        find
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-nome-e-tipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por nome e tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-proprietário-e-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por proprietário e grupo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-tamanho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por tamanho
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-data-de-modificação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por data de modificação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitação-da-profundidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitação da profundidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#locate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        locate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparação-entre-find-e-locate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparação entre find e locate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visualização-de-conteúdo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualização de conteúdo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visualização de conteúdo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#less" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        less
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#head" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        head
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pesquisa-textual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa textual
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pesquisa textual">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        grep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#principais-parâmetros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principais parâmetros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expressões-regulares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressões regulares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-múltiplos-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por múltiplos eventos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisa-por-classificação-do-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisa por classificação do evento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#códigos-de-saída-do-grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Códigos de saída do grep
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipes-e-redirecionamentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipes e redirecionamentos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipes e redirecionamentos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fluxos-padrão" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluxos padrão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplos-de-aplicação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplos de aplicação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escrita-e-manipulação-de-conteúdo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escrita e manipulação de conteúdo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Escrita e manipulação de conteúdo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#echo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        echo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tee
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparação-de-arquivos-e-validação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparação de arquivos e validação
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comparação de arquivos e validação">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#código-de-saída" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código de saída
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consulta-de-metadados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta de metadados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#receitas-práticas-de-administração-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receitas práticas de administração Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Receitas práticas de administração Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos de log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-vazios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos vazios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-diretórios-vazios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar diretórios vazios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-modificados-nas-últimas-24-horas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos modificados nas últimas 24 horas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-modificados-nos-últimos-30-minutos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos modificados nos últimos 30 minutos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localizar-arquivos-de-um-proprietário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localizar arquivos de um proprietário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-os-últimos-registros-de-um-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consultar os últimos registros de um log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acompanhar-novos-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acompanhar novos registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contabilizar-eventos-de-erro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contabilizar eventos de erro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pesquisar-eventos-relacionados-ao-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pesquisar eventos relacionados ao backup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identificar-alertas-e-erros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identificar alertas e erros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gerar-relatórios-de-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerar relatórios de eventos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validar-a-quantidade-de-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validar a quantidade de registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validar-a-organização-das-evidências" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validar a organização das evidências
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparar-a-evidência-com-o-arquivo-de-origem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparar a evidência com o arquivo de origem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consulta-de-documentação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta de documentação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atalhos-úteis-do-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atalhos úteis do terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boas-práticas-na-utilização-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boas práticas na utilização de comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referências-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências práticas
       
     </span>
   </a>
@@ -1519,6 +3039,1233 @@
 </tbody>
 </table>
 <hr />
+<h2 id="gerenciamento-de-arquivos-e-diretórios">Gerenciamento de arquivos e diretórios<a class="headerlink" href="#gerenciamento-de-arquivos-e-diretórios" title="Permanent link">&para;</a></h2>
+<h3 id="navegação">Navegação<a class="headerlink" href="#navegação" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>Exibir o diretório de trabalho atual</td>
+</tr>
+<tr>
+<td><code>cd /etc</code></td>
+<td>Acessar um caminho absoluto</td>
+</tr>
+<tr>
+<td><code>cd logs</code></td>
+<td>Acessar um caminho relativo</td>
+</tr>
+<tr>
+<td><code>cd ..</code></td>
+<td>Retornar ao diretório pai</td>
+</tr>
+<tr>
+<td><code>cd ~</code></td>
+<td>Acessar o diretório pessoal</td>
+</tr>
+<tr>
+<td><code>cd -</code></td>
+<td>Retornar ao diretório anterior</td>
+</tr>
+<tr>
+<td><code>cd /</code></td>
+<td>Acessar o diretório raiz</td>
+</tr>
+</tbody>
+</table>
+<h3 id="referências-de-caminhos">Referências de caminhos<a class="headerlink" href="#referências-de-caminhos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Referência</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Diretório raiz</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Diretório pessoal do usuário</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Diretório atual</td>
+</tr>
+<tr>
+<td><code>..</code></td>
+<td>Diretório pai</td>
+</tr>
+</tbody>
+</table>
+<h3 id="listagem-de-arquivos">Listagem de arquivos<a class="headerlink" href="#listagem-de-arquivos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls</code></td>
+<td>Listar arquivos e diretórios</td>
+</tr>
+<tr>
+<td><code>ls -l</code></td>
+<td>Exibir informações detalhadas</td>
+</tr>
+<tr>
+<td><code>ls -a</code></td>
+<td>Incluir arquivos ocultos</td>
+</tr>
+<tr>
+<td><code>ls -la</code></td>
+<td>Exibir informações detalhadas, incluindo arquivos ocultos</td>
+</tr>
+<tr>
+<td><code>ls -lh</code></td>
+<td>Exibir tamanhos em formato legível</td>
+</tr>
+<tr>
+<td><code>ls -R</code></td>
+<td>Listar diretórios recursivamente</td>
+</tr>
+<tr>
+<td><code>ls -ld diretorio</code></td>
+<td>Exibir informações do próprio diretório</td>
+</tr>
+<tr>
+<td><code>ls -lt</code></td>
+<td>Ordenar pela data de modificação</td>
+</tr>
+<tr>
+<td><code>ls -lS</code></td>
+<td>Ordenar pelo tamanho</td>
+</tr>
+<tr>
+<td><code>ls -ltr</code></td>
+<td>Ordenar pela data de modificação em ordem inversa</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>/etc
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ls<span class="w"> </span>-lh<span class="w"> </span>/var/log
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt
+</code></pre></div>
+<h3 id="criação-de-arquivos-e-diretórios">Criação de arquivos e diretórios<a class="headerlink" href="#criação-de-arquivos-e-diretórios" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mkdir diretorio</code></td>
+<td>Criar um diretório</td>
+</tr>
+<tr>
+<td><code>mkdir -p caminho/diretorio</code></td>
+<td>Criar diretórios intermediários quando necessário</td>
+</tr>
+<tr>
+<td><code>mkdir dir1 dir2 dir3</code></td>
+<td>Criar múltiplos diretórios</td>
+</tr>
+<tr>
+<td><code>touch arquivo.txt</code></td>
+<td>Criar um arquivo vazio ou atualizar timestamps</td>
+</tr>
+<tr>
+<td><code>touch arquivo1.txt arquivo2.txt</code></td>
+<td>Criar ou atualizar múltiplos arquivos</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/lab_arquivos/relatorios
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>touch<span class="w"> </span>~/lab_arquivos/relatorios/status.txt
+</code></pre></div>
+<h3 id="cópia-de-arquivos">Cópia de arquivos<a class="headerlink" href="#cópia-de-arquivos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cp origem destino</code></td>
+<td>Copiar um arquivo</td>
+</tr>
+<tr>
+<td><code>cp -r origem destino</code></td>
+<td>Copiar diretórios recursivamente</td>
+</tr>
+<tr>
+<td><code>cp -p origem destino</code></td>
+<td>Solicitar preservação de atributos</td>
+</tr>
+<tr>
+<td><code>cp -i origem destino</code></td>
+<td>Solicitar confirmação antes de sobrescrever</td>
+</tr>
+<tr>
+<td><code>cp -v origem destino</code></td>
+<td>Exibir informações da operação</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cp<span class="w"> </span>status.txt<span class="w"> </span>status.bak
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cp<span class="w"> </span>-p<span class="w"> </span>sistema.log<span class="w"> </span>sistema-original.log
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>cp<span class="w"> </span>-r<span class="w"> </span>relatorios<span class="w"> </span>backups/
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Preservação de atributos</p>
+<p>A opção -p solicita a preservação do modo, propriedade e timestamps, quando permitido.</p>
+<p>A igualdade de conteúdo e de metadados deve ser validada separadamente quando necessário.</p>
+</div>
+<h3 id="movimentação-e-renomeação">Movimentação e renomeação<a class="headerlink" href="#movimentação-e-renomeação" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mv origem destino</code></td>
+<td>Movimentar ou renomear um recurso</td>
+</tr>
+<tr>
+<td><code>mv -i origem destino</code></td>
+<td>Solicitar confirmação antes de sobrescrever</td>
+</tr>
+<tr>
+<td><code>mv -v origem destino</code></td>
+<td>Exibir informações da operação</td>
+</tr>
+<tr>
+<td><code>mv arquivo1 arquivo2 destino/</code></td>
+<td>Movimentar múltiplos arquivos</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mv<span class="w"> </span>status.txt<span class="w"> </span>status.bak
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>mv<span class="w"> </span>status.bak<span class="w"> </span>backups/
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>mv<span class="w"> </span>alertas.txt<span class="w"> </span>erros.txt<span class="w"> </span>informativos.txt<span class="w"> </span>relatorios/
+</code></pre></div>
+<h3 id="exclusão-de-arquivos-e-diretórios">Exclusão de arquivos e diretórios<a class="headerlink" href="#exclusão-de-arquivos-e-diretórios" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rm arquivo.txt</code></td>
+<td>Excluir um arquivo</td>
+</tr>
+<tr>
+<td><code>rm -i arquivo.txt</code></td>
+<td>Solicitar confirmação antes da exclusão</td>
+</tr>
+<tr>
+<td><code>rm -r diretorio</code></td>
+<td>Excluir um diretório e seu conteúdo</td>
+</tr>
+<tr>
+<td><code>rm -f arquivo.txt</code></td>
+<td>Remover sem solicitar confirmação</td>
+</tr>
+<tr>
+<td><code>rmdir diretorio</code></td>
+<td>Excluir um diretório vazio</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Operações destrutivas</p>
+<p>Antes de executar comandos de exclusão, confirme o caminho, o conteúdo e a necessidade da operação.</p>
+<p>Sempre que possível, utilize rm -i ou rmdir.</p>
+</div>
+<hr />
+<h2 id="pesquisa-de-arquivos-e-diretórios">Pesquisa de arquivos e diretórios<a class="headerlink" href="#pesquisa-de-arquivos-e-diretórios" title="Permanent link">&para;</a></h2>
+<h3 id="find">find<a class="headerlink" href="#find" title="Permanent link">&para;</a></h3>
+<p>Realiza pesquisas diretamente na estrutura do sistema de arquivos.</p>
+<p>Sintaxe:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>find<span class="w"> </span>CAMINHO<span class="w"> </span>CRITERIOS
+</code></pre></div>
+<h3 id="pesquisa-por-nome-e-tipo">Pesquisa por nome e tipo<a class="headerlink" href="#pesquisa-por-nome-e-tipo" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find . -name "arquivo.txt"</code></td>
+<td>Pesquisar pelo nome exato</td>
+</tr>
+<tr>
+<td><code>find . -iname "ARQUIVO.TXT"</code></td>
+<td>Pesquisar ignorando maiúsculas e minúsculas</td>
+</tr>
+<tr>
+<td><code>find . -type f</code></td>
+<td>Pesquisar arquivos regulares</td>
+</tr>
+<tr>
+<td><code>find . -type d</code></td>
+<td>Pesquisar diretórios</td>
+</tr>
+<tr>
+<td><code>find . -type l</code></td>
+<td>Pesquisar links simbólicos</td>
+</tr>
+<tr>
+<td><code>find . -type f -name "*.log"</code></td>
+<td>Pesquisar arquivos com extensão .log</td>
+</tr>
+<tr>
+<td><code>find . -type d -empty</code></td>
+<td>Pesquisar diretórios vazios</td>
+</tr>
+<tr>
+<td><code>find . -type f -empty</code></td>
+<td>Pesquisar arquivos vazios</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tipos-de-recursos">Tipos de recursos<a class="headerlink" href="#tipos-de-recursos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-type f</code></td>
+<td>Arquivo regular</td>
+</tr>
+<tr>
+<td><code>-type d</code></td>
+<td>Diretório</td>
+</tr>
+<tr>
+<td><code>-type l</code></td>
+<td>Link simbólico</td>
+</tr>
+<tr>
+<td><code>-type b</code></td>
+<td>Dispositivo de bloco</td>
+</tr>
+<tr>
+<td><code>-type c</code></td>
+<td>Dispositivo de caractere</td>
+</tr>
+<tr>
+<td><code>-type s</code></td>
+<td>Socket</td>
+</tr>
+<tr>
+<td><code>-type p</code></td>
+<td>Pipe nomeado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pesquisa-por-proprietário-e-grupo">Pesquisa por proprietário e grupo<a class="headerlink" href="#pesquisa-por-proprietário-e-grupo" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-user<span class="w"> </span>lab_user
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>find<span class="w"> </span>/opt<span class="w"> </span>-group<span class="w"> </span>equipe_suporte
+</code></pre></div>
+<h3 id="pesquisa-por-tamanho">Pesquisa por tamanho<a class="headerlink" href="#pesquisa-por-tamanho" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find . -type f -size +10M</code></td>
+<td>Pesquisar arquivos maiores que 10 MiB</td>
+</tr>
+<tr>
+<td><code>find . -type f -size 0c</code></td>
+<td>Pesquisar arquivos com zero bytes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pesquisa-por-data-de-modificação">Pesquisa por data de modificação<a class="headerlink" href="#pesquisa-por-data-de-modificação" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Intervalo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find . -type f -mtime 0</code></td>
+<td>Menos de 24 horas</td>
+</tr>
+<tr>
+<td><code>find . -type f -mtime -1</code></td>
+<td>Menos de 24 horas</td>
+</tr>
+<tr>
+<td><code>find . -type f -mtime 1</code></td>
+<td>Entre 24 e menos de 48 horas</td>
+</tr>
+<tr>
+<td><code>find . -type f -mtime +1</code></td>
+<td>48 horas ou mais</td>
+</tr>
+<tr>
+<td><code>find . -type f -mtime -7</code></td>
+<td>Menos de sete dias</td>
+</tr>
+<tr>
+<td><code>find . -type f -mmin -30</code></td>
+<td>Menos de 30 minutos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="limitação-da-profundidade">Limitação da profundidade<a class="headerlink" href="#limitação-da-profundidade" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> </span><span class="m">1</span><span class="w"> </span>-type<span class="w"> </span>f
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> </span><span class="m">2</span><span class="w"> </span>-type<span class="w"> </span>d
+</code></pre></div>
+<p>A opção -maxdepth limita a profundidade da pesquisa a partir do caminho informado.</p>
+<div class="admonition tip">
+<p class="admonition-title">Pesquisa por extensão</p>
+<p>Utilize -name ou -iname para pesquisar extensões.</p>
+<p>O parâmetro -type identifica o tipo do recurso.</p>
+<p>Proteja padrões como "<em>.txt" e "</em>.log" com aspas.</p>
+</div>
+<hr />
+<h3 id="locate">locate<a class="headerlink" href="#locate" title="Permanent link">&para;</a></h3>
+<p>Realiza pesquisas utilizando uma base de dados indexada de caminhos.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo apt install plocate</code></td>
+<td>Instalar o pacote plocate</td>
+</tr>
+<tr>
+<td><code>sudo updatedb</code></td>
+<td>Atualizar a base de indexação</td>
+</tr>
+<tr>
+<td><code>locate arquivo.txt</code></td>
+<td>Pesquisar caminhos correspondentes</td>
+</tr>
+<tr>
+<td><code>locate -i arquivo.txt</code></td>
+<td>Pesquisar ignorando maiúsculas e minúsculas</td>
+</tr>
+<tr>
+<td><code>command -v locate</code></td>
+<td>Verificar a disponibilidade do comando</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>updatedb
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>locate<span class="w"> </span>status.txt
+</code></pre></div>
+<h3 id="comparação-entre-find-e-locate">Comparação entre find e locate<a class="headerlink" href="#comparação-entre-find-e-locate" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>find</th>
+<th>locate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pesquisa direta</td>
+<td>Sim</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Utiliza base indexada</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Arquivos recém-criados</td>
+<td>Localiza diretamente</td>
+<td>Depende da atualização do índice</td>
+</tr>
+<tr>
+<td>Pesquisa por tamanho</td>
+<td>Sim</td>
+<td>Não diretamente</td>
+</tr>
+<tr>
+<td>Pesquisa por proprietário</td>
+<td>Sim</td>
+<td>Não diretamente</td>
+</tr>
+<tr>
+<td>Pesquisa por data</td>
+<td>Sim</td>
+<td>Não diretamente</td>
+</tr>
+<tr>
+<td>Velocidade</td>
+<td>Variável</td>
+<td>Geralmente elevada</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Limitações da pesquisa indexada</p>
+<p>Um arquivo pode existir no sistema e ainda não estar presente na base de indexação.</p>
+<p>Também podem existir caminhos indexados que já não correspondem a arquivos existentes.</p>
+<p>As pesquisas estão sujeitas às permissões e configurações do ambiente.</p>
+</div>
+<hr />
+<h2 id="visualização-de-conteúdo">Visualização de conteúdo<a class="headerlink" href="#visualização-de-conteúdo" title="Permanent link">&para;</a></h2>
+<h3 id="cat">cat<a class="headerlink" href="#cat" title="Permanent link">&para;</a></h3>
+<p>Exibe ou concatena o conteúdo de arquivos.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cat<span class="w"> </span>arquivo.txt
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>cat<span class="w"> </span>arquivo1.txt<span class="w"> </span>arquivo2.txt
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cat arquivo.txt</code></td>
+<td>Exibir conteúdo</td>
+</tr>
+<tr>
+<td><code>cat -n arquivo.txt</code></td>
+<td>Exibir conteúdo com numeração de linhas</td>
+</tr>
+<tr>
+<td><code>cat arquivo1.txt arquivo2.txt</code></td>
+<td>Exibir o conteúdo de múltiplos arquivos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="less">less<a class="headerlink" href="#less" title="Permanent link">&para;</a></h3>
+<p>Permite visualizar arquivos de maneira paginada.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>less<span class="w"> </span>/var/log/syslog
+</code></pre></div>
+<p>O arquivo informado precisa existir no ambiente.</p>
+<table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espaço</td>
+<td>Avançar uma página</td>
+</tr>
+<tr>
+<td>b</td>
+<td>Retornar uma página</td>
+</tr>
+<tr>
+<td>/</td>
+<td>Pesquisar conteúdo</td>
+</tr>
+<tr>
+<td>n</td>
+<td>Avançar para a próxima ocorrência</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Retornar à ocorrência anterior</td>
+</tr>
+<tr>
+<td>g</td>
+<td>Ir ao início</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Ir ao final</td>
+</tr>
+<tr>
+<td>q</td>
+<td>Sair</td>
+</tr>
+</tbody>
+</table>
+<h3 id="head">head<a class="headerlink" href="#head" title="Permanent link">&para;</a></h3>
+<p>Exibe as primeiras linhas de um arquivo.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>head arquivo.txt</code></td>
+<td>Exibir as primeiras dez linhas</td>
+</tr>
+<tr>
+<td><code>head -n 3 arquivo.txt</code></td>
+<td>Exibir as primeiras três linhas</td>
+</tr>
+<tr>
+<td><code>head -n 20 arquivo.txt</code></td>
+<td>Exibir as primeiras vinte linhas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tail">tail<a class="headerlink" href="#tail" title="Permanent link">&para;</a></h3>
+<p>Exibe as últimas linhas de um arquivo.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tail arquivo.txt</code></td>
+<td>Exibir as últimas dez linhas</td>
+</tr>
+<tr>
+<td><code>tail -n 5 arquivo.txt</code></td>
+<td>Exibir as últimas cinco linhas</td>
+</tr>
+<tr>
+<td><code>tail -n 20 arquivo.txt</code></td>
+<td>Exibir as últimas vinte linhas</td>
+</tr>
+<tr>
+<td><code>tail -f arquivo.log</code></td>
+<td>Acompanhar novos registros adicionados ao arquivo</td>
+</tr>
+</tbody>
+</table>
+<p>Para interromper o acompanhamento contínuo, utilize Ctrl+C.</p>
+<h3 id="wc">wc<a class="headerlink" href="#wc" title="Permanent link">&para;</a></h3>
+<p>Contabiliza informações relacionadas ao conteúdo de arquivos.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wc arquivo.txt</code></td>
+<td>Exibir quantidade de linhas, palavras e bytes</td>
+</tr>
+<tr>
+<td><code>wc -l arquivo.txt</code></td>
+<td>Contar caracteres de nova linha</td>
+</tr>
+<tr>
+<td><code>wc -w arquivo.txt</code></td>
+<td>Contar palavras</td>
+</tr>
+<tr>
+<td><code>wc -c arquivo.txt</code></td>
+<td>Contar bytes</td>
+</tr>
+<tr>
+<td><code>wc -m arquivo.txt</code></td>
+<td>Contar caracteres</td>
+</tr>
+<tr>
+<td><code>wc -l *.txt</code></td>
+<td>Contabilizar linhas de múltiplos arquivos</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>sistema.log
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Contagem de registros</p>
+<p>O wc -l contabiliza caracteres de nova linha.</p>
+<p>Em logs nos quais todos os registros terminam com uma quebra de linha, o resultado corresponde à quantidade de registros.</p>
+</div>
+<hr />
+<h2 id="pesquisa-textual">Pesquisa textual<a class="headerlink" href="#pesquisa-textual" title="Permanent link">&para;</a></h2>
+<h3 id="grep">grep<a class="headerlink" href="#grep" title="Permanent link">&para;</a></h3>
+<p>Localiza linhas que correspondam a determinado padrão.</p>
+<p>Sintaxe:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>grep<span class="w"> </span><span class="o">[</span>OPCOES<span class="o">]</span><span class="w"> </span><span class="s2">"PADRAO"</span><span class="w"> </span>ARQUIVO
+</code></pre></div>
+<h3 id="principais-parâmetros">Principais parâmetros<a class="headerlink" href="#principais-parâmetros" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grep "ERROR" sistema.log</code></td>
+<td>Pesquisar linhas contendo ERROR</td>
+</tr>
+<tr>
+<td><code>grep -i "backup" sistema.log</code></td>
+<td>Ignorar maiúsculas e minúsculas</td>
+</tr>
+<tr>
+<td><code>grep -n "WARNING" sistema.log</code></td>
+<td>Exibir números das linhas</td>
+</tr>
+<tr>
+<td><code>grep -v "INFO" sistema.log</code></td>
+<td>Exibir linhas que não correspondem ao padrão</td>
+</tr>
+<tr>
+<td><code>grep -c "ERROR" sistema.log</code></td>
+<td>Contar linhas correspondentes</td>
+</tr>
+<tr>
+<td><code>grep -w "ERROR" sistema.log</code></td>
+<td>Pesquisar palavras completas</td>
+</tr>
+<tr>
+<td><code>grep -r "ERROR" logs/</code></td>
+<td>Pesquisar recursivamente</td>
+</tr>
+<tr>
+<td><code>grep -E "ERROR\|WARNING" sistema.log</code></td>
+<td>Utilizar expressões regulares estendidas</td>
+</tr>
+<tr>
+<td><code>grep -F "texto" arquivo.txt</code></td>
+<td>Pesquisar texto literal</td>
+</tr>
+<tr>
+<td><code>grep -e "ERROR" -e "WARNING" sistema.log</code></td>
+<td>Pesquisar múltiplos padrões</td>
+</tr>
+</tbody>
+</table>
+<h3 id="expressões-regulares">Expressões regulares<a class="headerlink" href="#expressões-regulares" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Expressão</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ERROR\|WARNING</code></td>
+<td>ERROR ou WARNING, em regex estendida</td>
+</tr>
+<tr>
+<td><code>^ERROR</code></td>
+<td>Linha iniciada por ERROR</td>
+</tr>
+<tr>
+<td><code>ERROR$</code></td>
+<td>Linha terminada por ERROR</td>
+</tr>
+<tr>
+<td><code>[ABC]</code></td>
+<td>Um caractere A, B ou C</td>
+</tr>
+<tr>
+<td><code>[0-9]</code></td>
+<td>Um caractere numérico</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Qualquer caractere, exceto quebra de linha</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Zero ou mais ocorrências do elemento anterior</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Uma ou mais ocorrências do elemento anterior, em regex estendida</td>
+</tr>
+<tr>
+<td><code>(ERROR\|WARNING)</code></td>
+<td>Agrupamento de alternativas, em regex estendida</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pesquisa-por-múltiplos-eventos">Pesquisa por múltiplos eventos<a class="headerlink" href="#pesquisa-por-múltiplos-eventos" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<p>Alternativa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>grep<span class="w"> </span>-e<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"WARNING"</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<h3 id="pesquisa-por-classificação-do-evento">Pesquisa por classificação do evento<a class="headerlink" href="#pesquisa-por-classificação-do-evento" title="Permanent link">&para;</a></h3>
+<p>Para o formato de log utilizado no laboratório, também é possível utilizar um padrão mais específico:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^[0-9]{2}:[0-9]{2} (ERROR|WARNING) "</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<p>Esse exemplo complementar considera registros iniciados pelo horário, seguido da classificação.</p>
+<h3 id="códigos-de-saída-do-grep">Códigos de saída do grep<a class="headerlink" href="#códigos-de-saída-do-grep" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Uma ou mais linhas correspondentes</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Nenhuma linha correspondente</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Erro durante a execução</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Interpretação do shell</p>
+<p>O operador | deve permanecer dentro das aspas quando utilizado como parte de uma expressão regular.</p>
+<p>Fora das aspas, ele é interpretado pelo shell como um pipe.</p>
+</div>
+<hr />
+<h2 id="pipes-e-redirecionamentos">Pipes e redirecionamentos<a class="headerlink" href="#pipes-e-redirecionamentos" title="Permanent link">&para;</a></h2>
+<h3 id="fluxos-padrão">Fluxos padrão<a class="headerlink" href="#fluxos-padrão" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>Fluxo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>stdin</td>
+<td>Entrada padrão</td>
+</tr>
+<tr>
+<td>1</td>
+<td>stdout</td>
+<td>Saída padrão</td>
+</tr>
+<tr>
+<td>2</td>
+<td>stderr</td>
+<td>Saída de erros</td>
+</tr>
+</tbody>
+</table>
+<h3 id="operadores">Operadores<a class="headerlink" href="#operadores" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;</code></td>
+<td>Redirecionar e sobrescrever a saída padrão</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Adicionar a saída padrão ao final de um arquivo</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Redirecionar a entrada padrão</td>
+</tr>
+<tr>
+<td><code>2&gt;</code></td>
+<td>Redirecionar e sobrescrever a saída de erros</td>
+</tr>
+<tr>
+<td><code>2&gt;&gt;</code></td>
+<td>Adicionar a saída de erros ao final de um arquivo</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1</code></td>
+<td>Direcionar a saída de erros para o destino atual da saída padrão</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>Encaminhar a saída padrão para outro comando</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exemplos-de-aplicação">Exemplos de aplicação<a class="headerlink" href="#exemplos-de-aplicação" title="Permanent link">&para;</a></h3>
+<p>Criar ou sobrescrever um arquivo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Servidor operacional"</span><span class="w"> </span>&gt;<span class="w"> </span>status.txt
+</code></pre></div>
+<p>Adicionar conteúdo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Novo registro"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>status.txt
+</code></pre></div>
+<p>Contabilizar eventos de erro:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>sistema.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</code></pre></div>
+<p>Gerar relatório de eventos críticos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema.log<span class="w"> </span>&gt;<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<p>Armazenar erros de uma pesquisa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>find<span class="w"> </span>/opt<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>erros-pesquisa.txt
+</code></pre></div>
+<p>Armazenar saída padrão e saída de erros no mesmo arquivo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>find<span class="w"> </span>/opt<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>&gt;<span class="w"> </span>resultado.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Sobrescrita de arquivos</p>
+<p>O operador &gt; pode truncar o conteúdo do arquivo de destino antes mesmo da execução do comando.</p>
+<p>Confirme o caminho e teste a pesquisa antes de realizar o redirecionamento.</p>
+<p>Nunca utilize o próprio arquivo de origem como destino de um redirecionamento que possa sobrescrevê-lo.</p>
+</div>
+<hr />
+<h2 id="escrita-e-manipulação-de-conteúdo">Escrita e manipulação de conteúdo<a class="headerlink" href="#escrita-e-manipulação-de-conteúdo" title="Permanent link">&para;</a></h2>
+<h3 id="echo">echo<a class="headerlink" href="#echo" title="Permanent link">&para;</a></h3>
+<p>Exibe textos e valores.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Servidor operacional"</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Servidor operacional"</span><span class="w"> </span>&gt;<span class="w"> </span>status.txt
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Novo registro"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>status.txt
+</code></pre></div>
+<h3 id="tee">tee<a class="headerlink" href="#tee" title="Permanent link">&para;</a></h3>
+<p>Recebe informações pela entrada padrão, grava em arquivos e também exibe o conteúdo na saída padrão.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tee arquivo.txt</code></td>
+<td>Gravar dados recebidos pela entrada padrão</td>
+</tr>
+<tr>
+<td><code>tee -a arquivo.txt</code></td>
+<td>Adicionar dados ao final do arquivo</td>
+</tr>
+<tr>
+<td><code>sudo tee arquivo.txt</code></td>
+<td>Gravar com privilégios administrativos</td>
+</tr>
+<tr>
+<td><code>sudo tee -a arquivo.txt</code></td>
+<td>Adicionar conteúdo com privilégios administrativos</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Servidor operacional"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>status.txt
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Novo registro"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>status.txt
+</code></pre></div>
+<p>Exemplo para um caminho protegido, quando autorizado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Conteudo"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/caminho/protegido/arquivo.txt
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">sudo e redirecionamentos</p>
+<p>A utilização de sudo antes do echo não eleva automaticamente os privilégios do redirecionamento realizado pelo shell.</p>
+<p>O sudo tee pode ser utilizado quando a escrita administrativa for necessária e autorizada.</p>
+</div>
+<hr />
+<h2 id="comparação-de-arquivos-e-validação">Comparação de arquivos e validação<a class="headerlink" href="#comparação-de-arquivos-e-validação" title="Permanent link">&para;</a></h2>
+<h3 id="diff">diff<a class="headerlink" href="#diff" title="Permanent link">&para;</a></h3>
+<p>Compara o conteúdo de arquivos e apresenta diferenças.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>diff arquivo1 arquivo2</code></td>
+<td>Comparar o conteúdo</td>
+</tr>
+<tr>
+<td><code>diff -q arquivo1 arquivo2</code></td>
+<td>Informar se existem diferenças</td>
+</tr>
+<tr>
+<td><code>diff -u arquivo1 arquivo2</code></td>
+<td>Exibir diferenças em formato unificado</td>
+</tr>
+<tr>
+<td><code>diff -r diretorio1 diretorio2</code></td>
+<td>Comparar diretórios recursivamente</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo aplicado no Chamado 008:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>diff<span class="w"> </span>~/lab_arquivos/logs/sistema.log<span class="w"> </span>~/lab_arquivos/chamado-008/evidencias/sistema-original.log
+</code></pre></div>
+<h3 id="código-de-saída">Código de saída<a class="headerlink" href="#código-de-saída" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</code></pre></div>
+<p>A variável especial $? contém o código de saída do último comando executado.</p>
+<table>
+<thead>
+<tr>
+<th>Código do diff</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Nenhuma diferença encontrada</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Diferenças encontradas</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Erro durante a comparação</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Validação imediata</p>
+<p>Execute echo $? imediatamente após o comando que deseja verificar.</p>
+<p>Caso outro comando seja executado antes, o código de saída anterior será substituído.</p>
+</div>
+<h3 id="consulta-de-metadados">Consulta de metadados<a class="headerlink" href="#consulta-de-metadados" title="Permanent link">&para;</a></h3>
+<p>Comandos complementares:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>arquivo.txt
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>stat<span class="w"> </span>arquivo.txt
+</code></pre></div>
+<p>O stat permite consultar informações detalhadas sobre um arquivo, incluindo tamanho, inode, permissões, proprietário e timestamps disponíveis.</p>
+<div class="admonition note">
+<p class="admonition-title">Integridade do conteúdo</p>
+<p>A igualdade de conteúdo identificada pelo diff não comprova a igualdade de todos os metadados nem a autenticidade histórica da evidência.</p>
+</div>
+<hr />
+<h2 id="receitas-práticas-de-administração-linux">Receitas práticas de administração Linux<a class="headerlink" href="#receitas-práticas-de-administração-linux" title="Permanent link">&para;</a></h2>
+<h3 id="localizar-arquivos-de-log">Localizar arquivos de log<a class="headerlink" href="#localizar-arquivos-de-log" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.log"</span>
+</code></pre></div>
+<h3 id="localizar-arquivos-vazios">Localizar arquivos vazios<a class="headerlink" href="#localizar-arquivos-vazios" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-empty
+</code></pre></div>
+<h3 id="localizar-diretórios-vazios">Localizar diretórios vazios<a class="headerlink" href="#localizar-diretórios-vazios" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-empty
+</code></pre></div>
+<h3 id="localizar-arquivos-modificados-nas-últimas-24-horas">Localizar arquivos modificados nas últimas 24 horas<a class="headerlink" href="#localizar-arquivos-modificados-nas-últimas-24-horas" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-mtime<span class="w"> </span>-1
+</code></pre></div>
+<h3 id="localizar-arquivos-modificados-nos-últimos-30-minutos">Localizar arquivos modificados nos últimos 30 minutos<a class="headerlink" href="#localizar-arquivos-modificados-nos-últimos-30-minutos" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-mmin<span class="w"> </span>-30
+</code></pre></div>
+<h3 id="localizar-arquivos-de-um-proprietário">Localizar arquivos de um proprietário<a class="headerlink" href="#localizar-arquivos-de-um-proprietário" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-user<span class="w"> </span>lab_user
+</code></pre></div>
+<h3 id="consultar-os-últimos-registros-de-um-log">Consultar os últimos registros de um log<a class="headerlink" href="#consultar-os-últimos-registros-de-um-log" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<h3 id="acompanhar-novos-registros">Acompanhar novos registros<a class="headerlink" href="#acompanhar-novos-registros" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>tail<span class="w"> </span>-f<span class="w"> </span>sistema.log
+</code></pre></div>
+<h3 id="contabilizar-eventos-de-erro">Contabilizar eventos de erro<a class="headerlink" href="#contabilizar-eventos-de-erro" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<p>Alternativa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>sistema.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</code></pre></div>
+<h3 id="pesquisar-eventos-relacionados-ao-backup">Pesquisar eventos relacionados ao backup<a class="headerlink" href="#pesquisar-eventos-relacionados-ao-backup" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"backup"</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<h3 id="identificar-alertas-e-erros">Identificar alertas e erros<a class="headerlink" href="#identificar-alertas-e-erros" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<h3 id="gerar-relatórios-de-eventos">Gerar relatórios de eventos<a class="headerlink" href="#gerar-relatórios-de-eventos" title="Permanent link">&para;</a></h3>
+<p>A partir do diretório do chamado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos/chamado-008
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>grep<span class="w"> </span><span class="s2">"INFO"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/informativos.txt
+<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>
+<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>grep<span class="w"> </span><span class="s2">"WARNING"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/alertas.txt
+<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>
+<a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/erros.txt
+<a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a>
+<a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/eventos-criticos.txt
+</code></pre></div>
+<h3 id="validar-a-quantidade-de-registros">Validar a quantidade de registros<a class="headerlink" href="#validar-a-quantidade-de-registros" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>relatorios/*.txt
+</code></pre></div>
+<p>Resultado esperado no Chamado 008:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>2 relatorios/alertas.txt
+<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>3 relatorios/erros.txt
+<a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>5 relatorios/eventos-criticos.txt
+<a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a>5 relatorios/informativos.txt
+<a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a>15 total
+</code></pre></div>
+<p>O relatório consolidado contém registros já presentes nos relatórios individuais.</p>
+<h3 id="validar-a-organização-das-evidências">Validar a organização das evidências<a class="headerlink" href="#validar-a-organização-das-evidências" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos/chamado-008
+</code></pre></div>
+<h3 id="comparar-a-evidência-com-o-arquivo-de-origem">Comparar a evidência com o arquivo de origem<a class="headerlink" href="#comparar-a-evidência-com-o-arquivo-de-origem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>diff<span class="w"> </span>~/lab_arquivos/logs/sistema.log<span class="w"> </span>~/lab_arquivos/chamado-008/evidencias/sistema-original.log
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</code></pre></div>
+<p>Resultado registrado no laboratório:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>0
+</code></pre></div>
+<hr />
+<h2 id="consulta-de-documentação">Consulta de documentação<a class="headerlink" href="#consulta-de-documentação" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>man comando</code></td>
+<td>Consultar o manual de um comando</td>
+</tr>
+<tr>
+<td><code>comando --help</code></td>
+<td>Consultar opções disponíveis</td>
+</tr>
+<tr>
+<td><code>command -v comando</code></td>
+<td>Identificar a disponibilidade e localização do comando</td>
+</tr>
+<tr>
+<td><code>help cd</code></td>
+<td>Consultar a ajuda de um comando interno do Bash</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>ls<span class="w"> </span>--help
+<a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>find<span class="w"> </span>--help
+<a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a>grep<span class="w"> </span>--help
+<a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a>wc<span class="w"> </span>--help
+<a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a>man<span class="w"> </span>diff
+<a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>locate
+<a id="__codelineno-46-7" name="__codelineno-46-7" href="#__codelineno-46-7"></a><span class="nb">help</span><span class="w"> </span><span class="nb">cd</span>
+</code></pre></div>
+<hr />
+<h2 id="atalhos-úteis-do-terminal">Atalhos úteis do terminal<a class="headerlink" href="#atalhos-úteis-do-terminal" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Atalho</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+C</td>
+<td>Interromper o comando em primeiro plano</td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Indicar fim da entrada ou encerrar o shell, conforme o contexto</td>
+</tr>
+<tr>
+<td>Ctrl+L</td>
+<td>Limpar a visualização do terminal</td>
+</tr>
+<tr>
+<td>Ctrl+A</td>
+<td>Mover o cursor para o início da linha</td>
+</tr>
+<tr>
+<td>Ctrl+E</td>
+<td>Mover o cursor para o final da linha</td>
+</tr>
+<tr>
+<td>Ctrl+U</td>
+<td>Remover o texto entre o cursor e o início da linha</td>
+</tr>
+<tr>
+<td>Ctrl+K</td>
+<td>Remover o texto entre o cursor e o final da linha</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>Completar comandos e caminhos</td>
+</tr>
+<tr>
+<td>Seta para cima</td>
+<td>Consultar comandos anteriores</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="boas-práticas-na-utilização-de-comandos">Boas práticas na utilização de comandos<a class="headerlink" href="#boas-práticas-na-utilização-de-comandos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Confirmar o diretório atual com pwd.</li>
+<li>Validar arquivos e caminhos antes de realizar alterações.</li>
+<li>Utilizar aspas em padrões de pesquisa.</li>
+<li>Consultar a documentação quando necessário.</li>
+<li>Evitar privilégios administrativos desnecessários.</li>
+<li>Testar pesquisas antes de redirecionar resultados.</li>
+<li>Validar códigos de saída.</li>
+<li>Evitar sobrescrita de arquivos de origem.</li>
+<li>Utilizar operações destrutivas com cautela.</li>
+<li>Preservar evidências durante investigações.</li>
+<li>Documentar procedimentos e resultados.</li>
+</ul>
+<h2 id="referências-práticas">Referências práticas<a class="headerlink" href="#referências-práticas" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
+<li><a href="../../chamados/chamado-008/">Chamado 008 — Análise de incidentes</a></li>
+<li><a href="../../troubleshooting/">Base de troubleshooting</a></li>
+</ul>
+<hr />
 <h2 id="7-navegação">7. Navegação<a class="headerlink" href="#7-navegação" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../">Página inicial</a></li>
@@ -1562,7 +4309,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../../chamados/chamado-007/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 007 — Validação de permissões e revogação de acessos">
+          <a href="../../chamados/chamado-008/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 008 - Análise de incidentes">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1572,7 +4319,7 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Chamado 007 — Validação de permissões e revogação de acessos
+                Chamado 008 - Análise de incidentes
               </div>
             </div>
           </a>

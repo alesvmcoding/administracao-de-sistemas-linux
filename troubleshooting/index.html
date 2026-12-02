@@ -400,6 +400,8 @@
       
         
       
+        
+      
     
     
     
@@ -459,7 +461,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 01 — Fundamentos Linux
+    Aula 01 - Fundamentos Linux
   
 
     
@@ -487,7 +489,35 @@
   <span class="md-ellipsis">
     
   
-    Aula 02 — Usuários, grupos e permissões
+    Aula 02 - Usuários, grupos e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aulas/aula-03-arquivos-e-diretorios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 03 - Arquivos e diretórios
   
 
     
@@ -515,7 +545,7 @@
   <span class="md-ellipsis">
     
   
-    Planejamento — Aulas 03 a 05
+    Planejamento das próximas aulas
   
 
     
@@ -547,6 +577,8 @@
       
         
           
+        
+      
         
       
         
@@ -631,7 +663,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 001 — Identificação e diagnóstico de servidor Linux
+    Chamado 001 - Identificação do servidor
   
 
     
@@ -659,7 +691,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 002 — Diagnóstico de conectividade e SSH
+    Chamado 002 - Conectividade e SSH
   
 
     
@@ -687,7 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 003 — Provisionamento de usuários e grupos
+    Chamado 003 - Usuários e grupos
   
 
     
@@ -715,7 +747,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 004 — Configuração de proprietários e permissões
+    Chamado 004 - Proprietários e permissões
   
 
     
@@ -743,7 +775,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 005 — Revogação de acessos de usuário
+    Chamado 005 - Revogação de acessos
   
 
     
@@ -771,7 +803,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 006 — Provisionamento de ambiente de suporte
+    Chamado 006 - Provisionamento e revogação
   
 
     
@@ -799,7 +831,35 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 — Validação de permissões e revogação de acessos
+    Chamado 007 - Investigação de permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamados/chamado-008/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 008 - Análise de incidentes
   
 
     
@@ -1017,6 +1077,1800 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#troubleshooting--arquivos-diretórios-e-análise-de-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting — Arquivos, diretórios e análise de logs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting — Arquivos, diretórios e análise de logs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#índice-de-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Índice de problemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-001--permissão-negada-na-criação-de-diretórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-001 — Permissão negada na criação de diretórios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-001 — Permissão negada na criação de diretórios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-002--permissão-negada-no-redirecionamento-com-sudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-002 — Permissão negada no redirecionamento com sudo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-002 — Permissão negada no redirecionamento com sudo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-003--diretório-de-trabalho-excluído" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-003 — Diretório de trabalho excluído
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-003 — Diretório de trabalho excluído">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-004--arquivo-movimentado-para-local-incorreto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-004 — Arquivo movimentado para local incorreto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-004 — Arquivo movimentado para local incorreto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-005--nome-de-arquivo-incorreto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-005 — Nome de arquivo incorreto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-005 — Nome de arquivo incorreto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-006--erro-de-sintaxe-no-find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-006 — Erro de sintaxe no find
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-006 — Erro de sintaxe no find">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-007--arquivo-não-localizado-pelo-locate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-007 — Arquivo não localizado pelo locate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-007 — Arquivo não localizado pelo locate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#possíveis-causas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Possíveis causas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fluxo-de-diagnóstico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluxo de diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-008--arquivo-não-localizado-por-data-de-modificação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-008 — Arquivo não localizado por data de modificação
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-008 — Arquivo não localizado por data de modificação">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#referência" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referência
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-009--comando-aguardando-entrada-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-009 — Comando aguardando entrada de dados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-009 — Comando aguardando entrada de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-010--expressão-regular-interpretada-pelo-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-010 — Expressão regular interpretada pelo shell
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-010 — Expressão regular interpretada pelo shell">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-011--utilização-incorreta-de-colchetes-no-grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-011 — Utilização incorreta de colchetes no grep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-011 — Utilização incorreta de colchetes no grep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-012--relatório-gerado-sem-conteúdo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-012 — Relatório gerado sem conteúdo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-012 — Relatório gerado sem conteúdo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#possíveis-causas_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Possíveis causas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-013--redirecionamento-para-um-diretório" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-013 — Redirecionamento para um diretório
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-013 — Redirecionamento para um diretório">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-014--parâmetro-inválido-no-wc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-014 — Parâmetro inválido no wc
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-014 — Parâmetro inválido no wc">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-015--relatórios-armazenados-no-diretório-incorreto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-015 — Relatórios armazenados no diretório incorreto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-015 — Relatórios armazenados no diretório incorreto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-016--duplicação-de-registros-em-relatórios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-016 — Duplicação de registros em relatórios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-016 — Duplicação de registros em relatórios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#possível-causa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Possível causa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-017--alteração-da-sequência-cronológica-dos-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-017 — Alteração da sequência cronológica dos eventos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-017 — Alteração da sequência cronológica dos eventos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-018--quantidade-incorreta-de-linhas-no-head-e-tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-018 — Quantidade incorreta de linhas no head e tail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-018 — Quantidade incorreta de linhas no head e tail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-019--falha-ao-retornar-ao-diretório-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-019 — Falha ao retornar ao diretório anterior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-019 — Falha ao retornar ao diretório anterior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#causa-identificada_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causa identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arq-020--dificuldade-na-listagem-recursiva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARQ-020 — Dificuldade na listagem recursiva
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARQ-020 — Dificuldade na listagem recursiva">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintoma_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sintoma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solução_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solução
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validação_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevenção_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#procedimento-de-investigação--integridade-de-evidências" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procedimento de investigação — Integridade de evidências
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Procedimento de investigação — Integridade de evidências">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#procedimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procedimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretação_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fluxo-de-investigação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluxo de investigação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#procedimento-de-investigação--correlação-de-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procedimento de investigação — Correlação de eventos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Procedimento de investigação — Correlação de eventos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cenário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hipótese-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hipótese inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificações-recomendadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificações recomendadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fluxo-de-investigação_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluxo de investigação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#critérios-de-encerramento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critérios de encerramento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-de-troubleshooting--arquivos-e-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist de troubleshooting — Arquivos e logs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checklist de troubleshooting — Arquivos e logs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identificação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identificação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#investigação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investigação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#organização-de-evidências" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organização de evidências
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnóstico_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referências-relacionadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências relacionadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#4-navegação" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1185,6 +3039,1041 @@
 <li><strong>Correção aplicada e validação posterior.</strong></li>
 <li><strong>Aprendizado e referências.</strong></li>
 </ol>
+<hr />
+<h2 id="troubleshooting--arquivos-diretórios-e-análise-de-logs">Troubleshooting — Arquivos, diretórios e análise de logs<a class="headerlink" href="#troubleshooting--arquivos-diretórios-e-análise-de-logs" title="Permanent link">&para;</a></h2>
+<p>Esta seção reúne problemas identificados durante as atividades da Aula 03 e do Chamado 008, relacionados à manipulação de arquivos, pesquisa de informações, expressões regulares, redirecionamentos e organização de evidências técnicas.</p>
+<h3 id="índice-de-problemas">Índice de problemas<a class="headerlink" href="#índice-de-problemas" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>Problema</th>
+<th>Categoria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARQ-001</td>
+<td>Permissão negada na criação de diretórios</td>
+<td>Sistema de arquivos</td>
+</tr>
+<tr>
+<td>ARQ-002</td>
+<td>Permissão negada no redirecionamento com sudo</td>
+<td>Permissões</td>
+</tr>
+<tr>
+<td>ARQ-003</td>
+<td>Diretório de trabalho excluído</td>
+<td>Sistema de arquivos</td>
+</tr>
+<tr>
+<td>ARQ-004</td>
+<td>Arquivo movimentado para local incorreto</td>
+<td>Organização</td>
+</tr>
+<tr>
+<td>ARQ-005</td>
+<td>Nome de arquivo incorreto</td>
+<td>Organização</td>
+</tr>
+<tr>
+<td>ARQ-006</td>
+<td>Erro de sintaxe no find</td>
+<td>Pesquisa</td>
+</tr>
+<tr>
+<td>ARQ-007</td>
+<td>Arquivo não localizado pelo locate</td>
+<td>Indexação</td>
+</tr>
+<tr>
+<td>ARQ-008</td>
+<td>Arquivo não localizado por data de modificação</td>
+<td>Pesquisa</td>
+</tr>
+<tr>
+<td>ARQ-009</td>
+<td>Comando aguardando entrada de dados</td>
+<td>Terminal</td>
+</tr>
+<tr>
+<td>ARQ-010</td>
+<td>Expressão regular interpretada pelo shell</td>
+<td>Pesquisa textual</td>
+</tr>
+<tr>
+<td>ARQ-011</td>
+<td>Utilização incorreta de colchetes no grep</td>
+<td>Expressões regulares</td>
+</tr>
+<tr>
+<td>ARQ-012</td>
+<td>Relatório gerado sem conteúdo</td>
+<td>Redirecionamento</td>
+</tr>
+<tr>
+<td>ARQ-013</td>
+<td>Redirecionamento para um diretório</td>
+<td>Redirecionamento</td>
+</tr>
+<tr>
+<td>ARQ-014</td>
+<td>Parâmetro inválido no wc</td>
+<td>Sintaxe</td>
+</tr>
+<tr>
+<td>ARQ-015</td>
+<td>Relatórios armazenados no diretório incorreto</td>
+<td>Evidências</td>
+</tr>
+<tr>
+<td>ARQ-016</td>
+<td>Duplicação de registros em relatórios</td>
+<td>Redirecionamento</td>
+</tr>
+<tr>
+<td>ARQ-017</td>
+<td>Alteração da sequência cronológica dos eventos</td>
+<td>Análise de logs</td>
+</tr>
+<tr>
+<td>ARQ-018</td>
+<td>Quantidade incorreta de linhas no head e tail</td>
+<td>Sintaxe</td>
+</tr>
+<tr>
+<td>ARQ-019</td>
+<td>Falha ao retornar ao diretório anterior</td>
+<td>Navegação</td>
+</tr>
+<tr>
+<td>ARQ-020</td>
+<td>Dificuldade na listagem recursiva</td>
+<td>Navegação</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Aplicabilidade</p>
+<p>Os procedimentos apresentados foram desenvolvidos ou discutidos em ambiente de laboratório.</p>
+<p>Alguns cenários incluem medidas preventivas e exemplos complementares que podem auxiliar em futuras investigações.</p>
+<p>Antes de aplicar qualquer procedimento em produção, valide o contexto, as permissões e os possíveis impactos.</p>
+</div>
+<hr />
+<h3 id="arq-001--permissão-negada-na-criação-de-diretórios">ARQ-001 — Permissão negada na criação de diretórios<a class="headerlink" href="#arq-001--permissão-negada-na-criação-de-diretórios" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Sistema de arquivos.</p>
+<h4 id="sintoma">Sintoma<a class="headerlink" href="#sintoma" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir: cannot create directory: Permission denied
+</code></pre></div>
+<h4 id="causa-identificada">Causa identificada<a class="headerlink" href="#causa-identificada" title="Permanent link">&para;</a></h4>
+<p>Utilização de um caminho absoluto iniciado por / quando o objetivo era criar um diretório dentro da pasta pessoal do usuário.</p>
+<p>Exemplo incorreto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>/lab_arquivos
+</code></pre></div>
+<p>O comando tenta criar um diretório diretamente na raiz do sistema, onde usuários comuns normalmente não possuem permissão de escrita.</p>
+<h4 id="diagnóstico">Diagnóstico<a class="headerlink" href="#diagnóstico" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>whoami
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">pwd</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ls<span class="w"> </span>-ld<span class="w"> </span>~
+</code></pre></div>
+<h4 id="solução">Solução<a class="headerlink" href="#solução" title="Permanent link">&para;</a></h4>
+<p>Utilizar o caminho correspondente ao diretório pessoal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/lab_arquivos
+</code></pre></div>
+<p>Criar a estrutura necessária:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>relatorios<span class="w"> </span>logs<span class="w"> </span>backups
+</code></pre></div>
+<h4 id="validação">Validação<a class="headerlink" href="#validação" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">pwd</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ls<span class="w"> </span>-la
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos
+</code></pre></div>
+<h4 id="prevenção">Prevenção<a class="headerlink" href="#prevenção" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Confirmar o caminho antes da criação.</li>
+<li>Diferenciar caminhos absolutos e relativos.</li>
+<li>Evitar utilizar sudo apenas para contornar erros de localização.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Atenção</p>
+<p>A utilização de sudo pode permitir a criação de uma estrutura em um local incorreto sem resolver a causa original do problema.</p>
+</div>
+<hr />
+<h3 id="arq-002--permissão-negada-no-redirecionamento-com-sudo">ARQ-002 — Permissão negada no redirecionamento com sudo<a class="headerlink" href="#arq-002--permissão-negada-no-redirecionamento-com-sudo" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Permissões.</p>
+<h4 id="sintoma_1">Sintoma<a class="headerlink" href="#sintoma_1" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Permission denied
+</code></pre></div>
+<h4 id="causa-identificada_1">Causa identificada<a class="headerlink" href="#causa-identificada_1" title="Permanent link">&para;</a></h4>
+<p>O redirecionamento de saída é realizado pelo shell atual, e não pelo comando executado com sudo.</p>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Servidor operacional"</span><span class="w"> </span>&gt;<span class="w"> </span>/caminho/protegido/status.txt
+</code></pre></div>
+<p>Nesse caso, o echo recebe privilégios administrativos, mas o shell responsável pela abertura do arquivo não recebe automaticamente esses privilégios.</p>
+<h4 id="diagnóstico_1">Diagnóstico<a class="headerlink" href="#diagnóstico_1" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>whoami
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>id
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/caminho/protegido
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>ls<span class="w"> </span>-l<span class="w"> </span>/caminho/protegido/status.txt
+</code></pre></div>
+<h4 id="solução_1">Solução<a class="headerlink" href="#solução_1" title="Permanent link">&para;</a></h4>
+<p>Quando a escrita administrativa for necessária e autorizada:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Servidor operacional"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/caminho/protegido/status.txt
+</code></pre></div>
+<p>Para adicionar conteúdo sem sobrescrever:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Novo registro"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/caminho/protegido/status.txt
+</code></pre></div>
+<p>Caso o arquivo tenha sido criado em um local incorreto, deve-se corrigir sua localização em vez de simplesmente elevar privilégios.</p>
+<h4 id="validação_1">Validação<a class="headerlink" href="#validação_1" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>cat<span class="w"> </span>/caminho/protegido/status.txt
+</code></pre></div>
+<h4 id="prevenção_1">Prevenção<a class="headerlink" href="#prevenção_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Compreender como o shell processa redirecionamentos.</li>
+<li>Validar o proprietário e as permissões do destino.</li>
+<li>Utilizar privilégios administrativos somente quando necessário.</li>
+</ul>
+<hr />
+<h3 id="arq-003--diretório-de-trabalho-excluído">ARQ-003 — Diretório de trabalho excluído<a class="headerlink" href="#arq-003--diretório-de-trabalho-excluído" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Sistema de arquivos.</p>
+<h4 id="sintoma_2">Sintoma<a class="headerlink" href="#sintoma_2" title="Permanent link">&para;</a></h4>
+<p>O usuário permanece em um diretório que foi removido durante uma operação de exclusão.</p>
+<p>Dependendo do comando executado, podem ocorrer falhas na identificação do diretório atual ou na criação de novos arquivos.</p>
+<h4 id="causa-identificada_2">Causa identificada<a class="headerlink" href="#causa-identificada_2" title="Permanent link">&para;</a></h4>
+<p>Exclusão do diretório enquanto ele ainda era utilizado como diretório de trabalho.</p>
+<h4 id="diagnóstico_2">Diagnóstico<a class="headerlink" href="#diagnóstico_2" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">pwd</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>ls<span class="w"> </span>-la<span class="w"> </span>.
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>ls<span class="w"> </span>-la<span class="w"> </span>..
+</code></pre></div>
+<h4 id="solução_2">Solução<a class="headerlink" href="#solução_2" title="Permanent link">&para;</a></h4>
+<p>Retornar a um diretório válido:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">cd</span><span class="w"> </span>~
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">pwd</span>
+</code></pre></div>
+<h4 id="validação_2">Validação<a class="headerlink" href="#validação_2" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ls<span class="w"> </span>-la
+</code></pre></div>
+<h4 id="prevenção_2">Prevenção<a class="headerlink" href="#prevenção_2" title="Permanent link">&para;</a></h4>
+<p>Antes de remover um diretório:</p>
+<ol>
+<li>Sair do diretório que será removido.</li>
+<li>Confirmar seu caminho absoluto.</li>
+<li>Verificar o conteúdo.</li>
+<li>Avaliar a necessidade da exclusão.</li>
+<li>Utilizar rmdir quando o diretório estiver vazio.</li>
+</ol>
+<hr />
+<h3 id="arq-004--arquivo-movimentado-para-local-incorreto">ARQ-004 — Arquivo movimentado para local incorreto<a class="headerlink" href="#arq-004--arquivo-movimentado-para-local-incorreto" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Organização de arquivos.</p>
+<h4 id="sintoma_3">Sintoma<a class="headerlink" href="#sintoma_3" title="Permanent link">&para;</a></h4>
+<p>O arquivo não é localizado no diretório esperado após a execução do comando mv.</p>
+<h4 id="causa-identificada_3">Causa identificada<a class="headerlink" href="#causa-identificada_3" title="Permanent link">&para;</a></h4>
+<p>Utilização de um destino relativo incorreto.</p>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>mv<span class="w"> </span>backups/status.txt<span class="w"> </span>status.bak
+</code></pre></div>
+<p>O comando movimenta e renomeia o arquivo para o diretório atual, em vez de mantê-lo dentro de backups.</p>
+<h4 id="diagnóstico_3">Diagnóstico<a class="headerlink" href="#diagnóstico_3" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nb">pwd</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ls<span class="w"> </span>-la
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"status.bak*"</span>
+</code></pre></div>
+<h4 id="solução_3">Solução<a class="headerlink" href="#solução_3" title="Permanent link">&para;</a></h4>
+<p>Caso o arquivo esteja no diretório principal do laboratório:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>mv<span class="w"> </span>~/lab_arquivos/status.bak<span class="w"> </span>~/lab_arquivos/backups/
+</code></pre></div>
+<p>Para renomear um arquivo sem alterar seu diretório:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>mv<span class="w"> </span>~/lab_arquivos/backups/status.txt<span class="w"> </span>~/lab_arquivos/backups/status.bak
+</code></pre></div>
+<h4 id="validação_3">Validação<a class="headerlink" href="#validação_3" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>~/lab_arquivos/backups
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>cat<span class="w"> </span>~/lab_arquivos/backups/status.bak
+</code></pre></div>
+<h4 id="prevenção_3">Prevenção<a class="headerlink" href="#prevenção_3" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Confirmar o diretório de trabalho.</li>
+<li>Informar explicitamente o destino.</li>
+<li>Validar a localização após movimentações.</li>
+</ul>
+<hr />
+<h3 id="arq-005--nome-de-arquivo-incorreto">ARQ-005 — Nome de arquivo incorreto<a class="headerlink" href="#arq-005--nome-de-arquivo-incorreto" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Organização de arquivos.</p>
+<h4 id="sintoma_4">Sintoma<a class="headerlink" href="#sintoma_4" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>No such file or directory
+</code></pre></div>
+<p>ou:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>cannot stat
+</code></pre></div>
+<h4 id="causa-identificada_4">Causa identificada<a class="headerlink" href="#causa-identificada_4" title="Permanent link">&para;</a></h4>
+<p>Diferenças entre o nome informado no comando e o nome efetivamente existente.</p>
+<p>Exemplos identificados durante as atividades:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>status.bak.
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>status.bak
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>eventos-criticos.xt
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>eventos_criticos.txt
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>eventos-criticos.txt
+</code></pre></div>
+<h4 id="diagnóstico_4">Diagnóstico<a class="headerlink" href="#diagnóstico_4" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ls<span class="w"> </span>-la
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*criticos*"</span>
+</code></pre></div>
+<h4 id="solução_4">Solução<a class="headerlink" href="#solução_4" title="Permanent link">&para;</a></h4>
+<p>Identificar o nome existente e realizar a renomeação, quando necessária.</p>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>mv<span class="w"> </span>-i<span class="w"> </span>eventos_criticos.txt<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<h4 id="validação_4">Validação<a class="headerlink" href="#validação_4" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>eventos-criticos.txt
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>wc<span class="w"> </span>-l<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<h4 id="prevenção_4">Prevenção<a class="headerlink" href="#prevenção_4" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Utilizar autocompletar com Tab.</li>
+<li>Padronizar nomes de arquivos.</li>
+<li>Conferir extensões.</li>
+<li>Evitar espaços e caracteres desnecessários.</li>
+<li>Validar a existência do arquivo antes da operação.</li>
+</ul>
+<hr />
+<h3 id="arq-006--erro-de-sintaxe-no-find">ARQ-006 — Erro de sintaxe no find<a class="headerlink" href="#arq-006--erro-de-sintaxe-no-find" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Pesquisa de arquivos.</p>
+<h4 id="sintoma_5">Sintoma<a class="headerlink" href="#sintoma_5" title="Permanent link">&para;</a></h4>
+<p>O comando retorna um erro relacionado ao argumento do parâmetro -type.</p>
+<h4 id="causa-identificada_5">Causa identificada<a class="headerlink" href="#causa-identificada_5" title="Permanent link">&para;</a></h4>
+<p>Utilização de extensões ou nomes de arquivos como argumento do parâmetro -type.</p>
+<p>Exemplo incorreto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span><span class="s2">"*.bak"</span>
+</code></pre></div>
+<h4 id="diagnóstico_5">Diagnóstico<a class="headerlink" href="#diagnóstico_5" title="Permanent link">&para;</a></h4>
+<p>Consultar as opções disponíveis:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>find<span class="w"> </span>--help
+</code></pre></div>
+<h4 id="solução_5">Solução<a class="headerlink" href="#solução_5" title="Permanent link">&para;</a></h4>
+<p>Utilizar -type para definir o tipo de recurso e -name para definir o padrão de nome.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.bak"</span>
+</code></pre></div>
+<p>Pesquisa sem diferenciação entre maiúsculas e minúsculas:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-iname<span class="w"> </span><span class="s2">"*.bak"</span>
+</code></pre></div>
+<h4 id="validação_5">Validação<a class="headerlink" href="#validação_5" title="Permanent link">&para;</a></h4>
+<p>Verificar se os resultados correspondem aos arquivos esperados.</p>
+<h4 id="prevenção_5">Prevenção<a class="headerlink" href="#prevenção_5" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Aplicação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-type f</td>
+<td>Arquivos regulares</td>
+</tr>
+<tr>
+<td>-type d</td>
+<td>Diretórios</td>
+</tr>
+<tr>
+<td>-type l</td>
+<td>Links simbólicos</td>
+</tr>
+<tr>
+<td>-name</td>
+<td>Pesquisa por nome</td>
+</tr>
+<tr>
+<td>-iname</td>
+<td>Pesquisa por nome sem diferenciação de maiúsculas e minúsculas</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="arq-007--arquivo-não-localizado-pelo-locate">ARQ-007 — Arquivo não localizado pelo locate<a class="headerlink" href="#arq-007--arquivo-não-localizado-pelo-locate" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Indexação.</p>
+<h4 id="sintoma_6">Sintoma<a class="headerlink" href="#sintoma_6" title="Permanent link">&para;</a></h4>
+<p>O arquivo existe no sistema, mas não é apresentado nos resultados do locate.</p>
+<h4 id="possíveis-causas">Possíveis causas<a class="headerlink" href="#possíveis-causas" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Base de indexação desatualizada.</li>
+<li>Diretório excluído da indexação.</li>
+<li>Restrições de acesso.</li>
+<li>Pacote de pesquisa indisponível.</li>
+</ul>
+<h4 id="diagnóstico_6">Diagnóstico<a class="headerlink" href="#diagnóstico_6" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>locate
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>find<span class="w"> </span>~/lab_arquivos<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"teste_indexacao.txt"</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>locate<span class="w"> </span>teste_indexacao.txt
+</code></pre></div>
+<h4 id="solução_6">Solução<a class="headerlink" href="#solução_6" title="Permanent link">&para;</a></h4>
+<p>Quando a causa estiver relacionada à desatualização da base:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>updatedb
+</code></pre></div>
+<p>Executar novamente a pesquisa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>locate<span class="w"> </span>teste_indexacao.txt
+</code></pre></div>
+<h4 id="validação_6">Validação<a class="headerlink" href="#validação_6" title="Permanent link">&para;</a></h4>
+<p>Confirmar se o caminho apresentado corresponde a um arquivo existente.</p>
+<h4 id="fluxo-de-diagnóstico">Fluxo de diagnóstico<a class="headerlink" href="#fluxo-de-diagnóstico" title="Permanent link">&para;</a></h4>
+<pre class="mermaid"><code>flowchart TD
+    A[Arquivo não localizado pelo locate] --&gt; B[Pesquisar utilizando find]
+    B --&gt; C{Arquivo encontrado?}
+    C --&gt;|Não| D[Verificar nome, caminho e permissões]
+    C --&gt;|Sim| E[Verificar base de indexação]
+    E --&gt; F[Executar updatedb quando autorizado]
+    F --&gt; G[Repetir pesquisa]
+    G --&gt; H{Arquivo localizado?}
+    H --&gt;|Sim| I[Validar caminho]
+    H --&gt;|Não| J[Investigar exclusões e permissões]</code></pre>
+<h4 id="prevenção_6">Prevenção<a class="headerlink" href="#prevenção_6" title="Permanent link">&para;</a></h4>
+<p>Compreender que o locate depende de uma base indexada, enquanto o find pesquisa diretamente no sistema de arquivos.</p>
+<hr />
+<h3 id="arq-008--arquivo-não-localizado-por-data-de-modificação">ARQ-008 — Arquivo não localizado por data de modificação<a class="headerlink" href="#arq-008--arquivo-não-localizado-por-data-de-modificação" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Pesquisa de arquivos.</p>
+<h4 id="sintoma_7">Sintoma<a class="headerlink" href="#sintoma_7" title="Permanent link">&para;</a></h4>
+<p>O comando find não retorna arquivos que foram modificados recentemente.</p>
+<h4 id="causa-identificada_6">Causa identificada<a class="headerlink" href="#causa-identificada_6" title="Permanent link">&para;</a></h4>
+<p>Interpretação incorreta do parâmetro -mtime.</p>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-mtime<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<p>Esse comando pesquisa arquivos modificados entre 24 e menos de 48 horas atrás.</p>
+<h4 id="solução_7">Solução<a class="headerlink" href="#solução_7" title="Permanent link">&para;</a></h4>
+<p>Para localizar arquivos modificados nas últimas 24 horas:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-mtime<span class="w"> </span>-1
+</code></pre></div>
+<p>Para localizar arquivos modificados nos últimos 30 minutos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-mmin<span class="w"> </span>-30
+</code></pre></div>
+<h4 id="referência">Referência<a class="headerlink" href="#referência" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Intervalo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-mtime 0</td>
+<td>Menos de 24 horas</td>
+</tr>
+<tr>
+<td>-mtime -1</td>
+<td>Menos de 24 horas</td>
+</tr>
+<tr>
+<td>-mtime 1</td>
+<td>Entre 24 e menos de 48 horas</td>
+</tr>
+<tr>
+<td>-mtime +1</td>
+<td>48 horas ou mais</td>
+</tr>
+<tr>
+<td>-mtime -7</td>
+<td>Menos de sete dias</td>
+</tr>
+<tr>
+<td>-mmin -30</td>
+<td>Menos de 30 minutos</td>
+</tr>
+</tbody>
+</table>
+<h4 id="prevenção_7">Prevenção<a class="headerlink" href="#prevenção_7" title="Permanent link">&para;</a></h4>
+<p>Confirmar o intervalo de pesquisa e compreender que -mtime considera períodos completos de 24 horas.</p>
+<hr />
+<h3 id="arq-009--comando-aguardando-entrada-de-dados">ARQ-009 — Comando aguardando entrada de dados<a class="headerlink" href="#arq-009--comando-aguardando-entrada-de-dados" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Terminal.</p>
+<h4 id="sintoma_8">Sintoma<a class="headerlink" href="#sintoma_8" title="Permanent link">&para;</a></h4>
+<p>O terminal permanece aguardando informações após a execução de um comando.</p>
+<p>Exemplos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>cat
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span>
+</code></pre></div>
+<h4 id="causa-identificada_7">Causa identificada<a class="headerlink" href="#causa-identificada_7" title="Permanent link">&para;</a></h4>
+<p>Nenhum arquivo ou fluxo de entrada foi informado.</p>
+<p>Os comandos passam a aguardar dados pela entrada padrão, conhecida como stdin.</p>
+<h4 id="solução_8">Solução<a class="headerlink" href="#solução_8" title="Permanent link">&para;</a></h4>
+<p>Interromper o comando com:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>Ctrl+C
+</code></pre></div>
+<p>Executar novamente informando o arquivo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>cat<span class="w"> </span>sistema-original.log
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log
+</code></pre></div>
+<p>Também é possível utilizar Ctrl+D para indicar o fim da entrada, conforme o contexto.</p>
+<h4 id="prevenção_8">Prevenção<a class="headerlink" href="#prevenção_8" title="Permanent link">&para;</a></h4>
+<p>Verificar se o comando exige um arquivo ou recebe informações pela entrada padrão.</p>
+<div class="admonition note">
+<p class="admonition-title">Comportamento esperado</p>
+<p>Um comando aguardando dados pela entrada padrão não significa necessariamente que o terminal esteja travado.</p>
+</div>
+<hr />
+<h3 id="arq-010--expressão-regular-interpretada-pelo-shell">ARQ-010 — Expressão regular interpretada pelo shell<a class="headerlink" href="#arq-010--expressão-regular-interpretada-pelo-shell" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Pesquisa textual.</p>
+<h4 id="sintoma_9">Sintoma<a class="headerlink" href="#sintoma_9" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>command not found
+</code></pre></div>
+<h4 id="causa-identificada_8">Causa identificada<a class="headerlink" href="#causa-identificada_8" title="Permanent link">&para;</a></h4>
+<p>O operador | foi interpretado pelo shell como um pipe, em vez de uma alternativa da expressão regular.</p>
+<p>Exemplo incorreto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="o">{</span>ERROR<span class="p">|</span>WARNING<span class="o">}</span><span class="w"> </span>sistema-original.log
+</code></pre></div>
+<h4 id="solução_9">Solução<a class="headerlink" href="#solução_9" title="Permanent link">&para;</a></h4>
+<p>Proteger a expressão regular utilizando aspas:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log
+</code></pre></div>
+<h4 id="validação_7">Validação<a class="headerlink" href="#validação_7" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</code></pre></div>
+<p>Resultado esperado no Chamado 008:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>5
+</code></pre></div>
+<h4 id="prevenção_9">Prevenção<a class="headerlink" href="#prevenção_9" title="Permanent link">&para;</a></h4>
+<p>Diferenciar os dois contextos de utilização do operador.</p>
+<table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dentro de uma regex estendida entre aspas</td>
+<td>Alternativa entre padrões</td>
+</tr>
+<tr>
+<td>Fora das aspas</td>
+<td>Pipe entre comandos</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="arq-011--utilização-incorreta-de-colchetes-no-grep">ARQ-011 — Utilização incorreta de colchetes no grep<a class="headerlink" href="#arq-011--utilização-incorreta-de-colchetes-no-grep" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Expressões regulares.</p>
+<h4 id="sintoma_10">Sintoma<a class="headerlink" href="#sintoma_10" title="Permanent link">&para;</a></h4>
+<p>Erro de sintaxe ou resultados diferentes do esperado.</p>
+<p>Exemplo incorreto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="o">[</span>ERROR<span class="w"> </span><span class="p">|</span><span class="w"> </span>WARNING<span class="o">]</span><span class="w"> </span>sistema-original.log
+</code></pre></div>
+<h4 id="causa-identificada_9">Causa identificada<a class="headerlink" href="#causa-identificada_9" title="Permanent link">&para;</a></h4>
+<p>Os colchetes representam uma classe de caracteres, e não alternativas entre palavras completas.</p>
+<p>Além disso, a ausência de aspas permite que o shell interprete o operador | como um pipe.</p>
+<h4 id="solução_10">Solução<a class="headerlink" href="#solução_10" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log
+</code></pre></div>
+<p>Alternativa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>grep<span class="w"> </span>-e<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"WARNING"</span><span class="w"> </span>sistema-original.log
+</code></pre></div>
+<h4 id="prevenção_10">Prevenção<a class="headerlink" href="#prevenção_10" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Expressão</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[ABC]</td>
+<td>Um caractere A, B ou C</td>
+</tr>
+<tr>
+<td>[0-9]</td>
+<td>Um caractere numérico</td>
+</tr>
+<tr>
+<td>ERROR ou WARNING com operador de alternância</td>
+<td>Alternativa entre palavras completas</td>
+</tr>
+</tbody>
+</table>
+<p>Utilizar expressões regulares estendidas quando houver necessidade de combinar múltiplos padrões.</p>
+<hr />
+<h3 id="arq-012--relatório-gerado-sem-conteúdo">ARQ-012 — Relatório gerado sem conteúdo<a class="headerlink" href="#arq-012--relatório-gerado-sem-conteúdo" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Redirecionamento.</p>
+<h4 id="sintoma_11">Sintoma<a class="headerlink" href="#sintoma_11" title="Permanent link">&para;</a></h4>
+<p>O arquivo de relatório existe, mas não possui conteúdo.</p>
+<h4 id="possíveis-causas_1">Possíveis causas<a class="headerlink" href="#possíveis-causas_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Expressão regular incorreta.</li>
+<li>Ausência de registros correspondentes.</li>
+<li>Arquivo de origem incorreto.</li>
+<li>Falha na execução do comando.</li>
+<li>Truncamento do arquivo pelo redirecionamento.</li>
+</ul>
+<p>Exemplo identificado no laboratório:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>grep<span class="w"> </span><span class="s2">"ERROR,WARNING"</span><span class="w"> </span>sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<p>A expressão procura a sequência literal ERROR,WARNING, que não existe no log simulado.</p>
+<h4 id="diagnóstico_7">Diagnóstico<a class="headerlink" href="#diagnóstico_7" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>eventos-criticos.txt
+<a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>wc<span class="w"> </span>-l<span class="w"> </span>eventos-criticos.txt
+<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>cat<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<p>Testar a pesquisa sem redirecionamento:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log
+</code></pre></div>
+<p>Consultar imediatamente o código de saída:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</code></pre></div>
+<h4 id="interpretação">Interpretação<a class="headerlink" href="#interpretação" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Código do grep</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Registros correspondentes encontrados</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Nenhum registro correspondente</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Erro durante a execução</td>
+</tr>
+</tbody>
+</table>
+<h4 id="solução_11">Solução<a class="headerlink" href="#solução_11" title="Permanent link">&para;</a></h4>
+<p>Após confirmar a origem e validar a pesquisa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<h4 id="validação_8">Validação<a class="headerlink" href="#validação_8" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>eventos-criticos.txt
+<a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>cat<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<h4 id="prevenção_11">Prevenção<a class="headerlink" href="#prevenção_11" title="Permanent link">&para;</a></h4>
+<p>Sempre testar a pesquisa antes de redirecionar sua saída.</p>
+<div class="admonition warning">
+<p class="admonition-title">Redirecionamento</p>
+<p>O shell pode criar ou truncar o arquivo de destino antes da execução do grep.</p>
+<p>A existência do arquivo não comprova que a pesquisa foi executada corretamente.</p>
+</div>
+<hr />
+<h3 id="arq-013--redirecionamento-para-um-diretório">ARQ-013 — Redirecionamento para um diretório<a class="headerlink" href="#arq-013--redirecionamento-para-um-diretório" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Redirecionamento.</p>
+<h4 id="sintoma_12">Sintoma<a class="headerlink" href="#sintoma_12" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>Is a directory
+</code></pre></div>
+<h4 id="causa-identificada_10">Causa identificada<a class="headerlink" href="#causa-identificada_10" title="Permanent link">&para;</a></h4>
+<p>O destino informado no redirecionamento corresponde a um diretório.</p>
+<p>Exemplo incorreto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>../relatorios/
+</code></pre></div>
+<h4 id="solução_12">Solução<a class="headerlink" href="#solução_12" title="Permanent link">&para;</a></h4>
+<p>Informar o nome completo do arquivo de destino:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>../relatorios/eventos-criticos.txt
+</code></pre></div>
+<h4 id="validação_9">Validação<a class="headerlink" href="#validação_9" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>../relatorios/
+<a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a>wc<span class="w"> </span>-l<span class="w"> </span>../relatorios/eventos-criticos.txt
+</code></pre></div>
+<h4 id="prevenção_12">Prevenção<a class="headerlink" href="#prevenção_12" title="Permanent link">&para;</a></h4>
+<p>Confirmar se o destino informado é um arquivo ou outro recurso apropriado para receber a saída.</p>
+<hr />
+<h3 id="arq-014--parâmetro-inválido-no-wc">ARQ-014 — Parâmetro inválido no wc<a class="headerlink" href="#arq-014--parâmetro-inválido-no-wc" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Sintaxe.</p>
+<h4 id="sintoma_13">Sintoma<a class="headerlink" href="#sintoma_13" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>invalid option
+</code></pre></div>
+<h4 id="causa-identificada_11">Causa identificada<a class="headerlink" href="#causa-identificada_11" title="Permanent link">&para;</a></h4>
+<p>Utilização de um parâmetro inexistente para realizar a contagem de linhas.</p>
+<p>Exemplo incorreto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a>wc<span class="w"> </span>-n<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<h4 id="solução_13">Solução<a class="headerlink" href="#solução_13" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<h4 id="validação_10">Validação<a class="headerlink" href="#validação_10" title="Permanent link">&para;</a></h4>
+<p>Resultado esperado no Chamado 008:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a>5 eventos-criticos.txt
+</code></pre></div>
+<h4 id="prevenção_13">Prevenção<a class="headerlink" href="#prevenção_13" title="Permanent link">&para;</a></h4>
+<p>Consultar a documentação:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>wc<span class="w"> </span>--help
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-l</td>
+<td>Contar caracteres de nova linha</td>
+</tr>
+<tr>
+<td>-w</td>
+<td>Contar palavras</td>
+</tr>
+<tr>
+<td>-c</td>
+<td>Contar bytes</td>
+</tr>
+<tr>
+<td>-m</td>
+<td>Contar caracteres</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="arq-015--relatórios-armazenados-no-diretório-incorreto">ARQ-015 — Relatórios armazenados no diretório incorreto<a class="headerlink" href="#arq-015--relatórios-armazenados-no-diretório-incorreto" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Organização de evidências.</p>
+<h4 id="sintoma_14">Sintoma<a class="headerlink" href="#sintoma_14" title="Permanent link">&para;</a></h4>
+<p>Arquivos de relatório armazenados junto à cópia do log utilizado como evidência.</p>
+<h4 id="causa-identificada_12">Causa identificada<a class="headerlink" href="#causa-identificada_12" title="Permanent link">&para;</a></h4>
+<p>Redirecionamento realizado sem considerar a estrutura de diretórios definida para o chamado.</p>
+<h4 id="diagnóstico_8">Diagnóstico<a class="headerlink" href="#diagnóstico_8" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos/chamado-008
+</code></pre></div>
+<h4 id="solução_14">Solução<a class="headerlink" href="#solução_14" title="Permanent link">&para;</a></h4>
+<p>Acessar o diretório de evidências:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos/chamado-008/evidencias
+</code></pre></div>
+<p>Movimentar os relatórios:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a>mv<span class="w"> </span>alertas.txt<span class="w"> </span>erros.txt<span class="w"> </span>informativos.txt<span class="w"> </span>../relatorios/
+</code></pre></div>
+<h4 id="validação_11">Validação<a class="headerlink" href="#validação_11" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a>ls<span class="w"> </span>-la
+<a id="__codelineno-67-2" name="__codelineno-67-2" href="#__codelineno-67-2"></a>ls<span class="w"> </span>-la<span class="w"> </span>../relatorios/
+</code></pre></div>
+<p>Estrutura de referência:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a>chamado-008/
+<a id="__codelineno-68-2" name="__codelineno-68-2" href="#__codelineno-68-2"></a>├── evidencias/
+<a id="__codelineno-68-3" name="__codelineno-68-3" href="#__codelineno-68-3"></a>│   └── sistema-original.log
+<a id="__codelineno-68-4" name="__codelineno-68-4" href="#__codelineno-68-4"></a>└── relatorios/
+<a id="__codelineno-68-5" name="__codelineno-68-5" href="#__codelineno-68-5"></a>    ├── alertas.txt
+<a id="__codelineno-68-6" name="__codelineno-68-6" href="#__codelineno-68-6"></a>    ├── erros.txt
+<a id="__codelineno-68-7" name="__codelineno-68-7" href="#__codelineno-68-7"></a>    ├── eventos-criticos.txt
+<a id="__codelineno-68-8" name="__codelineno-68-8" href="#__codelineno-68-8"></a>    └── informativos.txt
+</code></pre></div>
+<h4 id="prevenção_14">Prevenção<a class="headerlink" href="#prevenção_14" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Definir a estrutura antes de iniciar a investigação.</li>
+<li>Separar evidências dos resultados de análise.</li>
+<li>Confirmar os caminhos de destino.</li>
+<li>Validar a organização após cada etapa.</li>
+</ul>
+<hr />
+<h3 id="arq-016--duplicação-de-registros-em-relatórios">ARQ-016 — Duplicação de registros em relatórios<a class="headerlink" href="#arq-016--duplicação-de-registros-em-relatórios" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Redirecionamento.</p>
+<h4 id="sintoma_15">Sintoma<a class="headerlink" href="#sintoma_15" title="Permanent link">&para;</a></h4>
+<p>O relatório apresenta quantidade de registros superior à esperada.</p>
+<h4 id="possível-causa">Possível causa<a class="headerlink" href="#possível-causa" title="Permanent link">&para;</a></h4>
+<p>Execução repetida de comandos utilizando o operador &gt;&gt;.</p>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>sistema.log<span class="w"> </span>&gt;&gt;<span class="w"> </span>erros.txt
+</code></pre></div>
+<p>Cada nova execução adiciona novamente os registros encontrados.</p>
+<h4 id="diagnóstico_9">Diagnóstico<a class="headerlink" href="#diagnóstico_9" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>erros.txt
+<a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a>cat<span class="w"> </span>erros.txt
+<a id="__codelineno-70-3" name="__codelineno-70-3" href="#__codelineno-70-3"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<h4 id="solução_15">Solução<a class="headerlink" href="#solução_15" title="Permanent link">&para;</a></h4>
+<p>Quando o objetivo for regenerar integralmente um relatório derivado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>sistema.log<span class="w"> </span>&gt;<span class="w"> </span>erros.txt
+</code></pre></div>
+<h4 id="validação_12">Validação<a class="headerlink" href="#validação_12" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>erros.txt
+<a id="__codelineno-72-2" name="__codelineno-72-2" href="#__codelineno-72-2"></a>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<p>Os resultados devem corresponder quando o relatório contém exclusivamente as linhas selecionadas.</p>
+<h4 id="prevenção_15">Prevenção<a class="headerlink" href="#prevenção_15" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Aplicação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&gt;</td>
+<td>Criar ou regenerar um relatório</td>
+</tr>
+<tr>
+<td>&gt;&gt;</td>
+<td>Adicionar novos dados intencionalmente</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Preservação de informações</p>
+<p>Antes de sobrescrever um relatório, confirme que ele pode ser regenerado e que não contém informações adicionais que precisam ser preservadas.</p>
+</div>
+<hr />
+<h3 id="arq-017--alteração-da-sequência-cronológica-dos-eventos">ARQ-017 — Alteração da sequência cronológica dos eventos<a class="headerlink" href="#arq-017--alteração-da-sequência-cronológica-dos-eventos" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Análise de logs.</p>
+<h4 id="sintoma_16">Sintoma<a class="headerlink" href="#sintoma_16" title="Permanent link">&para;</a></h4>
+<p>Os registros do relatório consolidado estão agrupados por classificação, em vez de seguir a sequência do arquivo original.</p>
+<h4 id="causa-identificada_13">Causa identificada<a class="headerlink" href="#causa-identificada_13" title="Permanent link">&para;</a></h4>
+<p>Execução de pesquisas separadas, adicionando os resultados ao mesmo arquivo.</p>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>sistema.log<span class="w"> </span>&gt;<span class="w"> </span>eventos-criticos.txt
+<a id="__codelineno-73-2" name="__codelineno-73-2" href="#__codelineno-73-2"></a>grep<span class="w"> </span><span class="s2">"WARNING"</span><span class="w"> </span>sistema.log<span class="w"> </span>&gt;&gt;<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<p>O resultado apresenta primeiro os erros e posteriormente os alertas.</p>
+<h4 id="solução_16">Solução<a class="headerlink" href="#solução_16" title="Permanent link">&para;</a></h4>
+<p>Realizar uma única pesquisa utilizando múltiplos padrões:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema.log<span class="w"> </span>&gt;<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<h4 id="validação_13">Validação<a class="headerlink" href="#validação_13" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a>cat<span class="w"> </span>eventos-criticos.txt
+</code></pre></div>
+<p>Resultado esperado no laboratório:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a>08:10 WARNING Uso de memoria elevado
+<a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a>08:15 ERROR Falha na conexao com banco de dados
+<a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a>08:25 ERROR Falha na autenticacao
+<a id="__codelineno-76-4" name="__codelineno-76-4" href="#__codelineno-76-4"></a>08:30 WARNING Espaco em disco reduzido
+<a id="__codelineno-76-5" name="__codelineno-76-5" href="#__codelineno-76-5"></a>08:40 ERROR Falha na execucao do backup
+</code></pre></div>
+<h4 id="prevenção_16">Prevenção<a class="headerlink" href="#prevenção_16" title="Permanent link">&para;</a></h4>
+<p>Utilizar uma única pesquisa para preservar a ordem original dos registros.</p>
+<div class="admonition note">
+<p class="admonition-title">Ordem cronológica</p>
+<p>O grep preserva a ordem das linhas do arquivo pesquisado.</p>
+<p>Ele não realiza automaticamente a ordenação por data ou horário.</p>
+</div>
+<hr />
+<h3 id="arq-018--quantidade-incorreta-de-linhas-no-head-e-tail">ARQ-018 — Quantidade incorreta de linhas no head e tail<a class="headerlink" href="#arq-018--quantidade-incorreta-de-linhas-no-head-e-tail" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Sintaxe.</p>
+<h4 id="sintoma_17">Sintoma<a class="headerlink" href="#sintoma_17" title="Permanent link">&para;</a></h4>
+<p>O comando apresenta dez linhas quando a necessidade era consultar uma quantidade específica de registros.</p>
+<h4 id="causa-identificada_14">Causa identificada<a class="headerlink" href="#causa-identificada_14" title="Permanent link">&para;</a></h4>
+<p>Execução sem informar o parâmetro -n.</p>
+<h4 id="solução_17">Solução<a class="headerlink" href="#solução_17" title="Permanent link">&para;</a></h4>
+<p>Consultar as primeiras três linhas:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a>head<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<p>Consultar as últimas três linhas:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>sistema.log
+</code></pre></div>
+<h4 id="validação_14">Validação<a class="headerlink" href="#validação_14" title="Permanent link">&para;</a></h4>
+<p>Conferir a quantidade de registros apresentados.</p>
+<h4 id="prevenção_17">Prevenção<a class="headerlink" href="#prevenção_17" title="Permanent link">&para;</a></h4>
+<p>Lembrar que head e tail exibem dez linhas por padrão, quando disponíveis.</p>
+<hr />
+<h3 id="arq-019--falha-ao-retornar-ao-diretório-anterior">ARQ-019 — Falha ao retornar ao diretório anterior<a class="headerlink" href="#arq-019--falha-ao-retornar-ao-diretório-anterior" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Navegação.</p>
+<h4 id="sintoma_18">Sintoma<a class="headerlink" href="#sintoma_18" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a>command not found
+</code></pre></div>
+<h4 id="causa-identificada_15">Causa identificada<a class="headerlink" href="#causa-identificada_15" title="Permanent link">&para;</a></h4>
+<p>Ausência de espaço entre o comando cd e o argumento.</p>
+<p>Exemplo incorreto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a>cd-
+</code></pre></div>
+<h4 id="solução_18">Solução<a class="headerlink" href="#solução_18" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><span class="nb">cd</span><span class="w"> </span>-
+</code></pre></div>
+<h4 id="validação_15">Validação<a class="headerlink" href="#validação_15" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="nb">pwd</span>
+</code></pre></div>
+<h4 id="prevenção_18">Prevenção<a class="headerlink" href="#prevenção_18" title="Permanent link">&para;</a></h4>
+<p>Respeitar a separação entre o comando e seus argumentos.</p>
+<hr />
+<h3 id="arq-020--dificuldade-na-listagem-recursiva">ARQ-020 — Dificuldade na listagem recursiva<a class="headerlink" href="#arq-020--dificuldade-na-listagem-recursiva" title="Permanent link">&para;</a></h3>
+<p><strong>Categoria:</strong> Navegação.</p>
+<h4 id="sintoma_19">Sintoma<a class="headerlink" href="#sintoma_19" title="Permanent link">&para;</a></h4>
+<p>Necessidade de visualizar arquivos e subdiretórios de uma estrutura completa.</p>
+<h4 id="diagnóstico_10">Diagnóstico<a class="headerlink" href="#diagnóstico_10" title="Permanent link">&para;</a></h4>
+<p>Consultar a documentação:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a>ls<span class="w"> </span>--help
+</code></pre></div>
+<h4 id="solução_19">Solução<a class="headerlink" href="#solução_19" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos
+</code></pre></div>
+<p>Para consultar especificamente a estrutura do chamado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos/chamado-008
+</code></pre></div>
+<h4 id="validação_16">Validação<a class="headerlink" href="#validação_16" title="Permanent link">&para;</a></h4>
+<p>Confirmar a existência dos diretórios e arquivos esperados.</p>
+<h4 id="prevenção_19">Prevenção<a class="headerlink" href="#prevenção_19" title="Permanent link">&para;</a></h4>
+<p>Consultar a documentação do comando sempre que houver dúvida sobre seus parâmetros.</p>
+<hr />
+<h2 id="procedimento-de-investigação--integridade-de-evidências">Procedimento de investigação — Integridade de evidências<a class="headerlink" href="#procedimento-de-investigação--integridade-de-evidências" title="Permanent link">&para;</a></h2>
+<h3 id="objetivo">Objetivo<a class="headerlink" href="#objetivo" title="Permanent link">&para;</a></h3>
+<p>Validar se uma cópia de arquivo apresenta conteúdo idêntico ao arquivo utilizado como origem.</p>
+<h3 id="procedimento">Procedimento<a class="headerlink" href="#procedimento" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a>diff<span class="w"> </span>~/lab_arquivos/logs/sistema.log<span class="w"> </span>~/lab_arquivos/chamado-008/evidencias/sistema-original.log
+<a id="__codelineno-86-2" name="__codelineno-86-2" href="#__codelineno-86-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</code></pre></div>
+<h3 id="interpretação_1">Interpretação<a class="headerlink" href="#interpretação_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Código de saída</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Conteúdo idêntico</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Diferenças identificadas</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Erro durante a comparação</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fluxo-de-investigação">Fluxo de investigação<a class="headerlink" href="#fluxo-de-investigação" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Comparar origem e evidência] --&gt; B[Executar diff]
+    B --&gt; C{Código de saída}
+    C --&gt;|0| D[Conteúdo idêntico]
+    C --&gt;|1| E[Investigar diferenças]
+    C --&gt;|2| F[Verificar caminhos e permissões]
+    E --&gt; G[Preservar arquivos existentes]
+    F --&gt; H[Corrigir condições da comparação]
+    H --&gt; B
+    D --&gt; I[Documentar resultado]
+    G --&gt; I</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Limites da comparação</p>
+<p>A igualdade de conteúdo não comprova a igualdade de todos os metadados nem a autenticidade histórica da evidência.</p>
+<p>Caso sejam identificadas diferenças, não sobrescreva automaticamente a evidência. Preserve os arquivos e investigue a origem das alterações.</p>
+</div>
+<hr />
+<h2 id="procedimento-de-investigação--correlação-de-eventos">Procedimento de investigação — Correlação de eventos<a class="headerlink" href="#procedimento-de-investigação--correlação-de-eventos" title="Permanent link">&para;</a></h2>
+<h3 id="cenário">Cenário<a class="headerlink" href="#cenário" title="Permanent link">&para;</a></h3>
+<p>Durante a análise do Chamado 008, foram identificados eventos relacionados ao armazenamento e à execução de backup.</p>
+<table>
+<thead>
+<tr>
+<th>Horário</th>
+<th>Evento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08:30</td>
+<td>Alerta de espaço reduzido em disco</td>
+</tr>
+<tr>
+<td>08:35</td>
+<td>Início do backup</td>
+</tr>
+<tr>
+<td>08:40</td>
+<td>Falha na execução do backup</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hipótese-inicial">Hipótese inicial<a class="headerlink" href="#hipótese-inicial" title="Permanent link">&para;</a></h3>
+<p>A falha na execução do backup pode estar relacionada à capacidade de armazenamento disponível.</p>
+<h3 id="verificações-recomendadas">Verificações recomendadas<a class="headerlink" href="#verificações-recomendadas" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a>df<span class="w"> </span>-h
+<a id="__codelineno-87-2" name="__codelineno-87-2" href="#__codelineno-87-2"></a>free<span class="w"> </span>-h
+<a id="__codelineno-87-3" name="__codelineno-87-3" href="#__codelineno-87-3"></a>top
+</code></pre></div>
+<p>Também devem ser identificados:</p>
+<ul>
+<li>O destino do backup.</li>
+<li>O espaço disponível no destino.</li>
+<li>O volume necessário para a operação.</li>
+<li>Os logs específicos do processo.</li>
+<li>As permissões de acesso.</li>
+<li>A disponibilidade do armazenamento.</li>
+</ul>
+<h3 id="fluxo-de-investigação_1">Fluxo de investigação<a class="headerlink" href="#fluxo-de-investigação_1" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Falha na execução do backup] --&gt; B[Consultar eventos anteriores]
+    B --&gt; C[Identificar alerta de armazenamento]
+    C --&gt; D[Levantar hipótese]
+    D --&gt; E[Identificar destino do backup]
+    E --&gt; F[Verificar capacidade e disponibilidade]
+    F --&gt; G[Consultar logs específicos]
+    G --&gt; H{Causa confirmada?}
+    H --&gt;|Sim| I[Planejar tratativa autorizada]
+    H --&gt;|Não| J[Investigar outras hipóteses]
+    I --&gt; K[Validar resultado após tratativa]
+    J --&gt; L[Documentar investigação]
+    K --&gt; L</code></pre>
+<h3 id="critérios-de-encerramento">Critérios de encerramento<a class="headerlink" href="#critérios-de-encerramento" title="Permanent link">&para;</a></h3>
+<p>A resolução deve ser confirmada mediante evidências adequadas, como:</p>
+<ul>
+<li>Identificação da causa da falha.</li>
+<li>Execução da tratativa necessária.</li>
+<li>Confirmação do funcionamento do processo.</li>
+<li>Validação do resultado do backup.</li>
+<li>Registro das atividades realizadas.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Diagnóstico preliminar</p>
+<p>A ocorrência de um alerta antes de uma falha não comprova uma relação causal.</p>
+<p>O último registro informando que o servidor estava operacional também não comprova a normalização de todos os serviços.</p>
+<p>No Chamado 008, essas verificações foram recomendadas para continuidade da investigação, não executadas como ações corretivas.</p>
+</div>
+<hr />
+<h2 id="checklist-de-troubleshooting--arquivos-e-logs">Checklist de troubleshooting — Arquivos e logs<a class="headerlink" href="#checklist-de-troubleshooting--arquivos-e-logs" title="Permanent link">&para;</a></h2>
+<h3 id="identificação">Identificação<a class="headerlink" href="#identificação" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Confirmar o servidor.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificar o usuário.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Confirmar o diretório atual.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificar o arquivo de origem.</li>
+</ul>
+<h3 id="investigação">Investigação<a class="headerlink" href="#investigação" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verificar existência e permissões dos arquivos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Consultar o conteúdo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificar padrões de pesquisa.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Testar comandos antes de redirecionar resultados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verificar códigos de saída.</li>
+</ul>
+<h3 id="organização-de-evidências">Organização de evidências<a class="headerlink" href="#organização-de-evidências" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Preservar o arquivo de origem.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Separar evidências de relatórios.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Padronizar nomes de arquivos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Validar a quantidade de registros.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comparar o conteúdo da evidência quando necessário.</li>
+</ul>
+<h3 id="diagnóstico_11">Diagnóstico<a class="headerlink" href="#diagnóstico_11" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificar erros e alertas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Construir uma linha do tempo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Levantar hipóteses.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificar verificações adicionais.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Avaliar os impactos de possíveis tratativas.</li>
+</ul>
+<h3 id="documentação">Documentação<a class="headerlink" href="#documentação" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Registrar os procedimentos realizados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Registrar os resultados obtidos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Diferenciar evidências de hipóteses.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Documentar limitações.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Informar o status real do incidente.</li>
+</ul>
+<hr />
+<h2 id="referências-relacionadas">Referências relacionadas<a class="headerlink" href="#referências-relacionadas" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
+<li><a href="../chamados/chamado-008/">Chamado 008 — Falhas recorrentes em servidor de aplicação</a></li>
+<li><a href="../comandos/catalogo-de-comandos/">Catálogo de comandos Linux</a></li>
+</ul>
 <hr />
 <h2 id="4-navegação">4. Navegação<a class="headerlink" href="#4-navegação" title="Permanent link">&para;</a></h2>
 <ul>
