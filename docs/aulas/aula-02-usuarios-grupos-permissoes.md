@@ -1,27 +1,27 @@
-
 # Aula 02 — Usuários, grupos e permissões
 
-> Trilha de aprendizado: Administração de sistemas Linux  
-> Ambiente: Ubuntu Server — LAB-LINUX-01  
+> Trilha de aprendizado: Administração de Sistemas Linux  
+> Ambiente: Ubuntu Server (LAB-LINUX-01)  
 > Metodologia: teoria, laboratório e simulação de chamados  
 > Status: Concluída
 
 ## Índice
 
-- [Objetivo](#1-objetivo)
-- [Identidade e privilégios](#2-módulo-01--identidade-e-privilégios)
-- [Usuários e grupos](#3-módulo-02--usuários-e-grupos)
-- [Permissões Linux](#4-módulo-03--permissões-linux)
-- [Diferença entre arquivos e diretórios](#5-diferença-entre-arquivos-e-diretórios)
-- [Proprietários e grupos](#6-módulo-04--proprietários-e-grupos)
-- [Revogação de acessos](#7-módulo-05--revogação-de-acessos)
-- [Troubleshooting](#8-troubleshooting)
-- [Atividades práticas](#9-atividades-práticas)
-- [Competências desenvolvidas](#10-competências-desenvolvidas)
-- [Evolução do aprendizado](#11-evolução-do-aprendizado)
-- [Consolidação do aprendizado](#12-consolidação-do-aprendizado)
-- [Observação documental](#13-observação-documental)
-- [Próxima aula](#14-próxima-aula)
+- [1. Objetivo](#1-objetivo)
+- [2. Módulo 01 — Identidade e privilégios](#2-módulo-01--identidade-e-privilégios)
+- [3. Módulo 02 — Usuários e grupos](#3-módulo-02--usuários-e-grupos)
+- [4. Módulo 03 — Permissões Linux](#4-módulo-03--permissões-linux)
+- [5. Módulo 03 (continuação) — Diferença entre arquivos e diretórios](#5-módulo-03-continuação--diferença-entre-arquivos-e-diretórios)
+- [6. Módulo 04 — Proprietários e grupos](#6-módulo-04--proprietários-e-grupos)
+- [7. Módulo 05 — Revogação de acessos](#7-módulo-05--revogação-de-acessos)
+- [8. Troubleshooting](#8-troubleshooting)
+- [9. Atividades práticas](#9-atividades-práticas)
+- [10. Competências desenvolvidas](#10-competências-desenvolvidas)
+- [11. Evolução do aprendizado](#11-evolução-do-aprendizado)
+- [12. Consolidação do aprendizado](#12-consolidação-do-aprendizado)
+- [13. Observação documental](#13-observação-documental)
+- [14. Próxima aula](#14-próxima-aula)
+- [15. Navegação](#15-navegação)
 
 ---
 
@@ -215,7 +215,7 @@ Proprietário  Grupo   Outros
 - Validar as permissões após alterações.
 - Considerar os impactos sobre aplicações e serviços.
 
-## 5. Diferença entre arquivos e diretórios
+## 5. Módulo 03 (continuação) — Diferença entre arquivos e diretórios
 
 ### 5.1. Permissões em arquivos
 
@@ -497,14 +497,14 @@ de preservar os arquivos para auditoria.
 
 ```mermaid
 flowchart TD
-    A[Solicitação de revogação] --> B[Identificar usuário]
-    B --> C[Bloquear senha]
-    C --> D[Expirar conta]
-    D --> E[Remover grupos de acesso]
-    E --> F[Verificar sessões e processos]
-    F --> G[Validar autenticação]
-    G --> H[Preservar dados]
-    H --> I[Documentar procedimento]
+    A["Solicitação de revogação"] --> B["Identificar usuário"]
+    B --> C["Bloquear senha"]
+    C --> D["Expirar conta"]
+    D --> E["Remover grupos de acesso"]
+    E --> F["Verificar sessões e processos"]
+    F --> G["Validar autenticação"]
+    G --> H["Preservar dados"]
+    H --> I["Documentar procedimento"]
 ```
 
 ### 7.13. Cuidados de segurança
@@ -1067,8 +1067,10 @@ Os chamados 004 e 005 foram reconstruídos como cenários
 técnicos de referência. A associação aos enunciados
 originais permanece provisória.
 
-O Chamado 007 possui documentação detalhada das
-evidências disponíveis durante o laboratório prático.
+O Chamado 007 possui tabela resumida dos resultados
+observados durante o laboratório prático, porém as
+evidências brutas de terminal não constam no material
+recuperado.
 
 ## 14. Próxima aula
 
@@ -1081,17 +1083,17 @@ base para atividades de manipulação de arquivos,
 localização de informações e administração de
 sistemas Linux.
 
-**Próxima aula:** Aula 03 — Gerenciamento de arquivos
-e diretórios.
+**Próxima aula:** [Planejamento — Aulas 03 a 05](planejamento-aulas-03-a-05.md)
 
 ---
 
 ## 15. Navegação
 
-- [Página inicial do projeto](../README.md)
+- [Página inicial](../index.md)
 - [Aula anterior — Fundamentos Linux](aula-01-fundamentos-linux.md)
 - [Chamado 003](../chamados/chamado-003.md)
 - [Chamado 004](../chamados/chamado-004.md)
 - [Chamado 005](../chamados/chamado-005.md)
 - [Chamado 006](../chamados/chamado-006.md)
 - [Chamado 007](../chamados/chamado-007.md)
+- [Próxima aula — Planejamento (03 a 05)](planejamento-aulas-03-a-05.md)

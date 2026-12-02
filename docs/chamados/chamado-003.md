@@ -1,4 +1,3 @@
-
 # Chamado 003 — Provisionamento de usuários e grupos
 
 ## 1. Identificação
@@ -6,13 +5,15 @@
 - Servidor: LAB-LINUX-01.
 - Categoria: Administração Linux.
 - Tipo: Provisionamento de acesso.
-- Status documental: Parcialmente recuperado e reconstruído.
+- Status documental: Parcialmente recuperado.
 
 ## 2. Vínculo com a aula
 
 [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
 
-**Módulo relacionado:** Usuários e grupos.
+**Módulos relacionados:**
+
+- Módulo 02 — Usuários e grupos.
 
 ## 3. Cenário reconstruído
 
@@ -75,15 +76,15 @@ A utilização do parâmetro `-aG` permite acrescentar o grupo suplementar sem r
 
 ```mermaid
 flowchart TD
-    A[Solicitação de acesso] --> B[Identificar requisitos]
-    B --> C[Criar usuário]
-    C --> D[Criar grupo]
-    D --> E[Associar usuário ao grupo]
-    E --> F[Validar identidade e grupos]
-    F --> G[Verificar privilégios administrativos]
-    G --> H[Testar autenticação]
-    H --> I[Validar diretório pessoal]
-    I --> J[Documentar procedimento]
+    A["Solicitação de acesso"] --> B["Identificar requisitos"]
+    B --> C["Criar usuário"]
+    C --> D["Criar grupo"]
+    D --> E["Associar usuário ao grupo"]
+    E --> F["Validar identidade e grupos"]
+    F --> G["Verificar privilégios administrativos"]
+    G --> H["Testar autenticação"]
+    H --> I["Validar diretório pessoal"]
+    I --> J["Documentar procedimento"]
 ```
 
 ## 6. Validação
@@ -164,7 +165,7 @@ As informações apresentadas foram recuperadas do histórico do laboratório da
 
 Não foi recuperada uma transcrição integral dos comandos e resultados associados especificamente a este chamado.
 
-## 8. Troubleshooting e correções conceituais
+## 8. Troubleshooting
 
 ### 8.1. Criação de grupos
 
@@ -307,6 +308,12 @@ Os conhecimentos trabalhados neste cenário podem ser aplicados em atividades co
 - Revisão de acessos.
 - Investigação de problemas de autenticação e autorização.
 - Padronização de procedimentos de administração Linux.
+
+### 11.3. Boas práticas
+
+- Sempre utilizar `-aG` ao acrescentar grupos suplementares para não remover associações existentes.
+- Aplicar o princípio do menor privilégio evitando concessões desnecessárias de `sudo`.
+- Validar identidade, grupos e diretório pessoal após o provisionamento.
 
 ## 12. Observação documental
 

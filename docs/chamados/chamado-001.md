@@ -1,4 +1,3 @@
-
 # Chamado 001 — Identificação e diagnóstico de servidor Linux
 
 ## 1. Identificação
@@ -11,6 +10,11 @@
 ## 2. Vínculo com a aula
 
 [Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)
+
+**Módulos relacionados:**
+
+- Identificação do ambiente.
+- Análise de recursos computacionais.
 
 ## 3. Cenário reconstruído
 
@@ -74,31 +78,80 @@ ip route
 | `ip -br addr` | Consultar interfaces e endereços IP |
 | `ip route` | Consultar a tabela de roteamento |
 
+### 5.6. Fluxo de diagnóstico inicial
+
+```mermaid
+flowchart TD
+    A["Iniciar levantamento"] --> B["Identificar servidor e usuário"]
+    B --> C["Consultar sistema operacional"]
+    C --> D["Analisar memória e disco"]
+    D --> E["Verificar uptime e processos"]
+    E --> F["Consultar interfaces e rotas"]
+    F --> G["Documentar estado do ambiente"]
+```
+
 ## 6. Informações conhecidas do laboratório
 
 | Informação | Configuração |
 |---|---|
 | Hostname | LAB-LINUX-01 |
-| Usuário | lab_user |
+| Usuário | `lab_user` |
 | Sistema operacional | Ubuntu Server |
 | Virtualização | VirtualBox |
 | Memória identificada | Aproximadamente 3,3 GiB |
 | Disco virtual | 40 GB |
-| Interface de rede | enp0s3 |
-| Endereço IP | 10.0.2.15 |
-| Gateway | 10.0.2.2 |
+| Interface de rede | `enp0s3` |
+| Endereço IP | `10.0.2.15` |
+| Gateway | `10.0.2.2` |
 
 As informações acima foram recuperadas do histórico geral do laboratório, não de uma transcrição deste chamado.
 
-## 7. Critérios de validação técnica
+## 7. Troubleshooting
 
-- Identificar corretamente o servidor.
-- Interpretar os indicadores de memória.
-- Identificar o espaço disponível em disco.
-- Interpretar as informações de rede.
-- Identificar processos e consumo de recursos.
+### 7.1. Comando `cat` aparentemente travado
 
-## 8. Conhecimentos relacionados
+**Sintoma**
+
+O terminal permanece aguardando uma ação após a execução de `cat`.
+
+**Causa**
+
+O comando foi executado sem informar um arquivo como argumento, aguardando dados pela entrada padrão.
+
+**Diagnóstico / Solução**
+
+Utilizar `Ctrl+C` ou `Ctrl+D` para encerrar a operação e informar o caminho completo do arquivo na execução correta (ex.: `cat /etc/os-release`).
+
+**Aprendizado**
+
+Interpretar o comportamento da entrada padrão antes de assumir falha no sistema.
+
+### 7.2. Interpretação da memória RAM livre
+
+**Sintoma**
+
+Valor baixo no campo `free` ao executar `free -h`.
+
+**Diagnóstico**
+
+Analisar principalmente o campo `available`, além da utilização de `swap` e dos processos em `top`.
+
+**Aprendizado**
+
+Pouca memória `free` não indica necessariamente falta de memória disponível para novas aplicações.
+
+## 8. Critérios de validação técnica
+
+| Requisito | Resultado esperado |
+|---|---|
+| Identificação do servidor | Hostname `LAB-LINUX-01` e usuário `lab_user` confirmados |
+| Sistema operacional | Distribuição identificada via `/etc/os-release` |
+| Memória RAM | Indicadores `total`, `used`, `free` e `available` interpretados |
+| Armazenamento | Utilização da partição `/` verificada com `df -h /` |
+| Processos e carga | `uptime` e `top` consultados |
+| Rede | Interface `enp0s3`, IP `10.0.2.15` e rota padrão identificados |
+
+## 9. Conhecimentos relacionados
 
 - Identificação de ambientes Linux.
 - Monitoramento básico de infraestrutura.
@@ -107,15 +160,35 @@ As informações acima foram recuperadas do histórico geral do laboratório, n�
 - Diagnóstico inicial de servidores.
 - Identificação de interfaces e configurações de rede.
 
-## 9. Aprendizados técnicos
+## 10. Aprendizados técnicos
 
 O cenário contribui para a compreensão dos procedimentos iniciais de diagnóstico de servidores Linux.
 
 O levantamento de informações sobre o sistema operacional, memória, armazenamento, processos e conectividade permite estabelecer uma visão inicial do ambiente antes da investigação de incidentes ou da execução de atividades administrativas.
 
-A utilização desses comandos também estabelece uma base para atividades posteriores de monitoramento, troubleshooting e administração de infraestrutura.
+### 10.1. Evolução do conhecimento
 
-## 10. Observação documental
+| Conhecimento | Aprendizado |
+|---|---|
+| Identificação do ambiente | Uso sistemático de `hostname`, `whoami` e `/etc/os-release` |
+| Memória RAM | Diferenciação entre memória `free` e `available` |
+| Armazenamento | Leitura da ocupação do sistema de arquivos |
+| Processos | Consulta de carga média e consumo em tempo real |
+| Redes | Levantamento inicial de interface, IP e gateway |
+
+### 10.2. Aplicação em ambientes corporativos
+
+- Levantamento inicial de servidores recém-provisionados.
+- Checagem de saúde básica antes de janelas de manutenção.
+- Coleta preliminar de contexto durante abertura de incidentes.
+
+### 10.3. Boas práticas
+
+- Sempre confirmar hostname e usuário conectado antes de executar alterações.
+- Analisar o campo `available` ao avaliar pressão de memória.
+- Registrar o estado inicial do servidor antes de intervenções.
+
+## 11. Observação documental
 
 Este chamado foi reconstruído retrospectivamente com base nos conteúdos estudados na Aula 01.
 
@@ -127,7 +200,7 @@ Todos os cenários são desenvolvidos em ambiente de laboratório.
 
 ---
 
-## 11. Navegação
+## 12. Navegação
 
 - [Página inicial](../index.md)
 - [Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)

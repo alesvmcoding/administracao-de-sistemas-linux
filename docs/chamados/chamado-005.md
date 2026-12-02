@@ -1,4 +1,3 @@
-
 # Chamado 005 — Revogação de acessos de usuário
 
 ## 1. Identificação
@@ -12,7 +11,9 @@
 
 [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
 
-**Módulo relacionado:** Revogação de acessos.
+**Módulos relacionados:**
+
+- Módulo 05 — Revogação de acessos.
 
 ## 3. Cenário reconstruído
 
@@ -79,14 +80,14 @@ pgrep -a -u analista01
 
 ```mermaid
 flowchart TD
-    A[Solicitação de revogação] --> B[Identificar usuário e acessos]
-    B --> C[Bloquear senha]
-    C --> D[Expirar conta]
-    D --> E[Remover grupos de acesso]
-    E --> F[Verificar sessões e processos]
-    F --> G[Validar autenticação]
-    G --> H[Preservar dados]
-    H --> I[Documentar procedimento]
+    A["Solicitação de revogação"] --> B["Identificar usuário e acessos"]
+    B --> C["Bloquear senha"]
+    C --> D["Expirar conta"]
+    D --> E["Remover grupos de acesso"]
+    E --> F["Verificar sessões e processos"]
+    F --> G["Validar autenticação"]
+    G --> H["Preservar dados"]
+    H --> I["Documentar procedimento"]
 ```
 
 O fluxograma representa uma referência educacional para o processo de revogação de acessos em servidores Linux.
@@ -450,22 +451,22 @@ Verificar, quando aplicável:
 
 ```mermaid
 flowchart LR
-    A[Revogação de acessos] --> B[Identidade]
-    A --> C[Autorizações]
-    A --> D[Sessões e processos]
-    A --> E[Credenciais externas]
-    A --> F[Preservação de dados]
+    A["Revogação de acessos"] --> B["Identidade"]
+    A --> C["Autorizações"]
+    A --> D["Sessões e processos"]
+    A --> E["Credenciais externas"]
+    A --> F["Preservação de dados"]
 
-    B --> G[Bloqueio e expiração]
-    C --> H[Grupos e privilégios]
-    D --> I[Verificação e tratamento]
-    E --> J[Chaves e tokens]
-    F --> K[Retenção e auditoria]
+    B --> G["Bloqueio e expiração"]
+    C --> H["Grupos e privilégios"]
+    D --> I["Verificação e tratamento"]
+    E --> J["Chaves e tokens"]
+    F --> K["Retenção e auditoria"]
 ```
 
 O processo de desligamento não deve ser limitado ao bloqueio da senha do usuário.
 
-## 15. Checklist de validação técnica
+## 15. Critérios de validação técnica
 
 | Verificação | Resultado esperado |
 |---|---|

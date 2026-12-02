@@ -1,27 +1,28 @@
-
 # Aula 01 — Fundamentos Linux
 
-> Trilha de aprendizado: Linux System Administration  
-> Ambiente: Ubuntu Server  
+> Trilha de aprendizado: Administração de Sistemas Linux  
+> Ambiente: Ubuntu Server (LAB-LINUX-01)  
 > Metodologia: teoria, laboratório e simulação de chamados  
 > Status: Concluída
 
 ## Índice
 
-- [Objetivo](#1-objetivo)
-- [Ambiente de laboratório](#2-ambiente-de-laboratório)
-- [Identificação do ambiente](#3-identificação-do-ambiente)
-- [Diagnóstico de rede](#4-diagnóstico-de-rede)
-- [Gerenciamento de pacotes](#5-gerenciamento-de-pacotes)
-- [Configuração do SSH](#6-configuração-do-ssh)
-- [Gerenciamento de serviços](#7-gerenciamento-de-serviços)
-- [Acesso remoto](#8-acesso-remoto)
-- [Estrutura de diretórios](#9-estrutura-de-diretórios)
-- [Troubleshooting](#10-troubleshooting)
-- [Atividades práticas](#11-atividades-práticas)
-- [Evolução do aprendizado](#12-evolução-do-aprendizado)
-- [Competências desenvolvidas](#13-competências-desenvolvidas)
-- [Próximos passos](#14-próximos-passos)
+- [1. Objetivo](#1-objetivo)
+- [2. Ambiente de laboratório](#2-ambiente-de-laboratório)
+- [3. Identificação do ambiente](#3-identificação-do-ambiente)
+- [4. Diagnóstico de rede](#4-diagnóstico-de-rede)
+- [5. Gerenciamento de pacotes](#5-gerenciamento-de-pacotes)
+- [6. Configuração do SSH](#6-configuração-do-ssh)
+- [7. Gerenciamento de serviços](#7-gerenciamento-de-serviços)
+- [8. Acesso remoto](#8-acesso-remoto)
+- [9. Estrutura de diretórios](#9-estrutura-de-diretórios)
+- [10. Troubleshooting](#10-troubleshooting)
+- [11. Atividades práticas](#11-atividades-práticas)
+- [12. Competências desenvolvidas](#12-competências-desenvolvidas)
+- [13. Evolução do aprendizado](#13-evolução-do-aprendizado)
+- [14. Observação documental](#14-observação-documental)
+- [15. Próxima aula](#15-próxima-aula)
+- [16. Navegação](#16-navegação)
 
 ---
 
@@ -329,10 +330,10 @@ de portas no VirtualBox.
 
 ```mermaid
 flowchart LR
-    A[Windows / PowerShell]
-    B[VirtualBox NAT - Porta 2222]
-    C[Ubuntu Server - Porta 22]
-    D[OpenSSH]
+    A["Windows / PowerShell"]
+    B["VirtualBox NAT - Porta 2222"]
+    C["Ubuntu Server - Porta 22"]
+    D["OpenSSH"]
 
     A --> B
     B --> C
@@ -382,7 +383,7 @@ da investigação e resolução dos problemas.
 **Sintoma**
 
 O terminal permaneceu aguardando uma ação após a
-execução do comando cat.
+execução do comando `cat`.
 
 **Causa**
 
@@ -391,7 +392,7 @@ fazendo com que aguardasse dados pela entrada padrão.
 
 **Solução**
 
-Utilizar Ctrl+C ou Ctrl+D para encerrar a operação.
+Utilizar `Ctrl+C` ou `Ctrl+D` para encerrar a operação.
 
 **Aprendizado**
 
@@ -490,70 +491,7 @@ Conhecimentos relacionados:
 - Gerenciamento de serviços.
 - Redirecionamento de portas.
 
-### 11.3. Integridade documental
-
-Os chamados 001 e 002 foram reconstruídos
-retrospectivamente com base nos conteúdos estudados
-e nas informações disponíveis do laboratório.
-
-Os documentos representam cenários técnicos de
-referência, não transcrições integrais dos
-atendimentos originais.
-
-## 12. Evolução do aprendizado
-
-### 12.1. Conhecimentos iniciais
-
-O início da trilha foi direcionado à familiarização
-com o terminal Linux, identificação do ambiente e
-execução de comandos administrativos fundamentais.
-
-### 12.2. Dificuldades identificadas
-
-- Interpretação dos indicadores de memória.
-- Identificação de processos em execução.
-- Diferenciação entre serviços ativos e habilitados.
-- Compreensão dos comandos apt update e apt upgrade.
-- Sintaxe dos comandos administrativos.
-- Configuração do acesso remoto em ambiente virtualizado.
-
-### 12.3. Ações de desenvolvimento
-
-- Revisão dos conceitos fundamentais.
-- Repetição dos procedimentos em laboratório.
-- Simulação de situações de suporte técnico.
-- Investigação de erros durante a execução.
-- Correção de comandos e procedimentos.
-- Consolidação dos conhecimentos por meio de
-  exercícios teóricos e práticos.
-
-### 12.4. Evolução observada
-
-| Conhecimento | Evolução |
-|---|---|
-| Identificação do ambiente | Utilização dos comandos fundamentais de identificação |
-| Memória RAM | Compreensão da diferença entre free e available |
-| Armazenamento | Identificação da utilização do sistema de arquivos |
-| Processos | Consulta de processos e consumo de recursos |
-| Redes | Aplicação de uma sequência lógica de diagnóstico |
-| DNS | Identificação de possíveis falhas de resolução |
-| Pacotes | Diferenciação entre atualização de índices e pacotes |
-| Serviços | Compreensão dos estados e da inicialização automática |
-| SSH | Configuração e utilização de acesso remoto |
-| Troubleshooting | Investigação de erros de sintaxe e configuração |
-
-### 12.5. Resultado do aprendizado
-
-Ao concluir esta etapa, foi possível consolidar os
-conhecimentos fundamentais de administração Linux
-e desenvolver maior autonomia na identificação
-de ambientes e execução de procedimentos básicos.
-
-A evolução foi acompanhada por revisões, exercícios
-e atividades práticas, permitindo identificar
-dificuldades e trabalhar continuamente na sua correção.
-
-## 13. Competências desenvolvidas
+## 12. Competências desenvolvidas
 
 - [x] Identificação de servidores Linux.
 - [x] Consulta de informações do sistema operacional.
@@ -564,7 +502,7 @@ dificuldades e trabalhar continuamente na sua correção.
 - [x] Diagnóstico de conectividade.
 - [x] Identificação de problemas de resolução DNS.
 - [x] Gerenciamento básico de pacotes.
-- [x] Administração de serviços com systemctl.
+- [x] Administração de serviços com `systemctl`.
 - [x] Instalação e configuração do OpenSSH.
 - [x] Configuração de redirecionamento NAT.
 - [x] Administração remota pelo terminal.
@@ -575,7 +513,70 @@ As competências acima representam os conteúdos
 estudados e praticados nesta etapa da trilha,
 não uma certificação profissional.
 
-## 14. Próximos passos
+## 13. Evolução do aprendizado
+
+### 13.1. Conhecimentos iniciais
+
+O início da trilha foi direcionado à familiarização
+com o terminal Linux, identificação do ambiente e
+execução de comandos administrativos fundamentais.
+
+### 13.2. Dificuldades identificadas
+
+- Interpretação dos indicadores de memória.
+- Identificação de processos em execução.
+- Diferenciação entre serviços ativos e habilitados.
+- Compreensão dos comandos `apt update` e `apt upgrade`.
+- Sintaxe dos comandos administrativos.
+- Configuração do acesso remoto em ambiente virtualizado.
+
+### 13.3. Ações de desenvolvimento
+
+- Revisão dos conceitos fundamentais.
+- Repetição dos procedimentos em laboratório.
+- Simulação de situações de suporte técnico.
+- Investigação de erros durante a execução.
+- Correção de comandos e procedimentos.
+- Consolidação dos conhecimentos por meio de
+  exercícios teóricos e práticos.
+
+### 13.4. Evolução observada
+
+| Conhecimento | Evolução |
+|---|---|
+| Identificação do ambiente | Utilização dos comandos fundamentais de identificação |
+| Memória RAM | Compreensão da diferença entre `free` e `available` |
+| Armazenamento | Identificação da utilização do sistema de arquivos |
+| Processos | Consulta de processos e consumo de recursos |
+| Redes | Aplicação de uma sequência lógica de diagnóstico |
+| DNS | Identificação de possíveis falhas de resolução |
+| Pacotes | Diferenciação entre atualização de índices e pacotes |
+| Serviços | Compreensão dos estados e da inicialização automática |
+| SSH | Configuração e utilização de acesso remoto |
+| Troubleshooting | Investigação de erros de sintaxe e configuração |
+
+### 13.5. Resultado do aprendizado
+
+Ao concluir esta etapa, foi possível consolidar os
+conhecimentos fundamentais de administração Linux
+e desenvolver maior autonomia na identificação
+de ambientes e execução de procedimentos básicos.
+
+A evolução foi acompanhada por revisões, exercícios
+e atividades práticas, permitindo identificar
+dificuldades e trabalhar continuamente na sua correção.
+
+## 14. Observação documental
+
+Os chamados 001 e 002 foram reconstruídos
+retrospectivamente com base nos conteúdos estudados
+e nas informações disponíveis do laboratório.
+
+Os documentos representam cenários técnicos de
+referência, não transcrições integrais dos
+atendimentos originais.
+
+## 15. Próxima aula
 
 Com a conclusão dos fundamentos Linux, a próxima
 etapa é direcionada à administração de usuários,
@@ -589,9 +590,9 @@ de servidores.
 
 ---
 
-## Navegação
+## 16. Navegação
 
-- [Página inicial do projeto](../README.md)
+- [Página inicial](../index.md)
 - [Chamado 001](../chamados/chamado-001.md)
 - [Chamado 002](../chamados/chamado-002.md)
-- [Próxima aula](aula-02-usuarios-grupos-permissoes.md)
+- [Próxima aula — Usuários, grupos e permissões](aula-02-usuarios-grupos-permissoes.md)

@@ -1,4 +1,3 @@
-
 # Chamado 004 — Configuração de proprietários e permissões
 
 ## 1. Identificação
@@ -14,8 +13,8 @@
 
 **Módulos relacionados:**
 
-- Permissões Linux.
-- Proprietários e grupos.
+- Módulo 03 — Permissões Linux.
+- Módulo 04 — Proprietários e grupos.
 
 ## 3. Cenário reconstruído
 
@@ -87,15 +86,15 @@ sudo chmod 640 /opt/lab_monitoramento/relatorio.txt
 
 ```mermaid
 flowchart TD
-    A[Identificar requisitos de acesso]
-    B[Criar diretório e arquivo]
-    C[Configurar proprietários e grupos]
-    D[Aplicar permissões]
-    E[Validar configuração]
-    F[Testar acesso como usuário]
-    G{Permissões adequadas?}
-    H[Investigar e corrigir configuração]
-    I[Documentar resultados]
+    A["Identificar requisitos de acesso"]
+    B["Criar diretório e arquivo"]
+    C["Configurar proprietários e grupos"]
+    D["Aplicar permissões"]
+    E["Validar configuração"]
+    F["Testar acesso como usuário"]
+    G{"Permissões adequadas?"}
+    H["Investigar e corrigir configuração"]
+    I["Documentar resultados"]
 
     A --> B
     B --> C
@@ -428,7 +427,18 @@ id
 
 Sessões existentes podem manter as associações de grupos anteriores até que uma nova sessão seja iniciada.
 
-## 11. Conhecimentos relacionados
+## 11. Critérios de validação técnica
+
+| Requisito | Resultado esperado |
+|---|---|
+| Diretório criado | `/opt/lab_monitoramento` existente |
+| Arquivo criado | `/opt/lab_monitoramento/relatorio.txt` existente |
+| Proprietário e grupo | `lab_user:monitoramento` aplicados em ambos os recursos |
+| Permissão do diretório | `750` (`drwxr-x---`) aplicada |
+| Permissão do arquivo | `640` (`-rw-r-----`) aplicada |
+| Testes de acesso | Leitura permitida; escrita, criação, renomeação e exclusão negadas para `analista01` |
+
+## 12. Conhecimentos relacionados
 
 - Permissões numéricas.
 - Permissões simbólicas.
@@ -441,19 +451,19 @@ Sessões existentes podem manter as associações de grupos anteriores até que 
 - Troubleshooting de acessos.
 - Diferenciação entre permissões de arquivos e diretórios.
 
-## 12. Aprendizados técnicos
+## 13. Aprendizados técnicos
 
 O cenário contribui para a compreensão da relação entre identidade, propriedade e permissões em sistemas Linux.
 
 A configuração adequada desses elementos permite disponibilizar informações para determinados grupos sem conceder privilégios desnecessários.
 
-### 12.1. Evolução do conhecimento
+### 13.1. Evolução do conhecimento
 
 | Conhecimento | Aprendizado |
 |---|---|
 | Proprietários | Identificação e configuração dos responsáveis pelos recursos |
 | Grupos | Organização de acessos compartilhados |
-| Permissões numéricas | Interpretação das configurações 750 e 640 |
+| Permissões numéricas | Interpretação das configurações `750` e `640` |
 | Permissões simbólicas | Interpretação de leitura, escrita e execução |
 | Diretórios | Compreensão da relação entre travessia e acesso |
 | Arquivos | Diferenciação entre leitura e alteração de conteúdo |
@@ -461,7 +471,7 @@ A configuração adequada desses elementos permite disponibilizar informações 
 | Troubleshooting | Investigação de configurações incorretas |
 | Validação | Teste de operações utilizando contas não privilegiadas |
 
-### 12.2. Aplicação em ambientes corporativos
+### 13.2. Aplicação em ambientes corporativos
 
 Os conhecimentos trabalhados neste cenário podem ser aplicados em atividades como:
 
@@ -474,7 +484,7 @@ Os conhecimentos trabalhados neste cenário podem ser aplicados em atividades co
 - Proteção de informações contra alterações indevidas.
 - Padronização de ambientes Linux.
 
-### 12.3. Boas práticas
+### 13.3. Boas práticas
 
 - Aplicar o princípio do menor privilégio.
 - Utilizar grupos para organizar acessos.
@@ -485,7 +495,7 @@ Os conhecimentos trabalhados neste cenário podem ser aplicados em atividades co
 - Documentar as alterações realizadas.
 - Considerar os impactos sobre aplicações e serviços.
 
-## 13. Observação documental
+## 14. Observação documental
 
 Este chamado foi reconstruído com base nos conteúdos estudados durante a Aula 02.
 
@@ -501,7 +511,7 @@ Todos os cenários são desenvolvidos em ambiente de laboratório.
 
 ---
 
-## 14. Navegação
+## 15. Navegação
 
 - [Página inicial](../index.md)
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)

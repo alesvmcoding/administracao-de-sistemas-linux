@@ -1,4 +1,3 @@
-
 # Chamado 002 — Diagnóstico de conectividade e SSH
 
 ## 1. Identificação
@@ -11,6 +10,14 @@
 ## 2. Vínculo com a aula
 
 [Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)
+
+**Módulos relacionados:**
+
+- Diagnóstico de rede.
+- Gerenciamento de pacotes.
+- Configuração do SSH.
+- Gerenciamento de serviços.
+- Acesso remoto.
 
 ## 3. Cenário reconstruído
 
@@ -91,17 +98,17 @@ Uma falha de ping isolada não comprova indisponibilidade, pois o tráfego ICMP 
 
 ```mermaid
 flowchart TD
-    A[Iniciar diagnóstico] --> B[Verificar interface e endereço IP]
-    B --> C[Consultar tabela de roteamento]
-    C --> D{Loopback responde?}
-    D -->|Não| E[Investigar configuração local]
-    D -->|Sim| F{Gateway responde?}
-    F -->|Não| G[Investigar rede local e possíveis bloqueios]
-    F -->|Sim| H{IP externo responde?}
-    H -->|Não| I[Investigar roteamento e conectividade externa]
-    H -->|Sim| J{Nome de domínio resolve?}
-    J -->|Não| K[Investigar DNS]
-    J -->|Sim| L[Validar conectividade]
+    A["Iniciar diagnóstico"] --> B["Verificar interface e endereço IP"]
+    B --> C["Consultar tabela de roteamento"]
+    C --> D{"Loopback responde?"}
+    D -->|Não| E["Investigar configuração local"]
+    D -->|Sim| F{"Gateway responde?"}
+    F -->|Não| G["Investigar rede local e possíveis bloqueios"]
+    F -->|Sim| H{"IP externo responde?"}
+    H -->|Não| I["Investigar roteamento e conectividade externa"]
+    H -->|Sim| J{"Nome de domínio resolve?"}
+    J -->|Não| K["Investigar DNS"]
+    J -->|Sim| L["Validar conectividade"]
 ```
 
 O fluxo representa uma referência para investigação inicial. Os resultados devem ser interpretados em conjunto com outras evidências do ambiente.
@@ -160,14 +167,6 @@ sudo ss -tlnp
 | Inicialização automática | Enabled |
 | Porta do servidor | TCP 22 em escuta |
 
-### 8.2. Critérios de validação técnica
-
-- Confirmar que o OpenSSH está instalado.
-- Confirmar que o serviço está em execução.
-- Verificar se a inicialização automática está habilitada.
-- Identificar a porta utilizada pelo serviço.
-- Validar a possibilidade de conexão remota.
-
 ## 9. Redirecionamento de portas
 
 Configuração conhecida do laboratório VirtualBox:
@@ -184,11 +183,11 @@ Configuração conhecida do laboratório VirtualBox:
 
 ```mermaid
 flowchart LR
-    A[Windows / PowerShell]
-    B[Host - Porta 2222]
-    C[VirtualBox - NAT]
-    D[Ubuntu Server - Porta 22]
-    E[OpenSSH]
+    A["Windows / PowerShell"]
+    B["Host - Porta 2222"]
+    C["VirtualBox - NAT"]
+    D["Ubuntu Server - Porta 22"]
+    E["OpenSSH"]
 
     A --> B
     B --> C
@@ -204,7 +203,7 @@ ssh -p 2222 lab_user@127.0.0.1
 
 A conexão utiliza a porta 2222 do computador host, que é redirecionada pelo VirtualBox para a porta 22 do servidor Linux.
 
-## 10. Troubleshooting relacionado à aula
+## 10. Troubleshooting
 
 ### 10.1. Sintaxe incorreta do systemctl
 
@@ -268,7 +267,19 @@ ip route
 
 O funcionamento do acesso remoto depende tanto da configuração do serviço no servidor quanto da comunicação entre o cliente e o ambiente virtualizado.
 
-## 11. Conhecimentos relacionados
+## 11. Critérios de validação técnica
+
+| Requisito | Resultado esperado |
+|---|---|
+| Interface e IP | Interface `enp0s3` e endereço `10.0.2.15` identificados |
+| Gateway e conectividade | Comunicação com loopback, gateway e IP externo validada |
+| Resolução de nomes | Teste de domínio (`google.com`) validado |
+| Instalação OpenSSH | Pacote `openssh-server` instalado |
+| Serviço SSH | Serviço ativo (`active`) e habilitado (`enabled`) |
+| Porta em escuta | Porta TCP 22 em escuta no servidor |
+| Acesso remoto | Conexão via porta redirecionada `2222` funcional |
+
+## 12. Conhecimentos relacionados
 
 - Diagnóstico de redes.
 - Endereçamento IP.
@@ -282,7 +293,7 @@ O funcionamento do acesso remoto depende tanto da configuração do serviço no 
 - Virtualização e redes NAT.
 - Troubleshooting de conectividade.
 
-## 12. Aprendizados técnicos
+## 13. Aprendizados técnicos
 
 O cenário contribui para o desenvolvimento de uma abordagem estruturada de diagnóstico de conectividade em servidores Linux.
 
@@ -290,7 +301,7 @@ A realização de testes progressivos permite investigar diferentes pontos da co
 
 A configuração do OpenSSH também estabelece uma base para atividades de administração remota de servidores.
 
-### 12.1. Conceitos trabalhados
+### 13.1. Conceitos trabalhados
 
 | Conceito | Aprendizado |
 |---|---|
@@ -302,7 +313,19 @@ A configuração do OpenSSH também estabelece uma base para atividades de admin
 | NAT | Compreensão do redirecionamento de portas |
 | Troubleshooting | Investigação progressiva de possíveis causas |
 
-## 13. Observação documental
+### 13.2. Aplicação em ambientes corporativos
+
+- Diagnóstico progressivo de indisponibilidade de rede em servidores.
+- Provisionamento e validação de acesso administrativo remoto via SSH.
+- Validação de serviços e portas em escuta após implantação.
+
+### 13.3. Boas práticas
+
+- Seguir sequência progressiva nos testes de conectividade (loopback, gateway, IP externo, DNS).
+- Confirmar tanto o estado atual (`is-active`) quanto a inicialização automática (`is-enabled`) de serviços.
+- Atualizar índices com `apt update` antes da instalação de pacotes.
+
+## 14. Observação documental
 
 Este chamado foi reconstruído com base nos conteúdos estudados durante a Aula 01.
 
@@ -316,7 +339,7 @@ Todos os cenários são desenvolvidos em ambiente de laboratório.
 
 ---
 
-## 14. Navegação
+## 15. Navegação
 
 - [Página inicial](../index.md)
 - [Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)

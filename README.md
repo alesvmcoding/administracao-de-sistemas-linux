@@ -1,4 +1,3 @@
-﻿
 # Administração de Sistemas Linux
 
 ![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)
@@ -202,13 +201,13 @@ O objetivo é aproximar o aprendizado das atividades realizadas no cotidiano de 
 
 | Chamado | Descrição | Aula | Documentação |
 |---|---|---|---|
-| [001](docs/chamados/chamado-001.md) | Identificação e diagnóstico Linux | 01 | Reconstruída |
-| [002](docs/chamados/chamado-002.md) | Conectividade e SSH | 01 | Reconstruída |
-| [003](docs/chamados/chamado-003.md) | Usuários e grupos | 02 | Parcial |
-| [004](docs/chamados/chamado-004.md) | Proprietários e permissões | 02 | Reconstruída |
-| [005](docs/chamados/chamado-005.md) | Revogação de acessos | 02 | Reconstruída |
-| [006](docs/chamados/chamado-006.md) | Provisionamento de ambiente de suporte | 02 | Parcial |
-| [007](docs/chamados/chamado-007.md) | Validação de permissões e revogação | 02 | Detalhada |
+| [001](docs/chamados/chamado-001.md) | Identificação e diagnóstico de servidor Linux | 01 | Reconstruído |
+| [002](docs/chamados/chamado-002.md) | Diagnóstico de conectividade e SSH | 01 | Reconstruído |
+| [003](docs/chamados/chamado-003.md) | Provisionamento de usuários e grupos | 02 | Parcialmente recuperado |
+| [004](docs/chamados/chamado-004.md) | Configuração de proprietários e permissões | 02 | Reconstruído |
+| [005](docs/chamados/chamado-005.md) | Revogação de acessos de usuário | 02 | Reconstruído |
+| [006](docs/chamados/chamado-006.md) | Provisionamento de ambiente de suporte | 02 | Parcialmente recuperado |
+| [007](docs/chamados/chamado-007.md) | Validação de permissões e revogação de acessos | 02 | Parcialmente recuperado |
 
 ### Estrutura da documentação dos chamados
 
@@ -284,38 +283,46 @@ As competências apresentadas representam conteúdos estudados e praticados em l
 ```text
 administracao-de-sistemas-linux/
 │
-├── aulas/
-│   ├── aula-01-fundamentos-linux.md
-│   ├── aula-02-usuarios-grupos-permissoes.md
-│   └── planejamento-aulas-03-a-05.md
+├── docs/
+│   ├── aulas/
+│   │   ├── aula-01-fundamentos-linux.md
+│   │   ├── aula-02-usuarios-grupos-permissoes.md
+│   │   └── planejamento-aulas-03-a-05.md
+│   │
+│   ├── chamados/
+│   │   ├── chamado-001.md
+│   │   ├── chamado-002.md
+│   │   ├── chamado-003.md
+│   │   ├── chamado-004.md
+│   │   ├── chamado-005.md
+│   │   ├── chamado-006.md
+│   │   ├── chamado-007.md
+│   │   └── README.md
+│   │
+│   ├── comandos/
+│   │   └── catalogo-de-comandos.md
+│   │
+│   ├── troubleshooting/
+│   │   └── README.md
+│   │
+│   └── index.md
 │
-├── chamados/
-│   ├── chamado-001.md
-│   ├── chamado-002.md
-│   ├── chamado-003.md
-│   ├── chamado-004.md
-│   ├── chamado-005.md
-│   ├── chamado-006.md
-│   ├── chamado-007.md
-│   └── README.md
-│
-├── comandos/
-│   └── catalogo-de-comandos.md
-│
-├── troubleshooting/
-│   └── README.md
-│
-└── README.md
+├── mkdocs.yml
+├── PADROES.md
+├── README.md
+└── requirements.txt
 ```
 
 ### Organização dos diretórios
 
-| Diretório | Finalidade |
+| Caminho | Finalidade |
 |---|---|
-| `aulas/` | Documentação dos conteúdos estudados |
-| `chamados/` | Registro dos cenários técnicos e atividades práticas |
-| `comandos/` | Catálogo de comandos Linux |
-| `troubleshooting/` | Base de conhecimento para diagnóstico e resolução de problemas |
+| `docs/aulas/` | Documentação dos conteúdos estudados |
+| `docs/chamados/` | Registro dos cenários técnicos e atividades práticas |
+| `docs/comandos/` | Catálogo de comandos Linux |
+| `docs/troubleshooting/` | Base de conhecimento para diagnóstico e resolução de problemas |
+| `docs/index.md` | Página inicial do portal MkDocs Material |
+| `PADROES.md` | Padrões e templates oficiais da documentação |
 
 ## Projeto prático final — Servidor Linux do zero
 
@@ -342,11 +349,9 @@ O ambiente deverá contemplar:
 
 Os chamados iniciais foram consolidados retrospectivamente com base nos conteúdos estudados e nas informações disponíveis sobre os laboratórios.
 
-Os chamados 001, 002, 004 e 005 possuem documentação reconstruída como referência técnica, pois os enunciados originais não foram integralmente recuperados.
+Os chamados 001, 002, 004 e 005 possuem status `Reconstruído`, servindo como referência técnica porque os enunciados originais não foram integralmente recuperados.
 
-Os chamados 003 e 006 possuem documentação parcialmente recuperada.
-
-O Chamado 007 possui documentação detalhada das evidências disponíveis durante sua execução.
+Os chamados 003, 006 e 007 possuem status `Parcialmente recuperado`: parte dos dados ou resultados resumidos foi recuperada (incluindo os resultados observados de 30/11/2026 no Chamado 007), porém sem as saídas brutas de terminal no material arquivado.
 
 A partir do Chamado 008, a documentação será produzida imediatamente após a conclusão de cada atividade, preservando:
 
