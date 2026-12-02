@@ -1746,13 +1746,7 @@
     A["08:10 - WARNING&lt;br&gt;Uso elevado de memória"] --&gt; B["08:15 - ERROR&lt;br&gt;Falha na conexão com banco de dados"]
     B --&gt; C["08:25 - ERROR&lt;br&gt;Falha na autenticação"]
     C --&gt; D["08:30 - WARNING&lt;br&gt;Espaço reduzido em disco"]
-    D --&gt; E["08:40 - ERROR&lt;br&gt;Falha na execução do backup"]
-
-    classDef warning fill:#fff3cd,stroke:#d97706,color:#333
-    classDef error fill:#f8d7da,stroke:#dc2626,color:#333
-
-    class A,D warning
-    class B,C,E error</code></pre>
+    D --&gt; E["08:40 - ERROR&lt;br&gt;Falha na execução do backup"]</code></pre>
 <div class="admonition warning">
 <p class="admonition-title">Diagnóstico preliminar</p>
 <p>Foi identificada uma possível relação entre o espaço reduzido em disco e a falha na execução do backup.</p>
