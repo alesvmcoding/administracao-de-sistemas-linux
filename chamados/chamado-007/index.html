@@ -29,7 +29,7 @@
     
     
       
-        <title>Chamado 007 - Validação de permissões - Administração de Sistemas Linux</title>
+        <title>Chamado 007 — Validação de permissões e revogação de acessos - Administração de Sistemas Linux</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#vinculo-com-a-aula" class="md-skip">
+        <a href="#chamado-007--validação-de-permissões-e-revogação-de-acessos" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Chamado 007 - Validação de permissões
+              Chamado 007 — Validação de permissões e revogação de acessos
             
           </span>
         </div>
@@ -461,7 +461,7 @@
   <span class="md-ellipsis">
     
   
-    Fundamentos Linux
+    Aula 01 — Fundamentos Linux
   
 
     
@@ -489,7 +489,7 @@
   <span class="md-ellipsis">
     
   
-    Usuários, grupos e permissões
+    Aula 02 — Usuários, grupos e permissões
   
 
     
@@ -517,7 +517,7 @@
   <span class="md-ellipsis">
     
   
-    Próximas aulas
+    Planejamento — Aulas 03 a 05
   
 
     
@@ -638,7 +638,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 001 - Diagnóstico Linux
+    Chamado 001 — Identificação e diagnóstico de servidor Linux
   
 
     
@@ -666,7 +666,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 002 - Conectividade e SSH
+    Chamado 002 — Diagnóstico de conectividade e SSH
   
 
     
@@ -694,7 +694,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 003 - Usuários e grupos
+    Chamado 003 — Provisionamento de usuários e grupos
   
 
     
@@ -722,7 +722,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 004 - Proprietários e permissões
+    Chamado 004 — Configuração de proprietários e permissões
   
 
     
@@ -750,7 +750,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 005 - Revogação de acessos
+    Chamado 005 — Revogação de acessos de usuário
   
 
     
@@ -778,7 +778,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 006 - Ambiente de suporte
+    Chamado 006 — Provisionamento de ambiente de suporte
   
 
     
@@ -805,6 +805,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -813,7 +815,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 - Validação de permissões
+    Chamado 007 — Validação de permissões e revogação de acessos
   
 
     
@@ -831,7 +833,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 - Validação de permissões
+    Chamado 007 — Validação de permissões e revogação de acessos
   
 
     
@@ -847,6 +849,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -855,22 +859,66 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#vinculo-com-a-aula" class="md-nav__link">
+  <a href="#1-identificação" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Vínculo com a aula
+        1. Identificação
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Vínculo com a aula">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vínculo-com-a-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vínculo com a aula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cenário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-procedimento-técnico-de-referência" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Procedimento técnico de referência
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Procedimento técnico de referência">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#modulos-relacionados" class="md-nav__link">
+  <a href="#51-etapa-01--provisionamento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Módulos relacionados
+        5.1. Etapa 01 — Provisionamento
       
     </span>
   </a>
@@ -878,10 +926,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#objetivos-tecnicos" class="md-nav__link">
+  <a href="#52-etapa-02--validação-de-permissões" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Objetivos técnicos
+        5.2. Etapa 02 — Validação de permissões
       
     </span>
   </a>
@@ -889,10 +937,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#competencias-desenvolvidas" class="md-nav__link">
+  <a href="#53-etapa-03--revogação-de-acessos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Competências desenvolvidas
+        5.3. Etapa 03 — Revogação de acessos
       
     </span>
   </a>
@@ -900,10 +948,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#resultados-tecnicos" class="md-nav__link">
+  <a href="#54-finalidade-dos-comandos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resultados técnicos
+        5.4. Finalidade dos comandos
       
     </span>
   </a>
@@ -911,32 +959,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#consolidacao-dos-conhecimentos" class="md-nav__link">
+  <a href="#55-fluxo-do-laboratório" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Consolidação dos conhecimentos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#aplicacao-profissional" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Aplicação profissional
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#continuidade-dos-estudos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Continuidade dos estudos
+        5.5. Fluxo do laboratório
       
     </span>
   </a>
@@ -945,6 +971,222 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-informações-recuperadas-e-resultados-observados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Informações recuperadas e resultados observados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Informações recuperadas e resultados observados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-configuração-do-ambiente-de-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Configuração do ambiente de testes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-resultados-técnicos-observados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Resultados técnicos observados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-falha-de-autenticação-sudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Falha de autenticação sudo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-permission-denied-durante-redirecionamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Permission denied durante redirecionamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-confirmação-durante-exclusão-de-arquivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Confirmação durante exclusão de arquivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-parâmetro-de-expiração-incorreto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Parâmetro de expiração incorreto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-consulta-incorreta-de-sessões" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Consulta incorreta de sessões
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-falha-de-acesso-ao-diretório-pessoal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Falha de acesso ao diretório pessoal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-critérios-de-validação-técnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Critérios de validação técnica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-conhecimentos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Conhecimentos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-aprendizados-técnicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Aprendizados técnicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Aprendizados técnicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-evolução-do-conhecimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Evolução do conhecimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-aplicação-em-ambientes-corporativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Aplicação em ambientes corporativos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-boas-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Boas práticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-observação-documental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Observação documental
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Navegação
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1085,6 +1327,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1093,22 +1337,66 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#vinculo-com-a-aula" class="md-nav__link">
+  <a href="#1-identificação" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Vínculo com a aula
+        1. Identificação
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Vínculo com a aula">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vínculo-com-a-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vínculo com a aula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cenário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-procedimento-técnico-de-referência" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Procedimento técnico de referência
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Procedimento técnico de referência">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#modulos-relacionados" class="md-nav__link">
+  <a href="#51-etapa-01--provisionamento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Módulos relacionados
+        5.1. Etapa 01 — Provisionamento
       
     </span>
   </a>
@@ -1116,10 +1404,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#objetivos-tecnicos" class="md-nav__link">
+  <a href="#52-etapa-02--validação-de-permissões" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Objetivos técnicos
+        5.2. Etapa 02 — Validação de permissões
       
     </span>
   </a>
@@ -1127,10 +1415,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#competencias-desenvolvidas" class="md-nav__link">
+  <a href="#53-etapa-03--revogação-de-acessos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Competências desenvolvidas
+        5.3. Etapa 03 — Revogação de acessos
       
     </span>
   </a>
@@ -1138,10 +1426,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#resultados-tecnicos" class="md-nav__link">
+  <a href="#54-finalidade-dos-comandos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resultados técnicos
+        5.4. Finalidade dos comandos
       
     </span>
   </a>
@@ -1149,32 +1437,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#consolidacao-dos-conhecimentos" class="md-nav__link">
+  <a href="#55-fluxo-do-laboratório" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Consolidação dos conhecimentos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#aplicacao-profissional" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Aplicação profissional
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#continuidade-dos-estudos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Continuidade dos estudos
+        5.5. Fluxo do laboratório
       
     </span>
   </a>
@@ -1183,6 +1449,222 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-informações-recuperadas-e-resultados-observados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Informações recuperadas e resultados observados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Informações recuperadas e resultados observados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-configuração-do-ambiente-de-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Configuração do ambiente de testes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-resultados-técnicos-observados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Resultados técnicos observados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-falha-de-autenticação-sudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Falha de autenticação sudo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-permission-denied-durante-redirecionamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Permission denied durante redirecionamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-confirmação-durante-exclusão-de-arquivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Confirmação durante exclusão de arquivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-parâmetro-de-expiração-incorreto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Parâmetro de expiração incorreto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-consulta-incorreta-de-sessões" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Consulta incorreta de sessões
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-falha-de-acesso-ao-diretório-pessoal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Falha de acesso ao diretório pessoal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-critérios-de-validação-técnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Critérios de validação técnica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-conhecimentos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Conhecimentos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-aprendizados-técnicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Aprendizados técnicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Aprendizados técnicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-evolução-do-conhecimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Evolução do conhecimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-aplicação-em-ambientes-corporativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Aplicação em ambientes corporativos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-boas-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Boas práticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-observação-documental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Observação documental
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Navegação
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1254,17 +1736,18 @@
   
 
 
-  <h1>Chamado 007 - Validação de permissões</h1>
-
-<h2 id="vinculo-com-a-aula">Vínculo com a aula<a class="headerlink" href="#vinculo-com-a-aula" title="Permanent link">&para;</a></h2>
+<h1 id="chamado-007--validação-de-permissões-e-revogação-de-acessos">Chamado 007 — Validação de permissões e revogação de acessos<a class="headerlink" href="#chamado-007--validação-de-permissões-e-revogação-de-acessos" title="Permanent link">&para;</a></h1>
+<h2 id="1-identificação">1. Identificação<a class="headerlink" href="#1-identificação" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Aula: 02 — Usuários, grupos e permissões.</li>
-<li>Tipo de atividade: Laboratório prático de consolidação e validação técnica.</li>
+<li>Servidor: LAB-LINUX-01.</li>
+<li>Categoria: Administração Linux.</li>
+<li>Tipo: Laboratório prático de consolidação e validação técnica.</li>
 <li>Data: 30/11/2026.</li>
-<li>Material de referência: <a href="../../aulas/aula-02-usuarios-grupos-permissoes/">Aula 02 — Usuários, grupos e permissões</a>.</li>
-<li>Atividade anterior: <a href="../chamado-006/">Chamado 006 — Provisionamento de ambiente de suporte</a>.</li>
+<li>Status documental: Parcialmente recuperado.</li>
 </ul>
-<h3 id="modulos-relacionados">Módulos relacionados<a class="headerlink" href="#modulos-relacionados" title="Permanent link">&para;</a></h3>
+<h2 id="2-vínculo-com-a-aula">2. Vínculo com a aula<a class="headerlink" href="#2-vínculo-com-a-aula" title="Permanent link">&para;</a></h2>
+<p><a href="../../aulas/aula-02-usuarios-grupos-permissoes/">Aula 02 — Usuários, grupos e permissões</a></p>
+<p><strong>Módulos relacionados:</strong></p>
 <ul>
 <li>Módulo 01 — Identidade e privilégios.</li>
 <li>Módulo 02 — Usuários e grupos.</li>
@@ -1272,33 +1755,145 @@
 <li>Módulo 04 — Proprietários e grupos.</li>
 <li>Módulo 05 — Revogação de acessos.</li>
 </ul>
-<h3 id="objetivos-tecnicos">Objetivos técnicos<a class="headerlink" href="#objetivos-tecnicos" title="Permanent link">&para;</a></h3>
+<h2 id="3-cenário">3. Cenário<a class="headerlink" href="#3-cenário" title="Permanent link">&para;</a></h2>
+<p>Executar um laboratório prático em três etapas para comprovar na prática a diferença entre permissões de arquivos e permissões de diretórios, diagnosticar inconsistências de configuração e validar procedimentos completos de revogação de acessos.</p>
+<h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Consolidar a diferença entre permissões de arquivos e diretórios.</li>
-<li>Comprovar na prática o comportamento das permissões.</li>
-<li>Desenvolver autonomia na execução de comandos administrativos.</li>
-<li>Aprimorar a capacidade de troubleshooting.</li>
-<li>Identificar e corrigir inconsistências nas configurações de acesso.</li>
-<li>Executar e validar procedimentos de revogação de acessos.</li>
-<li>Aprimorar o registro de evidências técnicas.</li>
-<li>Aplicar o princípio do menor privilégio.</li>
+<li>Provisionar usuário <code>teste01</code>, grupo <code>equipe_teste</code>, diretório <code>/opt/lab_permissoes</code> e arquivo <code>teste.txt</code>.</li>
+<li>Configurar proprietário <code>lab_user</code>, grupo <code>equipe_teste</code>, permissão <code>770</code> no diretório e <code>640</code> no arquivo.</li>
+<li>Validar leitura, modificação direta, criação, renomeação e exclusão de arquivos sem privilégios administrativos.</li>
+<li>Executar e validar bloqueio de senha, expiração da conta, remoção do grupo suplementar, verificação de sessões/processos e preservação do diretório pessoal.</li>
 </ul>
-<h3 id="competencias-desenvolvidas">Competências desenvolvidas<a class="headerlink" href="#competencias-desenvolvidas" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Administração de usuários e grupos.</li>
-<li>Autenticação e privilégios administrativos.</li>
-<li>Configuração de permissões.</li>
-<li>Configuração de proprietários.</li>
-<li>Manipulação de arquivos.</li>
-<li>Diagnóstico e correção de erros.</li>
-<li>Bloqueio de senhas.</li>
-<li>Expiração de contas.</li>
-<li>Revogação de grupos.</li>
-<li>Consulta de sessões e processos.</li>
-<li>Preservação de diretórios pessoais.</li>
-<li>Documentação de procedimentos técnicos.</li>
-</ul>
-<h3 id="resultados-tecnicos">Resultados técnicos<a class="headerlink" href="#resultados-tecnicos" title="Permanent link">&para;</a></h3>
+<h2 id="5-procedimento-técnico-de-referência">5. Procedimento técnico de referência<a class="headerlink" href="#5-procedimento-técnico-de-referência" title="Permanent link">&para;</a></h2>
+<h3 id="51-etapa-01--provisionamento">5.1. Etapa 01 — Provisionamento<a class="headerlink" href="#51-etapa-01--provisionamento" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>adduser<span class="w"> </span>teste01
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>groupadd<span class="w"> </span>equipe_teste
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>equipe_teste<span class="w"> </span>teste01
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/opt/lab_permissoes
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sudo<span class="w"> </span>touch<span class="w"> </span>/opt/lab_permissoes/teste.txt
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:equipe_teste<span class="w"> </span>/opt/lab_permissoes
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:equipe_teste<span class="w"> </span>/opt/lab_permissoes/teste.txt
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">770</span><span class="w"> </span>/opt/lab_permissoes
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/opt/lab_permissoes/teste.txt
+</code></pre></div>
+<h3 id="52-etapa-02--validação-de-permissões">5.2. Etapa 02 — Validação de permissões<a class="headerlink" href="#52-etapa-02--validação-de-permissões" title="Permanent link">&para;</a></h3>
+<p>Testes executados com o usuário <code>teste01</code>, sem privilégios administrativos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>su<span class="w"> </span>-<span class="w"> </span>teste01
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>/opt/lab_permissoes
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ls<span class="w"> </span>-la
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>cat<span class="w"> </span>teste.txt
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"teste"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>teste.txt
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>touch<span class="w"> </span>novo.txt
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>mv<span class="w"> </span>novo.txt<span class="w"> </span>novo_renomeado.txt
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>rm<span class="w"> </span>novo_renomeado.txt
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">exit</span>
+</code></pre></div>
+<h3 id="53-etapa-03--revogação-de-acessos">5.3. Etapa 03 — Revogação de acessos<a class="headerlink" href="#53-etapa-03--revogação-de-acessos" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>passwd<span class="w"> </span>-l<span class="w"> </span>teste01
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>--expiredate<span class="w"> </span><span class="m">1</span><span class="w"> </span>teste01
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>gpasswd<span class="w"> </span>-d<span class="w"> </span>teste01<span class="w"> </span>equipe_teste
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>sudo<span class="w"> </span>passwd<span class="w"> </span>-S<span class="w"> </span>teste01
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>sudo<span class="w"> </span>chage<span class="w"> </span>-l<span class="w"> </span>teste01
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>id<span class="w"> </span>teste01
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>who<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-w<span class="w"> </span>teste01
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>-u<span class="w"> </span>teste01
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/home/teste01
+</code></pre></div>
+<h3 id="54-finalidade-dos-comandos">5.4. Finalidade dos comandos<a class="headerlink" href="#54-finalidade-dos-comandos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chmod 770</code> / <code>chmod 640</code></td>
+<td>Definir permissões do diretório e do arquivo</td>
+</tr>
+<tr>
+<td><code>chown lab_user:equipe_teste</code></td>
+<td>Definir proprietário e grupo proprietário</td>
+</tr>
+<tr>
+<td><code>passwd -l</code> / <code>passwd -S</code></td>
+<td>Bloquear a senha e consultar seu estado</td>
+</tr>
+<tr>
+<td><code>usermod --expiredate 1</code> / <code>chage -l</code></td>
+<td>Expirar a conta e validar a expiração</td>
+</tr>
+<tr>
+<td><code>gpasswd -d</code></td>
+<td>Remover o usuário do grupo suplementar</td>
+</tr>
+<tr>
+<td><code>who \| grep -w</code></td>
+<td>Filtrar sessões registradas do usuário</td>
+</tr>
+<tr>
+<td><code>pgrep -a -u</code></td>
+<td>Consultar processos ativos associados ao usuário</td>
+</tr>
+<tr>
+<td><code>ls -ld</code></td>
+<td>Confirmar a preservação do diretório pessoal</td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-fluxo-do-laboratório">5.5. Fluxo do laboratório<a class="headerlink" href="#55-fluxo-do-laboratório" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Etapa 01 — Provisionamento"] --&gt; B["Configurar diretório 770 e arquivo 640"]
+    B --&gt; C["Etapa 02 — Validação de permissões como teste01"]
+    C --&gt; D["Comprovar diferença arquivo vs diretório"]
+    D --&gt; E["Etapa 03 — Bloqueio, expiração e remoção de grupo"]
+    E --&gt; F["Validar sessões, processos, su e preservação do home"]</code></pre>
+<h2 id="6-informações-recuperadas-e-resultados-observados">6. Informações recuperadas e resultados observados<a class="headerlink" href="#6-informações-recuperadas-e-resultados-observados" title="Permanent link">&para;</a></h2>
+<h3 id="61-configuração-do-ambiente-de-testes">6.1. Configuração do ambiente de testes<a class="headerlink" href="#61-configuração-do-ambiente-de-testes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Configuração</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usuário</td>
+<td><code>teste01</code></td>
+</tr>
+<tr>
+<td>Grupo</td>
+<td><code>equipe_teste</code></td>
+</tr>
+<tr>
+<td>Diretório</td>
+<td><code>/opt/lab_permissoes</code></td>
+</tr>
+<tr>
+<td>Arquivo</td>
+<td><code>teste.txt</code></td>
+</tr>
+<tr>
+<td>Proprietário</td>
+<td><code>lab_user</code></td>
+</tr>
+<tr>
+<td>Grupo proprietário</td>
+<td><code>equipe_teste</code></td>
+</tr>
+<tr>
+<td>Permissão do diretório</td>
+<td><code>770</code></td>
+</tr>
+<tr>
+<td>Permissão do arquivo</td>
+<td><code>640</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-resultados-técnicos-observados">6.2. Resultados técnicos observados<a class="headerlink" href="#62-resultados-técnicos-observados" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -1313,7 +1908,7 @@
 </tr>
 <tr>
 <td>Configuração de permissões</td>
-<td>Diretório com permissão 770 e arquivo com permissão 640</td>
+<td>Diretório com permissão <code>770</code> e arquivo com permissão <code>640</code></td>
 </tr>
 <tr>
 <td>Teste de leitura</td>
@@ -1352,7 +1947,7 @@
 <td>Realizada, sem registros correspondentes identificados</td>
 </tr>
 <tr>
-<td>Autenticação via su</td>
+<td>Autenticação via <code>su</code></td>
 <td>Negada</td>
 </tr>
 <tr>
@@ -1361,15 +1956,125 @@
 </tr>
 </tbody>
 </table>
-<p>Os resultados apresentados correspondem às verificações realizadas no ambiente de laboratório.</p>
+<p>Os resultados apresentados correspondem às verificações resumidas do ambiente de laboratório em 30/11/2026.</p>
 <p>A negativa de autenticação via <code>su</code> não comprova, isoladamente, a revogação de todos os mecanismos de acesso.</p>
-<h3 id="consolidacao-dos-conhecimentos">Consolidação dos conhecimentos<a class="headerlink" href="#consolidacao-dos-conhecimentos" title="Permanent link">&para;</a></h3>
+<h2 id="7-troubleshooting">7. Troubleshooting<a class="headerlink" href="#7-troubleshooting" title="Permanent link">&para;</a></h2>
+<p>Ocorrências registradas na Aula 02 e vinculadas a este laboratório:</p>
+<h3 id="71-falha-de-autenticação-sudo">7.1. Falha de autenticação <code>sudo</code><a class="headerlink" href="#71-falha-de-autenticação-sudo" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma:</strong> falhas de autenticação ao executar comandos administrativos.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>whoami
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>id
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>sudo<span class="w"> </span>-k
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>sudo<span class="w"> </span>-v
+</code></pre></div>
+<p><strong>Aprendizado:</strong> diferenciar problemas de autenticação de ausência de privilégios administrativos.</p>
+<h3 id="72-permission-denied-durante-redirecionamento">7.2. <code>Permission denied</code> durante redirecionamento<a class="headerlink" href="#72-permission-denied-durante-redirecionamento" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma:</strong> falha ao tentar inserir conteúdo em <code>/opt/lab_permissoes/teste.txt</code>.</p>
+<p><strong>Solução aplicada / Alternativa técnica:</strong> ajustar propriedade ou utilizar <code>sudo tee</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:equipe_teste<span class="w"> </span>/opt/lab_permissoes
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:equipe_teste<span class="w"> </span>/opt/lab_permissoes/teste.txt
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Ambiente de testes"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/opt/lab_permissoes/teste.txt
+</code></pre></div>
+<h3 id="73-confirmação-durante-exclusão-de-arquivo">7.3. Confirmação durante exclusão de arquivo<a class="headerlink" href="#73-confirmação-durante-exclusão-de-arquivo" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma:</strong> <code>rm: remove write-protected regular file 'relatorio.txt'?</code></p>
+<p><strong>Aprendizado:</strong> um usuário pode excluir um arquivo sem permissão <code>w</code> no próprio arquivo, desde que possua <code>w+x</code> no diretório que o contém.</p>
+<h3 id="74-parâmetro-de-expiração-incorreto">7.4. Parâmetro de expiração incorreto<a class="headerlink" href="#74-parâmetro-de-expiração-incorreto" title="Permanent link">&para;</a></h3>
+<p><strong>Comando incorreto:</strong> <code>sudo passwd --expiredate 1 teste01</code></p>
+<p><strong>Comando correto:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>--expiredate<span class="w"> </span><span class="m">1</span><span class="w"> </span>teste01
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>chage<span class="w"> </span>-l<span class="w"> </span>teste01
+</code></pre></div>
+<h3 id="75-consulta-incorreta-de-sessões">7.5. Consulta incorreta de sessões<a class="headerlink" href="#75-consulta-incorreta-de-sessões" title="Permanent link">&para;</a></h3>
+<p><strong>Comando incorreto:</strong> <code>who teste01</code></p>
+<p><strong>Comando correto:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>who<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-w<span class="w"> </span>teste01
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>-u<span class="w"> </span>teste01
+</code></pre></div>
+<h3 id="76-falha-de-acesso-ao-diretório-pessoal">7.6. Falha de acesso ao diretório pessoal<a class="headerlink" href="#76-falha-de-acesso-ao-diretório-pessoal" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma:</strong> falha ao listar o conteúdo do diretório pessoal de outro usuário (<code>750</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/home/teste01
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/home/teste01
+</code></pre></div>
+<p><strong>Aprendizado:</strong> diferenciar a consulta das propriedades de um diretório da listagem de seu conteúdo.</p>
+<h2 id="8-critérios-de-validação-técnica">8. Critérios de validação técnica<a class="headerlink" href="#8-critérios-de-validação-técnica" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permissões configuradas</td>
+<td>Diretório <code>/opt/lab_permissoes</code> (<code>770</code>) e <code>teste.txt</code> (<code>640</code>)</td>
+</tr>
+<tr>
+<td>Leitura vs. escrita no arquivo</td>
+<td>Leitura permitida e escrita direta negada para <code>teste01</code></td>
+</tr>
+<tr>
+<td>Operações no diretório</td>
+<td>Criação, renomeação e exclusão permitidas via <code>w+x</code> no diretório</td>
+</tr>
+<tr>
+<td>Desativação da conta</td>
+<td>Senha bloqueada (<code>L</code>) e conta expirada</td>
+</tr>
+<tr>
+<td>Limpeza de autorizações</td>
+<td>Grupo <code>equipe_teste</code> removido</td>
+</tr>
+<tr>
+<td>Auditoria e retenção</td>
+<td>Sessões/processos verificados e <code>/home/teste01</code> preservado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-conhecimentos-relacionados">9. Conhecimentos relacionados<a class="headerlink" href="#9-conhecimentos-relacionados" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Administração de usuários e grupos.</li>
+<li>Autenticação e privilégios administrativos.</li>
+<li>Configuração de permissões e proprietários.</li>
+<li>Manipulação de arquivos e redirecionamento.</li>
+<li>Diagnóstico e correção de erros.</li>
+<li>Bloqueio de senhas e expiração de contas.</li>
+<li>Revogação de grupos.</li>
+<li>Consulta de sessões e processos.</li>
+<li>Preservação de diretórios pessoais.</li>
+<li>Princípio do menor privilégio.</li>
+</ul>
+<h2 id="10-aprendizados-técnicos">10. Aprendizados técnicos<a class="headerlink" href="#10-aprendizados-técnicos" title="Permanent link">&para;</a></h2>
 <p>O laboratório permitiu consolidar a compreensão das permissões Linux e sua aplicação em cenários de administração de infraestrutura.</p>
-<p>Os testes realizados demonstraram que as permissões de um arquivo e as permissões do diretório que o contém possuem responsabilidades distintas.</p>
-<p>Foi possível observar que um usuário pode estar impedido de modificar diretamente o conteúdo de um arquivo, mas possuir autorização para renomeá-lo ou excluí-lo, dependendo das permissões atribuídas ao diretório.</p>
-<p>Também foram trabalhados procedimentos de diagnóstico, correção de configurações, revogação de acessos e preservação de dados.</p>
-<h3 id="aplicacao-profissional">Aplicação profissional<a class="headerlink" href="#aplicacao-profissional" title="Permanent link">&para;</a></h3>
-<p>Os conhecimentos desenvolvidos neste laboratório podem ser aplicados em atividades como:</p>
+<p>Os testes realizados demonstraram que as permissões de um arquivo e as permissões do diretório que o contém possuem responsabilidades distintas: um usuário pode estar impedido de modificar diretamente o conteúdo de um arquivo, mas possuir autorização para renomeá-lo ou excluí-lo dependendo das permissões atribuídas ao diretório.</p>
+<h3 id="101-evolução-do-conhecimento">10.1. Evolução do conhecimento<a class="headerlink" href="#101-evolução-do-conhecimento" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Conhecimento</th>
+<th>Aprendizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permissões arquivo vs. diretório</td>
+<td>Distinção prática entre escrita no conteúdo e alteração de entradas</td>
+</tr>
+<tr>
+<td>Redirecionamento com privilégio</td>
+<td>Uso de <code>sudo tee</code> em arquivos protegidos</td>
+</tr>
+<tr>
+<td>Expiração vs. bloqueio</td>
+<td>Uso correto de <code>usermod --expiredate</code> e <code>passwd -l</code></td>
+</tr>
+<tr>
+<td>Sessões e processos</td>
+<td>Uso combinado de <code>who \| grep -w</code> e <code>pgrep -a -u</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-aplicação-em-ambientes-corporativos">10.2. Aplicação em ambientes corporativos<a class="headerlink" href="#102-aplicação-em-ambientes-corporativos" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Administração de servidores Linux.</li>
 <li>Provisionamento de acessos.</li>
@@ -1381,9 +2086,24 @@
 <li>Preservação de informações para auditoria.</li>
 <li>Documentação de procedimentos operacionais.</li>
 </ul>
-<h3 id="continuidade-dos-estudos">Continuidade dos estudos<a class="headerlink" href="#continuidade-dos-estudos" title="Permanent link">&para;</a></h3>
-<p>Os próximos estudos serão direcionados ao gerenciamento de arquivos e diretórios, aprofundando os conhecimentos relacionados à manipulação de recursos, localização de informações e utilização de comandos administrativos.</p>
-<p><strong>Próxima aula:</strong> Aula 03 — Gerenciamento de arquivos e diretórios.</p>
+<h3 id="103-boas-práticas">10.3. Boas práticas<a class="headerlink" href="#103-boas-práticas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Validar na prática as permissões utilizando a identidade real afetada (sem <code>sudo</code>).</li>
+<li>Diferenciar comandos de senha (<code>passwd</code>) dos de conta (<code>usermod</code>, <code>chage</code>).</li>
+<li>Registrar saídas reais de terminal nos novos chamados a partir do Chamado 008.</li>
+</ul>
+<h2 id="11-observação-documental">11. Observação documental<a class="headerlink" href="#11-observação-documental" title="Permanent link">&para;</a></h2>
+<p>Este chamado possui registro detalhado de objetivos, competências, resultados resumidos da atividade de 30/11/2026 e casos de troubleshooting vinculados na Aula 02.</p>
+<p>Entretanto, as saídas brutas de terminal não constam no material recuperado, razão pela qual os blocos de comandos representam procedimentos de referência alinhados às verificações documentadas.</p>
+<hr />
+<h2 id="12-navegação">12. Navegação<a class="headerlink" href="#12-navegação" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../">Página inicial</a></li>
+<li><a href="../../aulas/aula-02-usuarios-grupos-permissoes/">Aula 02 — Usuários, grupos e permissões</a></li>
+<li><a href="../">Catálogo de chamados</a></li>
+<li><a href="../chamado-006/">Chamado anterior — 006</a></li>
+<li><a href="../../aulas/planejamento-aulas-03-a-05/">Continuidade — Planejamento das aulas 03 a 05</a></li>
+</ul>
 
 
 
@@ -1419,7 +2139,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../chamado-006/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 006 - Ambiente de suporte">
+          <a href="../chamado-006/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 006 — Provisionamento de ambiente de suporte">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1429,7 +2149,7 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Chamado 006 - Ambiente de suporte
+                Chamado 006 — Provisionamento de ambiente de suporte
               </div>
             </div>
           </a>
