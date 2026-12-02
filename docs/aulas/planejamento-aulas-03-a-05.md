@@ -411,18 +411,10 @@ flowchart TD
 
 ```{.mermaid #plan03}
 flowchart LR
-    A[Aula 01] --> B[Aula 02]
-    B --> C[Aula 03]
-    C --> D[Aula 04]
-    D --> E[Aula 05]
-
-    classDef concluida fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef proxima fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef planejada fill:#f1f5f9,stroke:#64748b,color:#334155
-
-    class A,B,C concluida
-    class D proxima
-    class E planejada
+    A["Aula 01<br>Concluída"] --> B["Aula 02<br>Concluída"]
+    B --> C["Aula 03<br>Concluída"]
+    C --> D["Aula 04<br>Próxima aula"]
+    D --> E["Aula 05<br>Planejada"]
 ```
 
 ## 9. Continuidade dos estudos

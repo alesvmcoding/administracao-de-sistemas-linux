@@ -434,12 +434,6 @@ flowchart TD
     E["08:40 — ERROR<br>Falha na execução do backup"]
 
     A --> B --> C --> D --> E
-
-    classDef warning fill:#fff3cd,stroke:#d97706,color:#333
-    classDef error fill:#f8d7da,stroke:#dc2626,color:#333
-
-    class A,D warning
-    class B,C,E error
 ```
 
 ### 8.4. Falhas identificadas

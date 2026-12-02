@@ -180,12 +180,6 @@ flowchart TD
     B --> C["08:25 - ERROR<br>Falha na autenticação"]
     C --> D["08:30 - WARNING<br>Espaço reduzido em disco"]
     D --> E["08:40 - ERROR<br>Falha na execução do backup"]
-
-    classDef warning fill:#fff3cd,stroke:#d97706,color:#333
-    classDef error fill:#f8d7da,stroke:#dc2626,color:#333
-
-    class A,D warning
-    class B,C,E error
 ```
 
 !!! warning "Diagnóstico preliminar"
