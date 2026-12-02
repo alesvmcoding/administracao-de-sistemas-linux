@@ -75,6 +75,9 @@ markdown_extensions:
       custom_checkbox: true
   - pymdownx.tabbed:
       alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -85,19 +88,21 @@ nav:
   - Início: index.md
 
   - Aulas:
-      - Aula 01 — Fundamentos Linux: aulas/aula-01-fundamentos-linux.md
-      - Aula 02 — Usuários, grupos e permissões: aulas/aula-02-usuarios-grupos-permissoes.md
-      - Planejamento — Aulas 03 a 05: aulas/planejamento-aulas-03-a-05.md
+      - Aula 01 - Fundamentos Linux: aulas/aula-01-fundamentos-linux.md
+      - Aula 02 - Usuários, grupos e permissões: aulas/aula-02-usuarios-grupos-permissoes.md
+      - Aula 03 - Arquivos e diretórios: aulas/aula-03-arquivos-e-diretorios.md
+      - Planejamento das próximas aulas: aulas/planejamento-aulas-03-a-05.md
 
   - Chamados técnicos:
-      - Visão geral: chamados/README.md
-      - Chamado 001 — Identificação e diagnóstico de servidor Linux: chamados/chamado-001.md
-      - Chamado 002 — Diagnóstico de conectividade e SSH: chamados/chamado-002.md
-      - Chamado 003 — Provisionamento de usuários e grupos: chamados/chamado-003.md
-      - Chamado 004 — Configuração de proprietários e permissões: chamados/chamado-004.md
-      - Chamado 005 — Revogação de acessos de usuário: chamados/chamado-005.md
-      - Chamado 006 — Provisionamento de ambiente de suporte: chamados/chamado-006.md
-      - Chamado 007 — Validação de permissões e revogação de acessos: chamados/chamado-007.md
+      - Catálogo de chamados: chamados/README.md
+      - Chamado 001 - Identificação do servidor: chamados/chamado-001.md
+      - Chamado 002 - Conectividade e SSH: chamados/chamado-002.md
+      - Chamado 003 - Usuários e grupos: chamados/chamado-003.md
+      - Chamado 004 - Proprietários e permissões: chamados/chamado-004.md
+      - Chamado 005 - Revogação de acessos: chamados/chamado-005.md
+      - Chamado 006 - Provisionamento e revogação: chamados/chamado-006.md
+      - Chamado 007 - Investigação de permissões: chamados/chamado-007.md
+      - Chamado 008 - Análise de incidentes: chamados/chamado-008.md
 
   - Base de conhecimento:
       - Catálogo de comandos: comandos/catalogo-de-comandos.md

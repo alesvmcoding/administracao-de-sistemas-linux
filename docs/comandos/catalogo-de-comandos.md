@@ -90,6 +90,771 @@ Lista consolidada dos comandos estudados e referenciados nas Aulas 01 e 02 e nos
 
 ---
 
+## Gerenciamento de arquivos e diretórios
+
+### Navegação
+
+| Comando | Finalidade |
+|---|---|
+| `pwd` | Exibir o diretório de trabalho atual |
+| `cd /etc` | Acessar um caminho absoluto |
+| `cd logs` | Acessar um caminho relativo |
+| `cd ..` | Retornar ao diretório pai |
+| `cd ~` | Acessar o diretório pessoal |
+| `cd -` | Retornar ao diretório anterior |
+| `cd /` | Acessar o diretório raiz |
+
+### Referências de caminhos
+
+| Referência | Significado |
+|---|---|
+| `/` | Diretório raiz |
+| `~` | Diretório pessoal do usuário |
+| `.` | Diretório atual |
+| `..` | Diretório pai |
+
+### Listagem de arquivos
+
+| Comando | Finalidade |
+|---|---|
+| `ls` | Listar arquivos e diretórios |
+| `ls -l` | Exibir informações detalhadas |
+| `ls -a` | Incluir arquivos ocultos |
+| `ls -la` | Exibir informações detalhadas, incluindo arquivos ocultos |
+| `ls -lh` | Exibir tamanhos em formato legível |
+| `ls -R` | Listar diretórios recursivamente |
+| `ls -ld diretorio` | Exibir informações do próprio diretório |
+| `ls -lt` | Ordenar pela data de modificação |
+| `ls -lS` | Ordenar pelo tamanho |
+| `ls -ltr` | Ordenar pela data de modificação em ordem inversa |
+
+Exemplos:
+
+```bash
+ls -la /etc
+ls -lh /var/log
+ls -R ~/lab_arquivos
+ls -ld /opt
+```
+
+### Criação de arquivos e diretórios
+
+| Comando | Finalidade |
+|---|---|
+| `mkdir diretorio` | Criar um diretório |
+| `mkdir -p caminho/diretorio` | Criar diretórios intermediários quando necessário |
+| `mkdir dir1 dir2 dir3` | Criar múltiplos diretórios |
+| `touch arquivo.txt` | Criar um arquivo vazio ou atualizar timestamps |
+| `touch arquivo1.txt arquivo2.txt` | Criar ou atualizar múltiplos arquivos |
+
+Exemplo:
+
+```bash
+mkdir -p ~/lab_arquivos/relatorios
+touch ~/lab_arquivos/relatorios/status.txt
+```
+
+### Cópia de arquivos
+
+| Comando | Finalidade |
+|---|---|
+| `cp origem destino` | Copiar um arquivo |
+| `cp -r origem destino` | Copiar diretórios recursivamente |
+| `cp -p origem destino` | Solicitar preservação de atributos |
+| `cp -i origem destino` | Solicitar confirmação antes de sobrescrever |
+| `cp -v origem destino` | Exibir informações da operação |
+
+Exemplos:
+
+```bash
+cp status.txt status.bak
+cp -p sistema.log sistema-original.log
+cp -r relatorios backups/
+```
+
+!!! note "Preservação de atributos"
+    A opção -p solicita a preservação do modo, propriedade e timestamps, quando permitido.
+
+    A igualdade de conteúdo e de metadados deve ser validada separadamente quando necessário.
+
+### Movimentação e renomeação
+
+| Comando | Finalidade |
+|---|---|
+| `mv origem destino` | Movimentar ou renomear um recurso |
+| `mv -i origem destino` | Solicitar confirmação antes de sobrescrever |
+| `mv -v origem destino` | Exibir informações da operação |
+| `mv arquivo1 arquivo2 destino/` | Movimentar múltiplos arquivos |
+
+Exemplos:
+
+```bash
+mv status.txt status.bak
+mv status.bak backups/
+mv alertas.txt erros.txt informativos.txt relatorios/
+```
+
+### Exclusão de arquivos e diretórios
+
+| Comando | Finalidade |
+|---|---|
+| `rm arquivo.txt` | Excluir um arquivo |
+| `rm -i arquivo.txt` | Solicitar confirmação antes da exclusão |
+| `rm -r diretorio` | Excluir um diretório e seu conteúdo |
+| `rm -f arquivo.txt` | Remover sem solicitar confirmação |
+| `rmdir diretorio` | Excluir um diretório vazio |
+
+!!! danger "Operações destrutivas"
+    Antes de executar comandos de exclusão, confirme o caminho, o conteúdo e a necessidade da operação.
+
+    Sempre que possível, utilize rm -i ou rmdir.
+
+---
+
+## Pesquisa de arquivos e diretórios
+
+### find
+
+Realiza pesquisas diretamente na estrutura do sistema de arquivos.
+
+Sintaxe:
+
+```bash
+find CAMINHO CRITERIOS
+```
+
+### Pesquisa por nome e tipo
+
+| Comando | Finalidade |
+|---|---|
+| `find . -name "arquivo.txt"` | Pesquisar pelo nome exato |
+| `find . -iname "ARQUIVO.TXT"` | Pesquisar ignorando maiúsculas e minúsculas |
+| `find . -type f` | Pesquisar arquivos regulares |
+| `find . -type d` | Pesquisar diretórios |
+| `find . -type l` | Pesquisar links simbólicos |
+| `find . -type f -name "*.log"` | Pesquisar arquivos com extensão .log |
+| `find . -type d -empty` | Pesquisar diretórios vazios |
+| `find . -type f -empty` | Pesquisar arquivos vazios |
+
+### Tipos de recursos
+
+| Parâmetro | Tipo |
+|---|---|
+| `-type f` | Arquivo regular |
+| `-type d` | Diretório |
+| `-type l` | Link simbólico |
+| `-type b` | Dispositivo de bloco |
+| `-type c` | Dispositivo de caractere |
+| `-type s` | Socket |
+| `-type p` | Pipe nomeado |
+
+### Pesquisa por proprietário e grupo
+
+```bash
+find ~/lab_arquivos -type f -user lab_user
+find /opt -group equipe_suporte
+```
+
+### Pesquisa por tamanho
+
+| Comando | Finalidade |
+|---|---|
+| `find . -type f -size +10M` | Pesquisar arquivos maiores que 10 MiB |
+| `find . -type f -size 0c` | Pesquisar arquivos com zero bytes |
+
+### Pesquisa por data de modificação
+
+| Comando | Intervalo |
+|---|---|
+| `find . -type f -mtime 0` | Menos de 24 horas |
+| `find . -type f -mtime -1` | Menos de 24 horas |
+| `find . -type f -mtime 1` | Entre 24 e menos de 48 horas |
+| `find . -type f -mtime +1` | 48 horas ou mais |
+| `find . -type f -mtime -7` | Menos de sete dias |
+| `find . -type f -mmin -30` | Menos de 30 minutos |
+
+### Limitação da profundidade
+
+```bash
+find . -maxdepth 1 -type f
+find . -maxdepth 2 -type d
+```
+
+A opção -maxdepth limita a profundidade da pesquisa a partir do caminho informado.
+
+!!! tip "Pesquisa por extensão"
+    Utilize -name ou -iname para pesquisar extensões.
+
+    O parâmetro -type identifica o tipo do recurso.
+
+    Proteja padrões como "*.txt" e "*.log" com aspas.
+
+---
+
+### locate
+
+Realiza pesquisas utilizando uma base de dados indexada de caminhos.
+
+| Comando | Finalidade |
+|---|---|
+| `sudo apt install plocate` | Instalar o pacote plocate |
+| `sudo updatedb` | Atualizar a base de indexação |
+| `locate arquivo.txt` | Pesquisar caminhos correspondentes |
+| `locate -i arquivo.txt` | Pesquisar ignorando maiúsculas e minúsculas |
+| `command -v locate` | Verificar a disponibilidade do comando |
+
+Exemplo:
+
+```bash
+sudo updatedb
+locate status.txt
+```
+
+### Comparação entre find e locate
+
+| Característica | find | locate |
+|---|---|---|
+| Pesquisa direta | Sim | Não |
+| Utiliza base indexada | Não | Sim |
+| Arquivos recém-criados | Localiza diretamente | Depende da atualização do índice |
+| Pesquisa por tamanho | Sim | Não diretamente |
+| Pesquisa por proprietário | Sim | Não diretamente |
+| Pesquisa por data | Sim | Não diretamente |
+| Velocidade | Variável | Geralmente elevada |
+
+!!! note "Limitações da pesquisa indexada"
+    Um arquivo pode existir no sistema e ainda não estar presente na base de indexação.
+
+    Também podem existir caminhos indexados que já não correspondem a arquivos existentes.
+
+    As pesquisas estão sujeitas às permissões e configurações do ambiente.
+
+---
+
+## Visualização de conteúdo
+
+### cat
+
+Exibe ou concatena o conteúdo de arquivos.
+
+```bash
+cat arquivo.txt
+cat arquivo1.txt arquivo2.txt
+```
+
+| Comando | Finalidade |
+|---|---|
+| `cat arquivo.txt` | Exibir conteúdo |
+| `cat -n arquivo.txt` | Exibir conteúdo com numeração de linhas |
+| `cat arquivo1.txt arquivo2.txt` | Exibir o conteúdo de múltiplos arquivos |
+
+### less
+
+Permite visualizar arquivos de maneira paginada.
+
+```bash
+less /var/log/syslog
+```
+
+O arquivo informado precisa existir no ambiente.
+
+| Tecla | Finalidade |
+|---|---|
+| Espaço | Avançar uma página |
+| b | Retornar uma página |
+| / | Pesquisar conteúdo |
+| n | Avançar para a próxima ocorrência |
+| N | Retornar à ocorrência anterior |
+| g | Ir ao início |
+| G | Ir ao final |
+| q | Sair |
+
+### head
+
+Exibe as primeiras linhas de um arquivo.
+
+| Comando | Finalidade |
+|---|---|
+| `head arquivo.txt` | Exibir as primeiras dez linhas |
+| `head -n 3 arquivo.txt` | Exibir as primeiras três linhas |
+| `head -n 20 arquivo.txt` | Exibir as primeiras vinte linhas |
+
+### tail
+
+Exibe as últimas linhas de um arquivo.
+
+| Comando | Finalidade |
+|---|---|
+| `tail arquivo.txt` | Exibir as últimas dez linhas |
+| `tail -n 5 arquivo.txt` | Exibir as últimas cinco linhas |
+| `tail -n 20 arquivo.txt` | Exibir as últimas vinte linhas |
+| `tail -f arquivo.log` | Acompanhar novos registros adicionados ao arquivo |
+
+Para interromper o acompanhamento contínuo, utilize Ctrl+C.
+
+### wc
+
+Contabiliza informações relacionadas ao conteúdo de arquivos.
+
+| Comando | Finalidade |
+|---|---|
+| `wc arquivo.txt` | Exibir quantidade de linhas, palavras e bytes |
+| `wc -l arquivo.txt` | Contar caracteres de nova linha |
+| `wc -w arquivo.txt` | Contar palavras |
+| `wc -c arquivo.txt` | Contar bytes |
+| `wc -m arquivo.txt` | Contar caracteres |
+| `wc -l *.txt` | Contabilizar linhas de múltiplos arquivos |
+
+Exemplo:
+
+```bash
+wc -l sistema.log
+```
+
+!!! note "Contagem de registros"
+    O wc -l contabiliza caracteres de nova linha.
+
+    Em logs nos quais todos os registros terminam com uma quebra de linha, o resultado corresponde à quantidade de registros.
+
+---
+
+## Pesquisa textual
+
+### grep
+
+Localiza linhas que correspondam a determinado padrão.
+
+Sintaxe:
+
+```bash
+grep [OPCOES] "PADRAO" ARQUIVO
+```
+
+### Principais parâmetros
+
+| Comando | Finalidade |
+|---|---|
+| `grep "ERROR" sistema.log` | Pesquisar linhas contendo ERROR |
+| `grep -i "backup" sistema.log` | Ignorar maiúsculas e minúsculas |
+| `grep -n "WARNING" sistema.log` | Exibir números das linhas |
+| `grep -v "INFO" sistema.log` | Exibir linhas que não correspondem ao padrão |
+| `grep -c "ERROR" sistema.log` | Contar linhas correspondentes |
+| `grep -w "ERROR" sistema.log` | Pesquisar palavras completas |
+| `grep -r "ERROR" logs/` | Pesquisar recursivamente |
+| `grep -E "ERROR\|WARNING" sistema.log` | Utilizar expressões regulares estendidas |
+| `grep -F "texto" arquivo.txt` | Pesquisar texto literal |
+| `grep -e "ERROR" -e "WARNING" sistema.log` | Pesquisar múltiplos padrões |
+
+### Expressões regulares
+
+| Expressão | Significado |
+|---|---|
+| `ERROR\|WARNING` | ERROR ou WARNING, em regex estendida |
+| `^ERROR` | Linha iniciada por ERROR |
+| `ERROR$` | Linha terminada por ERROR |
+| `[ABC]` | Um caractere A, B ou C |
+| `[0-9]` | Um caractere numérico |
+| `.` | Qualquer caractere, exceto quebra de linha |
+| `*` | Zero ou mais ocorrências do elemento anterior |
+| `+` | Uma ou mais ocorrências do elemento anterior, em regex estendida |
+| `(ERROR\|WARNING)` | Agrupamento de alternativas, em regex estendida |
+
+### Pesquisa por múltiplos eventos
+
+```bash
+grep -E "ERROR|WARNING" sistema.log
+```
+
+Alternativa:
+
+```bash
+grep -e "ERROR" -e "WARNING" sistema.log
+```
+
+### Pesquisa por classificação do evento
+
+Para o formato de log utilizado no laboratório, também é possível utilizar um padrão mais específico:
+
+```bash
+grep -E "^[0-9]{2}:[0-9]{2} (ERROR|WARNING) " sistema.log
+```
+
+Esse exemplo complementar considera registros iniciados pelo horário, seguido da classificação.
+
+### Códigos de saída do grep
+
+| Código | Significado |
+|---|---|
+| 0 | Uma ou mais linhas correspondentes |
+| 1 | Nenhuma linha correspondente |
+| 2 | Erro durante a execução |
+
+!!! warning "Interpretação do shell"
+    O operador | deve permanecer dentro das aspas quando utilizado como parte de uma expressão regular.
+
+    Fora das aspas, ele é interpretado pelo shell como um pipe.
+
+---
+
+## Pipes e redirecionamentos
+
+### Fluxos padrão
+
+| Identificador | Fluxo | Finalidade |
+|---|---|---|
+| 0 | stdin | Entrada padrão |
+| 1 | stdout | Saída padrão |
+| 2 | stderr | Saída de erros |
+
+### Operadores
+
+| Operador | Finalidade |
+|---|---|
+| `>` | Redirecionar e sobrescrever a saída padrão |
+| `>>` | Adicionar a saída padrão ao final de um arquivo |
+| `<` | Redirecionar a entrada padrão |
+| `2>` | Redirecionar e sobrescrever a saída de erros |
+| `2>>` | Adicionar a saída de erros ao final de um arquivo |
+| `2>&1` | Direcionar a saída de erros para o destino atual da saída padrão |
+| `\|` | Encaminhar a saída padrão para outro comando |
+
+### Exemplos de aplicação
+
+Criar ou sobrescrever um arquivo:
+
+```bash
+echo "Servidor operacional" > status.txt
+```
+
+Adicionar conteúdo:
+
+```bash
+echo "Novo registro" >> status.txt
+```
+
+Contabilizar eventos de erro:
+
+```bash
+grep "ERROR" sistema.log | wc -l
+```
+
+Gerar relatório de eventos críticos:
+
+```bash
+grep -E "ERROR|WARNING" sistema.log > eventos-criticos.txt
+```
+
+Armazenar erros de uma pesquisa:
+
+```bash
+find /opt -type f 2> erros-pesquisa.txt
+```
+
+Armazenar saída padrão e saída de erros no mesmo arquivo:
+
+```bash
+find /opt -type f > resultado.txt 2>&1
+```
+
+!!! warning "Sobrescrita de arquivos"
+    O operador > pode truncar o conteúdo do arquivo de destino antes mesmo da execução do comando.
+
+    Confirme o caminho e teste a pesquisa antes de realizar o redirecionamento.
+
+    Nunca utilize o próprio arquivo de origem como destino de um redirecionamento que possa sobrescrevê-lo.
+
+---
+
+## Escrita e manipulação de conteúdo
+
+### echo
+
+Exibe textos e valores.
+
+```bash
+echo "Servidor operacional"
+echo "Servidor operacional" > status.txt
+echo "Novo registro" >> status.txt
+```
+
+### tee
+
+Recebe informações pela entrada padrão, grava em arquivos e também exibe o conteúdo na saída padrão.
+
+| Comando | Finalidade |
+|---|---|
+| `tee arquivo.txt` | Gravar dados recebidos pela entrada padrão |
+| `tee -a arquivo.txt` | Adicionar dados ao final do arquivo |
+| `sudo tee arquivo.txt` | Gravar com privilégios administrativos |
+| `sudo tee -a arquivo.txt` | Adicionar conteúdo com privilégios administrativos |
+
+Exemplos:
+
+```bash
+echo "Servidor operacional" | tee status.txt
+```
+
+```bash
+echo "Novo registro" | tee -a status.txt
+```
+
+Exemplo para um caminho protegido, quando autorizado:
+
+```bash
+echo "Conteudo" | sudo tee /caminho/protegido/arquivo.txt
+```
+
+!!! note "sudo e redirecionamentos"
+    A utilização de sudo antes do echo não eleva automaticamente os privilégios do redirecionamento realizado pelo shell.
+
+    O sudo tee pode ser utilizado quando a escrita administrativa for necessária e autorizada.
+
+---
+
+## Comparação de arquivos e validação
+
+### diff
+
+Compara o conteúdo de arquivos e apresenta diferenças.
+
+| Comando | Finalidade |
+|---|---|
+| `diff arquivo1 arquivo2` | Comparar o conteúdo |
+| `diff -q arquivo1 arquivo2` | Informar se existem diferenças |
+| `diff -u arquivo1 arquivo2` | Exibir diferenças em formato unificado |
+| `diff -r diretorio1 diretorio2` | Comparar diretórios recursivamente |
+
+Exemplo aplicado no Chamado 008:
+
+```bash
+diff ~/lab_arquivos/logs/sistema.log ~/lab_arquivos/chamado-008/evidencias/sistema-original.log
+```
+
+### Código de saída
+
+```bash
+echo $?
+```
+
+A variável especial $? contém o código de saída do último comando executado.
+
+| Código do diff | Significado |
+|---|---|
+| 0 | Nenhuma diferença encontrada |
+| 1 | Diferenças encontradas |
+| 2 | Erro durante a comparação |
+
+!!! tip "Validação imediata"
+    Execute echo $? imediatamente após o comando que deseja verificar.
+
+    Caso outro comando seja executado antes, o código de saída anterior será substituído.
+
+### Consulta de metadados
+
+Comandos complementares:
+
+```bash
+ls -l arquivo.txt
+stat arquivo.txt
+```
+
+O stat permite consultar informações detalhadas sobre um arquivo, incluindo tamanho, inode, permissões, proprietário e timestamps disponíveis.
+
+!!! note "Integridade do conteúdo"
+    A igualdade de conteúdo identificada pelo diff não comprova a igualdade de todos os metadados nem a autenticidade histórica da evidência.
+
+---
+
+## Receitas práticas de administração Linux
+
+### Localizar arquivos de log
+
+```bash
+find ~/lab_arquivos -type f -name "*.log"
+```
+
+### Localizar arquivos vazios
+
+```bash
+find ~/lab_arquivos -type f -empty
+```
+
+### Localizar diretórios vazios
+
+```bash
+find ~/lab_arquivos -type d -empty
+```
+
+### Localizar arquivos modificados nas últimas 24 horas
+
+```bash
+find ~/lab_arquivos -type f -mtime -1
+```
+
+### Localizar arquivos modificados nos últimos 30 minutos
+
+```bash
+find ~/lab_arquivos -type f -mmin -30
+```
+
+### Localizar arquivos de um proprietário
+
+```bash
+find ~/lab_arquivos -type f -user lab_user
+```
+
+### Consultar os últimos registros de um log
+
+```bash
+tail -n 20 sistema.log
+```
+
+### Acompanhar novos registros
+
+```bash
+tail -f sistema.log
+```
+
+### Contabilizar eventos de erro
+
+```bash
+grep -c "ERROR" sistema.log
+```
+
+Alternativa:
+
+```bash
+grep "ERROR" sistema.log | wc -l
+```
+
+### Pesquisar eventos relacionados ao backup
+
+```bash
+grep -i "backup" sistema.log
+```
+
+### Identificar alertas e erros
+
+```bash
+grep -E "ERROR|WARNING" sistema.log
+```
+
+### Gerar relatórios de eventos
+
+A partir do diretório do chamado:
+
+```bash
+cd ~/lab_arquivos/chamado-008
+
+grep "INFO" evidencias/sistema-original.log > relatorios/informativos.txt
+
+grep "WARNING" evidencias/sistema-original.log > relatorios/alertas.txt
+
+grep "ERROR" evidencias/sistema-original.log > relatorios/erros.txt
+
+grep -E "ERROR|WARNING" evidencias/sistema-original.log > relatorios/eventos-criticos.txt
+```
+
+### Validar a quantidade de registros
+
+```bash
+wc -l relatorios/*.txt
+```
+
+Resultado esperado no Chamado 008:
+
+```text
+2 relatorios/alertas.txt
+3 relatorios/erros.txt
+5 relatorios/eventos-criticos.txt
+5 relatorios/informativos.txt
+15 total
+```
+
+O relatório consolidado contém registros já presentes nos relatórios individuais.
+
+### Validar a organização das evidências
+
+```bash
+ls -R ~/lab_arquivos/chamado-008
+```
+
+### Comparar a evidência com o arquivo de origem
+
+```bash
+diff ~/lab_arquivos/logs/sistema.log ~/lab_arquivos/chamado-008/evidencias/sistema-original.log
+echo $?
+```
+
+Resultado registrado no laboratório:
+
+```text
+0
+```
+
+---
+
+## Consulta de documentação
+
+| Comando | Finalidade |
+|---|---|
+| `man comando` | Consultar o manual de um comando |
+| `comando --help` | Consultar opções disponíveis |
+| `command -v comando` | Identificar a disponibilidade e localização do comando |
+| `help cd` | Consultar a ajuda de um comando interno do Bash |
+
+Exemplos:
+
+```bash
+ls --help
+find --help
+grep --help
+wc --help
+man diff
+command -v locate
+help cd
+```
+
+---
+
+## Atalhos úteis do terminal
+
+| Atalho | Finalidade |
+|---|---|
+| Ctrl+C | Interromper o comando em primeiro plano |
+| Ctrl+D | Indicar fim da entrada ou encerrar o shell, conforme o contexto |
+| Ctrl+L | Limpar a visualização do terminal |
+| Ctrl+A | Mover o cursor para o início da linha |
+| Ctrl+E | Mover o cursor para o final da linha |
+| Ctrl+U | Remover o texto entre o cursor e o início da linha |
+| Ctrl+K | Remover o texto entre o cursor e o final da linha |
+| Tab | Completar comandos e caminhos |
+| Seta para cima | Consultar comandos anteriores |
+
+---
+
+## Boas práticas na utilização de comandos
+
+- Confirmar o diretório atual com pwd.
+- Validar arquivos e caminhos antes de realizar alterações.
+- Utilizar aspas em padrões de pesquisa.
+- Consultar a documentação quando necessário.
+- Evitar privilégios administrativos desnecessários.
+- Testar pesquisas antes de redirecionar resultados.
+- Validar códigos de saída.
+- Evitar sobrescrita de arquivos de origem.
+- Utilizar operações destrutivas com cautela.
+- Preservar evidências durante investigações.
+- Documentar procedimentos e resultados.
+
+## Referências práticas
+
+- [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+- [Chamado 008 — Análise de incidentes](../chamados/chamado-008.md)
+- [Base de troubleshooting](../troubleshooting/README.md)
+
+---
+
 ## 7. Navegação
 
 - [Página inicial](../index.md)

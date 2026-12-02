@@ -1,22 +1,394 @@
-# Índice de chamados
+# Catálogo de chamados técnicos
+
+## 1. Apresentação
 
 Os chamados apresentados neste catálogo documentam cenários práticos de administração de sistemas Linux, desenvolvidos em ambiente de laboratório.
 
 Os registros foram organizados com base nas atividades realizadas, nos conhecimentos adquiridos e nas evidências técnicas disponíveis.
 
-Quando o registro original não está integralmente disponível, o cenário é identificado como `Reconstruído` ou `Parcialmente recuperado`, preservando a integridade da documentação.
+Quando o registro original não está integralmente disponível, o cenário é identificado como reconstruído, preservando a integridade da documentação.
 
-| Chamado | Título | Aula | Status documental | Situação da fonte acessível |
-|---|---|---|---|---|
-| [001](chamado-001.md) | Identificação e diagnóstico de servidor Linux | [Aula 01](../aulas/aula-01-fundamentos-linux.md) | Reconstruído | Cenário e referência reconstruídos; histórico original necessário |
-| [002](chamado-002.md) | Diagnóstico de conectividade e SSH | [Aula 01](../aulas/aula-01-fundamentos-linux.md) | Reconstruído | Cenário e referência reconstruídos; histórico original necessário |
-| [003](chamado-003.md) | Provisionamento de usuários e grupos | [Aula 02](../aulas/aula-02-usuarios-grupos-permissoes.md) | Parcialmente recuperado | Informações cadastrais recuperadas do histórico; transcrição ausente |
-| [004](chamado-004.md) | Configuração de proprietários e permissões | [Aula 02](../aulas/aula-02-usuarios-grupos-permissoes.md) | Reconstruído | Cenário e referência reconstruídos; associação provisória |
-| [005](chamado-005.md) | Revogação de acessos de usuário | [Aula 02](../aulas/aula-02-usuarios-grupos-permissoes.md) | Reconstruído | Registros parciais de bloqueio/expiração; transcrição ausente |
-| [006](chamado-006.md) | Provisionamento de ambiente de suporte | [Aula 02](../aulas/aula-02-usuarios-grupos-permissoes.md) | Parcialmente recuperado | Recursos e casos de troubleshooting referenciados na Aula 02; transcrição ausente |
-| [007](chamado-007.md) | Validação de permissões e revogação | [Aula 02](../aulas/aula-02-usuarios-grupos-permissoes.md) | Parcialmente recuperado | Resultados resumidos da atividade de 30/11/2026 disponíveis; saídas brutas de terminal ausentes |
+## 2. Objetivos
 
-Para completar os registros históricos, é necessário fornecer a conversa original ou as anotações e saídas de terminal de cada atendimento (removendo senhas e credenciais antes do arquivamento).
+- Simular situações encontradas em ambientes corporativos.
+- Aplicar conhecimentos de administração de sistemas Linux.
+- Desenvolver habilidades de investigação e troubleshooting.
+- Trabalhar a capacidade de diagnóstico técnico.
+- Aplicar boas práticas de segurança e controle de acesso.
+- Coletar, organizar e preservar evidências.
+- Documentar procedimentos e resultados.
+- Construir uma base de conhecimento técnico.
+
+## 3. Indicadores do catálogo
+
+<div class="grid cards" markdown>
+
+- :material-ticket-outline: **8 chamados técnicos**
+
+    Cenários práticos documentados.
+
+- :material-book-open-variant: **3 aulas**
+
+    Conteúdos aplicados em laboratório.
+
+- :material-server: **1 ambiente Linux**
+
+    Servidor LAB-LINUX-01.
+
+- :material-folder-multiple-outline: **3 áreas de conhecimento**
+
+    Fundamentos, controle de acesso e gerenciamento de arquivos.
+
+</div>
+
+## 4. Catálogo geral
+
+| Chamado | Cenário técnico | Aula |
+|---|---|---|
+| [001](chamado-001.md) | Identificação e levantamento de informações do servidor | 01 |
+| [002](chamado-002.md) | Diagnóstico de conectividade e acesso remoto | 01 |
+| [003](chamado-003.md) | Administração de usuários e grupos | 02 |
+| [004](chamado-004.md) | Configuração de proprietários e permissões | 02 |
+| [005](chamado-005.md) | Bloqueio de contas e revogação de acessos | 02 |
+| [006](chamado-006.md) | Provisionamento e revogação de acesso técnico | 02 |
+| [007](chamado-007.md) | Investigação de permissões em arquivos e diretórios | 02 |
+| [008](chamado-008.md) | Coleta de evidências, análise de logs e diagnóstico de incidentes | 03 |
+
+---
+
+## 5. Chamados por área de conhecimento
+
+### 5.1. Fundamentos Linux e conectividade
+
+Chamados relacionados à identificação do ambiente, levantamento de informações, recursos computacionais, conectividade e acesso remoto.
+
+<div class="grid cards" markdown>
+
+- :material-server: **Chamado 001**
+
+    ---
+
+    Identificação e levantamento de informações do servidor Linux.
+
+    **Competências aplicadas:**
+
+    - Identificação do sistema.
+    - Recursos computacionais.
+    - Informações de rede.
+    - Estrutura do ambiente.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-001.md)
+
+- :material-lan-connect: **Chamado 002**
+
+    ---
+
+    Diagnóstico de conectividade e acesso remoto.
+
+    **Competências aplicadas:**
+
+    - Testes de conectividade.
+    - Diagnóstico de DNS.
+    - Configuração de SSH.
+    - Validação de serviços.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-002.md)
+
+</div>
+
+[Consultar Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)
+
+### 5.2. Usuários, grupos e permissões
+
+Chamados relacionados à administração de identidades, controle de acesso, segurança e permissões em sistemas Linux.
+
+<div class="grid cards" markdown>
+
+- :material-account-group: **Chamado 003**
+
+    ---
+
+    Administração de usuários e grupos.
+
+    **Competências aplicadas:**
+
+    - Criação de usuários.
+    - Administração de grupos.
+    - Identificação de UID e GID.
+    - Validação de acessos.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-003.md)
+
+- :material-folder-lock: **Chamado 004**
+
+    ---
+
+    Configuração de proprietários e permissões.
+
+    **Competências aplicadas:**
+
+    - Alteração de proprietários.
+    - Configuração de grupos.
+    - Permissões de arquivos.
+    - Controle de acesso.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-004.md)
+
+- :material-account-lock: **Chamado 005**
+
+    ---
+
+    Bloqueio de contas e revogação de acessos.
+
+    **Competências aplicadas:**
+
+    - Bloqueio de senhas.
+    - Expiração de contas.
+    - Remoção de grupos.
+    - Preservação de informações.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-005.md)
+
+- :material-account-cog: **Chamado 006**
+
+    ---
+
+    Provisionamento e revogação de acesso técnico.
+
+    **Competências aplicadas:**
+
+    - Provisionamento de usuários.
+    - Configuração de diretórios.
+    - Aplicação de permissões.
+    - Revogação de acessos.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-006.md)
+
+- :material-shield-search: **Chamado 007**
+
+    ---
+
+    Investigação do comportamento das permissões em arquivos e diretórios.
+
+    **Competências aplicadas:**
+
+    - Permissões de leitura e escrita.
+    - Permissões de diretórios.
+    - Criação e exclusão de arquivos.
+    - Validação de restrições.
+    - Revogação de acessos.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-007.md)
+
+</div>
+
+[Consultar Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
+
+### 5.3. Arquivos, diretórios e investigação de incidentes
+
+Chamados relacionados à localização de arquivos, manipulação de conteúdo, análise de registros e preservação de evidências técnicas.
+
+<div class="grid cards" markdown>
+
+- :material-file-search-outline: **Chamado 008**
+
+    ---
+
+    Investigação de falhas recorrentes em servidor de aplicação.
+
+    **Competências aplicadas:**
+
+    - Localização de arquivos de log.
+    - Coleta e preservação de evidências.
+    - Organização de arquivos e diretórios.
+    - Pesquisa com expressões regulares.
+    - Classificação de eventos.
+    - Geração de relatórios.
+    - Comparação de arquivos.
+    - Diagnóstico preliminar.
+    - Documentação técnica.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-008.md)
+
+</div>
+
+[Consultar Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+
+---
+
+## 6. Distribuição dos chamados
+
+| Área de conhecimento | Quantidade |
+|---|---:|
+| Fundamentos Linux e conectividade | 2 |
+| Usuários, grupos e permissões | 5 |
+| Arquivos, diretórios e investigação | 1 |
+| **Total** | **8** |
+
+```mermaid
+pie showData
+    title Distribuição dos chamados por área
+    "Fundamentos Linux e conectividade" : 2
+    "Usuários, grupos e permissões" : 5
+    "Arquivos e investigação de incidentes" : 1
+```
+
+## 7. Destaque técnico — Chamado 008
+
+!!! example "Investigação de falhas recorrentes em servidor de aplicação"
+
+    O Chamado 008 apresenta uma investigação estruturada de eventos registrados em um servidor Linux, envolvendo falhas de conexão com banco de dados, autenticação e execução de backup.
+
+    Também foram identificados alertas relacionados à utilização de memória e ao armazenamento.
+
+### Resultados da investigação
+
+| Indicador | Resultado |
+|---|---|
+| Registros analisados | 10 |
+| Eventos informativos | 5 |
+| Alertas | 2 |
+| Erros | 3 |
+| Relatórios produzidos | 4 |
+| Igualdade de conteúdo da evidência | Confirmada |
+| Causa raiz | Não confirmada |
+| Status do incidente | Em investigação |
+
+### Organização das evidências
+
+```text
+chamado-008/
+├── evidencias/
+│   └── sistema-original.log
+└── relatorios/
+    ├── alertas.txt
+    ├── erros.txt
+    ├── eventos-criticos.txt
+    └── informativos.txt
+```
+
+A estrutura acima representa o padrão de organização e nomenclatura definido para o atendimento.
+
+### Fluxo de investigação
+
+```mermaid
+flowchart TD
+    A[Localização dos logs] --> B[Coleta de evidências]
+    B --> C[Classificação dos eventos]
+    C --> D[Geração de relatórios]
+    D --> E[Validação do conteúdo]
+    E --> F[Análise dos eventos]
+    F --> G[Diagnóstico preliminar]
+    G --> H[Recomendações técnicas]
+    H --> I[Documentação do atendimento]
+```
+
+!!! warning "Situação do incidente"
+    A investigação identificou uma possível relação entre o espaço reduzido em disco e a falha na execução do backup.
+
+    Entretanto, a causa raiz não foi confirmada e não existem evidências suficientes para declarar a resolução das falhas.
+
+[Consultar documentação completa do Chamado 008](chamado-008.md)
+
+---
+
+## 8. Metodologia de atendimento
+
+Os chamados são desenvolvidos utilizando uma metodologia estruturada de atendimento técnico, adaptada ao contexto de cada atividade.
+
+```mermaid
+flowchart TD
+    A[Recebimento da solicitação] --> B[Identificação do ambiente]
+    B --> C[Levantamento de informações]
+    C --> D[Investigação técnica]
+    D --> E{Tratativa necessária e autorizada?}
+    E -->|Sim| F[Execução do procedimento]
+    E -->|Não| G[Registro do diagnóstico]
+    F --> H[Validação dos resultados]
+    H --> I{Resultado esperado confirmado?}
+    I -->|Sim| J[Documentação e encerramento]
+    I -->|Não| K[Continuidade da investigação]
+    G --> K
+    K --> L[Registro e encaminhamento]
+```
+
+A conclusão de uma etapa de investigação não implica necessariamente a resolução do incidente.
+
+O encerramento de um incidente depende da confirmação da normalização ou dos critérios de encerramento definidos para o atendimento.
+
+## 9. Estrutura dos registros técnicos
+
+Os chamados são organizados, conforme a natureza do cenário, utilizando os seguintes elementos:
+
+| Seção | Finalidade |
+|---|---|
+| Identificação | Informações gerais do chamado |
+| Descrição | Contextualização da solicitação ou incidente |
+| Objetivos | Definição do resultado técnico esperado |
+| Procedimentos | Comandos e atividades realizadas |
+| Evidências | Registros e resultados disponíveis |
+| Diagnóstico | Interpretação das informações coletadas |
+| Troubleshooting | Problemas identificados e respectivas tratativas |
+| Próximas ações | Recomendações para continuidade |
+| Resultado | Situação identificada após as atividades |
+| Vínculo com a aula | Relação com os conhecimentos estudados |
+
+## 10. Boas práticas de atendimento
+
+- Identificar corretamente o ambiente antes de realizar alterações.
+- Confirmar o escopo da solicitação.
+- Utilizar privilégios administrativos somente quando necessário.
+- Aplicar o princípio do menor privilégio.
+- Preservar informações e evidências.
+- Validar os resultados após cada procedimento.
+- Evitar alterações desnecessárias.
+- Consultar a documentação dos comandos.
+- Diferenciar evidências, hipóteses e causas confirmadas.
+- Não executar ações corretivas sem avaliar seus impactos.
+- Não declarar a resolução de incidentes sem validação.
+- Registrar as atividades e os resultados técnicos.
+
+## 11. Competências desenvolvidas
+
+| Competência | Chamados relacionados |
+|---|---|
+| Identificação de servidores | 001, 002, 008 |
+| Diagnóstico de conectividade | 002 |
+| Administração de serviços | 002 |
+| Administração de usuários | 003, 005, 006, 007 |
+| Administração de grupos | 003, 004, 005, 006, 007 |
+| Gerenciamento de permissões | 004, 006, 007 |
+| Revogação de acessos | 005, 006, 007 |
+| Manipulação de arquivos | 004, 006, 007, 008 |
+| Pesquisa de arquivos | 008 |
+| Pesquisa textual e expressões regulares | 008 |
+| Preservação de evidências | 008 |
+| Análise de logs | 008 |
+| Diagnóstico preliminar | 008 |
+| Documentação técnica | 001 a 008 |
+
+## 12. Considerações sobre os registros
+
+Todos os chamados representam atividades realizadas em ambiente de laboratório, com finalidade educacional e de desenvolvimento profissional.
+
+Os procedimentos apresentados podem incluir versões consolidadas dos comandos utilizados, organizadas para facilitar a consulta e a reprodução dos cenários.
+
+Quando aplicável, são identificadas as diferenças entre resultados efetivamente registrados, estruturas de referência, reconstruções de ambiente e recomendações técnicas.
+
+Nenhuma informação sensível de ambientes corporativos reais é utilizada nos cenários simulados.
+
+## 13. Continuidade do catálogo
+
+Novos chamados serão incorporados conforme o desenvolvimento das próximas aulas.
+
+Os próximos cenários serão direcionados aos seguintes conhecimentos:
+
+- Administração de processos.
+- Gerenciamento de serviços.
+- Gerenciamento de pacotes.
+- Análise de logs do sistema.
+- Diagnóstico de falhas em serviços.
+- Monitoramento de recursos.
 
 ---
 
@@ -25,4 +397,10 @@ Para completar os registros históricos, é necessário fornecer a conversa orig
 - [Página inicial](../index.md)
 - [Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
+- [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)
+- [Base de troubleshooting](../troubleshooting/README.md)
+
+---
+
+**Administração de Sistemas Linux — Da teoria à prática.**
