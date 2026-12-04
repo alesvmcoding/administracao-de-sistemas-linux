@@ -1,8 +1,8 @@
-# Planejamento das aulas 03 a 05
+# Planejamento das aulas 01 a 05
 
 ## 1. Apresentação
 
-Este planejamento apresenta a continuidade dos estudos de administração de sistemas Linux, com foco no gerenciamento de arquivos, processos, serviços, pacotes e investigação de incidentes.
+Este planejamento apresenta a trilha de estudos das aulas 01 a 05 de administração de sistemas Linux, abrangendo fundamentos, controle de acesso, gerenciamento de arquivos, processos, serviços, pacotes e investigação de incidentes.
 
 As atividades são desenvolvidas em ambiente de laboratório, combinando fundamentos teóricos, exercícios práticos, simulações de chamados e documentação técnica.
 

@@ -318,7 +318,7 @@ administracao-de-sistemas-linux/
 │   │   ├── aula-02-usuarios-grupos-permissoes.md
 │   │   ├── aula-03-arquivos-e-diretorios.md
 │   │   ├── aula-04-processos-servicos-pacotes.md
-│   │   └── planejamento-aulas-03-a-05.md
+│   │   └── planejamento-aulas-01-a-05.md
 │   ├── chamados/
 │   │   ├── README.md
 │   │   ├── chamado-001.md
