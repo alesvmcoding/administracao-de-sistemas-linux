@@ -1,0 +1,3609 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Laboratório prático de administração Linux, infraestrutura, segurança e automação.">
+      
+      
+        <meta name="author" content="Alex Sandro Vieira de Melo">
+      
+      
+        <link rel="canonical" href="https://alesvmcoding.github.io/administracao-de-sistemas-linux/aulas/aula-04-processos-servicos-pacotes/">
+      
+      
+        <link rel="prev" href="../aula-03-arquivos-e-diretorios/">
+      
+      
+        <link rel="next" href="../planejamento-aulas-03-a-05/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Aula 04 — Processos, serviços e pacotes - Administração de Sistemas Linux</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#aula-04--processos-serviços-e-pacotes" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Administração de Sistemas Linux" class="md-header__button md-logo" aria-label="Administração de Sistemas Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.62 8.35c-.42.28-1.75 1.04-1.95 1.19-.39.31-.75.29-1.14-.01-.2-.16-1.53-.92-1.95-1.19-.48-.31-.45-.7.08-.92 1.64-.69 3.28-.64 4.91.03.49.21.51.6.05.9m7.22 7.28c-.93-2.09-2.2-3.99-3.84-5.66a4.3 4.3 0 0 1-1.06-1.88c-.1-.33-.17-.67-.24-1.01-.2-.88-.29-1.78-.7-2.61-.73-1.58-2-2.4-3.84-2.47-1.81.05-3.16.81-3.95 2.4-.21.43-.36.88-.46 1.34-.17.76-.32 1.55-.5 2.32-.15.65-.45 1.21-.96 1.71-1.61 1.57-2.9 3.37-3.88 5.35-.14.29-.28.58-.37.88-.19.66.29 1.12.99.96.44-.09.88-.18 1.3-.31.41-.15.57-.05.67.35.65 2.15 2.07 3.66 4.24 4.5 4.12 1.56 8.93-.66 9.97-4.58.07-.27.17-.37.47-.27.46.14.93.24 1.4.35.49.09.85-.16.92-.64.03-.26-.06-.49-.16-.73"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Administração de Sistemas Linux
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Aula 04 — Processos, serviços e pacotes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Ativar tema escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Ativar tema escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Ativar tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Ativar tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartilhar" aria-label="Compartilhar" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/alesvmcoding/administracao-de-sistemas-linux" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alesvmcoding/administracao-de-sistemas-linux
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../aula-01-fundamentos-linux/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Aulas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chamados/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Chamados técnicos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../comandos/catalogo-de-comandos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Base de conhecimento
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Administração de Sistemas Linux" class="md-nav__button md-logo" aria-label="Administração de Sistemas Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.62 8.35c-.42.28-1.75 1.04-1.95 1.19-.39.31-.75.29-1.14-.01-.2-.16-1.53-.92-1.95-1.19-.48-.31-.45-.7.08-.92 1.64-.69 3.28-.64 4.91.03.49.21.51.6.05.9m7.22 7.28c-.93-2.09-2.2-3.99-3.84-5.66a4.3 4.3 0 0 1-1.06-1.88c-.1-.33-.17-.67-.24-1.01-.2-.88-.29-1.78-.7-2.61-.73-1.58-2-2.4-3.84-2.47-1.81.05-3.16.81-3.95 2.4-.21.43-.36.88-.46 1.34-.17.76-.32 1.55-.5 2.32-.15.65-.45 1.21-.96 1.71-1.61 1.57-2.9 3.37-3.88 5.35-.14.29-.28.58-.37.88-.19.66.29 1.12.99.96.44-.09.88-.18 1.3-.31.41-.15.57-.05.67.35.65 2.15 2.07 3.66 4.24 4.5 4.12 1.56 8.93-.66 9.97-4.58.07-.27.17-.37.47-.27.46.14.93.24 1.4.35.49.09.85-.16.92-.64.03-.26-.06-.49-.16-.73"/></svg>
+
+    </a>
+    Administração de Sistemas Linux
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alesvmcoding/administracao-de-sistemas-linux" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alesvmcoding/administracao-de-sistemas-linux
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aulas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aulas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aula-01-fundamentos-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 01 — Fundamentos Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aula-02-usuarios-grupos-permissoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 02 — Usuários, grupos e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aula-03-arquivos-e-diretorios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 03 — Arquivos e diretórios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 04 — Processos, serviços e pacotes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 04 — Processos, serviços e pacotes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#índice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Índice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Objetivo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Objetivo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-escopo-da-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Escopo da aula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-ambiente-utilizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Ambiente utilizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-módulo-01--processos-sinais-e-controle-de-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Módulo 01 — Processos, sinais e controle de jobs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Módulo 01 — Processos, sinais e controle de jobs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-para-que-serve-entender-processos-no-suporte-e-na-infraestrutura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Para que serve entender processos no suporte e na infraestrutura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-conceitos-fundamentais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Conceitos fundamentais
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2. Conceitos fundamentais">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#principais-estados-de-processos-observados-no-monitoramento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principais estados de processos observados no monitoramento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-monitoramento-de-processos-e-consumo-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Monitoramento de processos e consumo de recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-envio-de-sinais-com-kill-e-pkill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Envio de sinais com kill e pkill
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-controle-de-tarefas-na-sessão-do-terminal-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Controle de tarefas na sessão do terminal (jobs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-comandos-estudados-no-módulo-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. Comandos estudados no Módulo 01
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-módulo-02--systemd-serviços-e-daemons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Módulo 02 — Systemd, serviços e daemons
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Módulo 02 — Systemd, serviços e daemons">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-papel-do-systemd-pid-1-e-diferença-entre-daemon-e-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Papel do systemd (PID 1) e diferença entre daemon e unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-inspeção-de-estado-e-detecção-de-falhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Inspeção de estado e detecção de falhas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-execução-atual-vs-inicialização-no-boot-reload-vs-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Execução atual vs. inicialização no boot (reload vs. restart)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3. Execução atual vs. inicialização no boot (reload vs. restart)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quando-preferir-reload-em-vez-de-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando preferir reload em vez de restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-leitura-de-logs-por-unidade-com-journalctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Leitura de logs por unidade com journalctl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-fluxo-de-diagnóstico-de-serviços-no-systemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Fluxo de diagnóstico de serviços no systemd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-comandos-estudados-no-módulo-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Comandos estudados no Módulo 02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-evidências-práticas-observadas-no-lab-linux-01-e-avaliação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. Evidências práticas observadas no LAB-LINUX-01 e avaliação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-módulo-03--gerenciamento-de-pacotes-com-apt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Módulo 03 — Gerenciamento de pacotes com apt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Módulo 03 — Gerenciamento de pacotes com apt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-atualização-de-índices-vs-instalação-e-atualização-de-pacotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Atualização de índices vs. instalação e atualização de pacotes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-consulta-de-pacotes-com-apt-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Consulta de pacotes com apt policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-instalação-remoção-remove-vs-purge-e-pacotes-órfãos-autoremove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Instalação, remoção (remove vs. purge) e pacotes órfãos (autoremove)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-comandos-estudados-no-módulo-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Comandos estudados no Módulo 03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-evidência-prática-no-lab-linux-01--ciclo-de-vida-do-pacote-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Evidência prática no LAB-LINUX-01 — Ciclo de vida do pacote tree
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-falha-no-serviço-sshservice-após-alteração-de-configuração" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Falha no serviço ssh.service após alteração de configuração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-processo-suspenso-em-estado-t-após-ctrlz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Processo suspenso em estado T após Ctrl+Z
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-uso-prematuro-de-kill--9-sigkill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Uso prematuro de kill -9 (SIGKILL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-confusão-entre-remoção-de-pacote-remoção-de-configurações-e-limpeza-de-órfãos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Confusão entre remoção de pacote, remoção de configurações e limpeza de órfãos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-atividades-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Atividades práticas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Atividades práticas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-chamado-009--falha-no-serviço-sshservice-após-manutenção-de-configuração" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Chamado 009 — Falha no serviço ssh.service após manutenção de configuração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-práticas-complementares-em-laboratório" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Práticas complementares em laboratório
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-competências-desenvolvidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Competências desenvolvidas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Competências desenvolvidas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#processos-sinais-e-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processos, sinais e jobs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemd-serviços-e-logs-de-unidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systemd, serviços e logs de unidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gerenciamento-de-pacotes-com-apt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerenciamento de pacotes com apt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-evolução-do-aprendizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Evolução do aprendizado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Evolução do aprendizado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-conhecimentos-iniciais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Conhecimentos iniciais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-dificuldades-identificadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Dificuldades identificadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-ações-de-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Ações de desenvolvimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-evolução-observada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Evolução observada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-consolidação-do-aprendizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Consolidação do aprendizado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Consolidação do aprendizado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-como-pensar-como-administrador-linux-na-aula-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Como pensar como administrador Linux na Aula 04
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-observação-documental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Observação documental
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-próxima-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Próxima aula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Navegação
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planejamento-aulas-03-a-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento das aulas 03 a 05
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../chamados/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamados técnicos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chamados técnicos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-001/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 001 — Identificação e diagnóstico de servidor Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-002/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 002 — Diagnóstico de conectividade e SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-003/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 003 — Provisionamento de usuários e grupos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-004/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 004 — Configuração de proprietários e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-005/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 005 — Revogação de acessos de usuário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-006/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 006 — Provisionamento de ambiente de suporte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-007/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 007 — Validação de permissões e revogação de acessos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-008/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 008 — Falhas recorrentes em servidor de aplicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-009/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../troubleshooting/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base de conhecimento
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Base de conhecimento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comandos/catalogo-de-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#índice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Índice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Objetivo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Objetivo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-escopo-da-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Escopo da aula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-ambiente-utilizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Ambiente utilizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-módulo-01--processos-sinais-e-controle-de-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Módulo 01 — Processos, sinais e controle de jobs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Módulo 01 — Processos, sinais e controle de jobs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-para-que-serve-entender-processos-no-suporte-e-na-infraestrutura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Para que serve entender processos no suporte e na infraestrutura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-conceitos-fundamentais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Conceitos fundamentais
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2. Conceitos fundamentais">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#principais-estados-de-processos-observados-no-monitoramento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principais estados de processos observados no monitoramento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-monitoramento-de-processos-e-consumo-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Monitoramento de processos e consumo de recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-envio-de-sinais-com-kill-e-pkill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Envio de sinais com kill e pkill
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-controle-de-tarefas-na-sessão-do-terminal-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Controle de tarefas na sessão do terminal (jobs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-comandos-estudados-no-módulo-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. Comandos estudados no Módulo 01
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-módulo-02--systemd-serviços-e-daemons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Módulo 02 — Systemd, serviços e daemons
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Módulo 02 — Systemd, serviços e daemons">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-papel-do-systemd-pid-1-e-diferença-entre-daemon-e-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Papel do systemd (PID 1) e diferença entre daemon e unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-inspeção-de-estado-e-detecção-de-falhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Inspeção de estado e detecção de falhas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-execução-atual-vs-inicialização-no-boot-reload-vs-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Execução atual vs. inicialização no boot (reload vs. restart)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3. Execução atual vs. inicialização no boot (reload vs. restart)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quando-preferir-reload-em-vez-de-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando preferir reload em vez de restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-leitura-de-logs-por-unidade-com-journalctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Leitura de logs por unidade com journalctl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-fluxo-de-diagnóstico-de-serviços-no-systemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Fluxo de diagnóstico de serviços no systemd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-comandos-estudados-no-módulo-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Comandos estudados no Módulo 02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-evidências-práticas-observadas-no-lab-linux-01-e-avaliação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. Evidências práticas observadas no LAB-LINUX-01 e avaliação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-módulo-03--gerenciamento-de-pacotes-com-apt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Módulo 03 — Gerenciamento de pacotes com apt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Módulo 03 — Gerenciamento de pacotes com apt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-atualização-de-índices-vs-instalação-e-atualização-de-pacotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Atualização de índices vs. instalação e atualização de pacotes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-consulta-de-pacotes-com-apt-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Consulta de pacotes com apt policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-instalação-remoção-remove-vs-purge-e-pacotes-órfãos-autoremove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Instalação, remoção (remove vs. purge) e pacotes órfãos (autoremove)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-comandos-estudados-no-módulo-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Comandos estudados no Módulo 03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-evidência-prática-no-lab-linux-01--ciclo-de-vida-do-pacote-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Evidência prática no LAB-LINUX-01 — Ciclo de vida do pacote tree
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-falha-no-serviço-sshservice-após-alteração-de-configuração" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Falha no serviço ssh.service após alteração de configuração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-processo-suspenso-em-estado-t-após-ctrlz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Processo suspenso em estado T após Ctrl+Z
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-uso-prematuro-de-kill--9-sigkill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Uso prematuro de kill -9 (SIGKILL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-confusão-entre-remoção-de-pacote-remoção-de-configurações-e-limpeza-de-órfãos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Confusão entre remoção de pacote, remoção de configurações e limpeza de órfãos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-atividades-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Atividades práticas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Atividades práticas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-chamado-009--falha-no-serviço-sshservice-após-manutenção-de-configuração" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Chamado 009 — Falha no serviço ssh.service após manutenção de configuração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-práticas-complementares-em-laboratório" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Práticas complementares em laboratório
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-competências-desenvolvidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Competências desenvolvidas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Competências desenvolvidas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#processos-sinais-e-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processos, sinais e jobs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemd-serviços-e-logs-de-unidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systemd, serviços e logs de unidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gerenciamento-de-pacotes-com-apt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerenciamento de pacotes com apt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-evolução-do-aprendizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Evolução do aprendizado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Evolução do aprendizado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-conhecimentos-iniciais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Conhecimentos iniciais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-dificuldades-identificadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Dificuldades identificadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-ações-de-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Ações de desenvolvimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-evolução-observada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Evolução observada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-consolidação-do-aprendizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Consolidação do aprendizado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Consolidação do aprendizado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-como-pensar-como-administrador-linux-na-aula-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Como pensar como administrador Linux na Aula 04
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-observação-documental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Observação documental
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-próxima-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Próxima aula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Navegação
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navegação" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Início
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../aula-01-fundamentos-linux/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Aulas
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="aula-04--processos-serviços-e-pacotes">Aula 04 — Processos, serviços e pacotes<a class="headerlink" href="#aula-04--processos-serviços-e-pacotes" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Trilha de aprendizado: Administração de Sistemas Linux<br />
+Ambiente: Ubuntu Server (LAB-LINUX-01)<br />
+Metodologia: teoria, laboratório e simulação de chamados<br />
+Status: Concluída</p>
+</blockquote>
+<h2 id="índice">Índice<a class="headerlink" href="#índice" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#1-objetivo">1. Objetivo</a></li>
+<li><a href="#2-módulo-01--processos-sinais-e-controle-de-jobs">2. Módulo 01 — Processos, sinais e controle de jobs</a></li>
+<li><a href="#3-módulo-02--systemd-serviços-e-daemons">3. Módulo 02 — Systemd, serviços e daemons</a></li>
+<li><a href="#4-módulo-03--gerenciamento-de-pacotes-com-apt">4. Módulo 03 — Gerenciamento de pacotes com apt</a></li>
+<li><a href="#5-troubleshooting">5. Troubleshooting</a></li>
+<li><a href="#6-atividades-práticas">6. Atividades práticas</a></li>
+<li><a href="#7-competências-desenvolvidas">7. Competências desenvolvidas</a></li>
+<li><a href="#8-evolução-do-aprendizado">8. Evolução do aprendizado</a></li>
+<li><a href="#9-consolidação-do-aprendizado">9. Consolidação do aprendizado</a></li>
+<li><a href="#10-observação-documental">10. Observação documental</a></li>
+<li><a href="#11-próxima-aula">11. Próxima aula</a></li>
+<li><a href="#12-navegação">12. Navegação</a></li>
+</ul>
+<hr />
+<h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
+<p>Desenvolver autonomia operacional para monitorar e controlar processos em execução, administrar serviços gerenciados pelo <code>systemd</code>, investigar falhas por meio do <code>journalctl</code> e conduzir o ciclo de vida de pacotes com o <code>apt</code> em servidores Ubuntu Server.</p>
+<p>No cotidiano de suporte técnico e infraestrutura, esses três pilares atuam em conjunto: uma aplicação instalada por pacote executa como um ou mais processos, frequentemente orquestrados como serviços pelo <code>systemd</code>. Compreender como essas camadas se relacionam permite diagnosticar lentidões, indisponibilidades e efeitos colaterais de atualizações com método e segurança.</p>
+<h3 id="11-escopo-da-aula">1.1. Escopo da aula<a class="headerlink" href="#11-escopo-da-aula" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Módulo 01 — Processos, sinais e controle de jobs:</strong> hierarquia <code>PID</code>/<code>PPID</code>, estados de processos, monitoramento com <code>ps</code>, <code>top</code> e <code>htop</code>, encerramento seguro com <code>kill</code> e <code>pkill</code> e controle de tarefas na sessão (<code>Ctrl+C</code>, <code>Ctrl+Z</code>, <code>jobs</code>, <code>bg</code> e <code>fg</code>).</li>
+<li><strong>Módulo 02 — Systemd, serviços e daemons:</strong> papel do <code>systemd</code> (<code>PID 1</code>), diferença entre <code>daemon</code> e <code>unit</code>, inspeção e controle com <code>systemctl</code>, diferença entre execução atual e inicialização no boot, escolha entre <code>reload</code> e <code>restart</code> e diagnóstico de logs com <code>journalctl</code>.</li>
+<li><strong>Módulo 03 — Gerenciamento de pacotes com <code>apt</code>:</strong> atualização de índices versus instalação e atualização de pacotes, análise de dependências antes de confirmar operações, consulta com <code>apt policy</code>, diferença entre <code>apt remove</code> e <code>apt purge</code> e uso consciente de <code>apt autoremove</code>.</li>
+</ul>
+<h3 id="12-ambiente-utilizado">1.2. Ambiente utilizado<a class="headerlink" href="#12-ambiente-utilizado" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Configuração</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistema operacional</td>
+<td>Ubuntu Server</td>
+</tr>
+<tr>
+<td>Virtualização</td>
+<td>Oracle VirtualBox</td>
+</tr>
+<tr>
+<td>Hostname</td>
+<td><code>LAB-LINUX-01</code></td>
+</tr>
+<tr>
+<td>Usuário administrativo</td>
+<td><code>lab_user</code></td>
+</tr>
+<tr>
+<td>Acesso remoto</td>
+<td>OpenSSH (<code>ssh.service</code>)</td>
+</tr>
+<tr>
+<td>Gerenciador de inicialização</td>
+<td><code>systemd</code> (<code>PID 1</code>)</td>
+</tr>
+<tr>
+<td>Gerenciador de pacotes</td>
+<td><code>apt</code> / <code>dpkg</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-módulo-01--processos-sinais-e-controle-de-jobs">2. Módulo 01 — Processos, sinais e controle de jobs<a class="headerlink" href="#2-módulo-01--processos-sinais-e-controle-de-jobs" title="Permanent link">&para;</a></h2>
+<h3 id="21-para-que-serve-entender-processos-no-suporte-e-na-infraestrutura">2.1. Para que serve entender processos no suporte e na infraestrutura<a class="headerlink" href="#21-para-que-serve-entender-processos-no-suporte-e-na-infraestrutura" title="Permanent link">&para;</a></h3>
+<p>Todo programa, comando ou serviço em execução no Linux corresponde a um ou mais processos gerenciados pelo kernel. Em incidentes reais de suporte técnico — como servidor lento, memória esgotada, terminal travado ou serviço que não libera uma porta —, saber identificar qual processo está rodando, quem o iniciou, em que estado ele se encontra e quanto de CPU e RAM está consumindo é o primeiro passo para agir sem reiniciar o servidor desnecessariamente.</p>
+<h3 id="22-conceitos-fundamentais">2.2. Conceitos fundamentais<a class="headerlink" href="#22-conceitos-fundamentais" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+<th>Por que importa no diagnóstico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processo</td>
+<td>Instância de um programa em execução na memória, com contexto próprio</td>
+<td>Permite isolar o componente exato que está falhando ou consumindo recursos</td>
+</tr>
+<tr>
+<td><code>PID</code> (Process ID)</td>
+<td>Identificador numérico único atribuído ao processo enquanto está ativo</td>
+<td>É o alvo preciso para inspeção e envio de sinais sem afetar outros processos</td>
+</tr>
+<tr>
+<td><code>PPID</code> (Parent Process ID)</td>
+<td><code>PID</code> do processo pai que originou o processo atual</td>
+<td>Revela a hierarquia (ex.: sessões ou workers filhos de um daemon ou shell)</td>
+</tr>
+<tr>
+<td>Relação pai/filho</td>
+<td>Estrutura em árvore onde processos geram subprocessos a partir do <code>PID 1</code></td>
+<td>Ajuda a entender se um processo será recriado pelo pai ou se pertence a um serviço</td>
+</tr>
+<tr>
+<td>Estado do processo (<code>STAT</code>)</td>
+<td>Condição atual de execução controlada pelo kernel</td>
+<td>Diferencia um processo ativo de um processo aguardando E/S ou suspenso pelo usuário</td>
+</tr>
+<tr>
+<td>Sinal (<code>signal</code>)</td>
+<td>Notificação enviada ao processo para controlar seu comportamento</td>
+<td>Permite encerramento gracioso antes de recorrer a uma interrupção forçada</td>
+</tr>
+</tbody>
+</table>
+<h4 id="principais-estados-de-processos-observados-no-monitoramento">Principais estados de processos observados no monitoramento<a class="headerlink" href="#principais-estados-de-processos-observados-no-monitoramento" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Estado</th>
+<th>Interpretação prática</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R</code></td>
+<td>Running / Runnable</td>
+<td>Em execução na CPU ou pronto na fila aguardando tempo de processador</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Interruptible sleep (dormindo)</td>
+<td>Aguardando um evento ou entrada (ex.: daemon aguardando conexão de rede); é o estado mais comum em processos saudáveis ociosos</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>Stopped (suspenso)</td>
+<td>Execução pausada, geralmente por <code>Ctrl+Z</code> ou por sinal de parada (<code>SIGTSTP</code>/<code>SIGSTOP</code>)</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>Uninterruptible sleep</td>
+<td>Aguardando operação de E/S (geralmente disco); não responde imediatamente a sinais até concluir a espera</td>
+</tr>
+<tr>
+<td><code>Z</code></td>
+<td>Zombie</td>
+<td>Processo já encerrado cujo registro permanece na tabela aguardando coleta do código de saída pelo processo pai</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Nem todo processo em estado <code>S</code> está travado</p>
+<p>Em servidores Linux, a maioria dos daemons e shells aparece em estado <code>S</code> (dormindo) grande parte do tempo. Isso indica apenas que estão aguardando uma nova solicitação, pacote de rede ou comando. Já o estado <code>T</code> indica explicitamente que o processo foi suspenso e não voltará a avançar até receber instrução de retomada (<code>bg</code>/<code>fg</code> ou <code>SIGCONT</code>).</p>
+</div>
+<h3 id="23-monitoramento-de-processos-e-consumo-de-recursos">2.3. Monitoramento de processos e consumo de recursos<a class="headerlink" href="#23-monitoramento-de-processos-e-consumo-de-recursos" title="Permanent link">&para;</a></h3>
+<p>A escolha da ferramenta depende do tipo de investigação necessária:</p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Tipo de leitura</th>
+<th>Quando usar</th>
+<th>O que observar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ps</code></td>
+<td>Fotografia instantânea (estática)</td>
+<td>Pesquisar <code>PID</code>/<code>PPID</code>, conferir estado exato de um processo ou combinar com <code>grep</code> em diagnósticos e scripts</td>
+<td>Colunas <code>USER</code>, <code>PID</code>, <code>PPID</code>, <code>STAT</code>, <code>%CPU</code>, <code>%MEM</code> e <code>CMD</code></td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>Monitoramento contínuo em tempo real (nativo)</td>
+<td>Investigar picos de CPU, consumo de memória, load average e processos ativos em qualquer servidor Linux</td>
+<td>Cabeçalho de carga/CPU/RAM, lista ordenada por consumo e coluna <code>S</code> (estado)</td>
+</tr>
+<tr>
+<td><code>htop</code></td>
+<td>Monitoramento interativo aprimorado</td>
+<td>Navegar visualmente por árvore de processos, filtrar por nome/usuário e enviar sinais de forma assistida</td>
+<td>Barras de CPU/memória por núcleo, visão em árvore (<code>F5</code>), filtro (<code>F4</code>) e busca (<code>F3</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplos de referência para inspeção:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Listar todos os processos com usuário, consumo de CPU/memória, estado e comando</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ps<span class="w"> </span>aux
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Exibir relação pai e filho (PID e PPID) em formato padrão completo</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>ps<span class="w"> </span>-ef
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Consultar colunas específicas para diagnóstico objetivo</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>ps<span class="w"> </span>-eo<span class="w"> </span>pid,ppid,user,stat,%cpu,%mem,cmd<span class="w"> </span>--sort<span class="o">=</span>-%cpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Monitorar consumo de CPU, memória e processos em tempo real</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>top
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># Monitoramento interativo com visão em árvore (quando o pacote htop estiver instalado)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>htop
+</code></pre></div>
+<p><strong>Guia rápido para ler as colunas de <code>ps aux</code> e <code>ps -ef</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Significado</th>
+<th>O que observar em incidentes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USER</code> / <code>UID</code></td>
+<td>Conta sob a qual o processo está rodando</td>
+<td>Identifica se é processo de sistema (<code>root</code>, <code>systemd-*</code>) ou de um usuário/aplicação específica</td>
+</tr>
+<tr>
+<td><code>PID</code></td>
+<td>Identificador único do processo</td>
+<td>Alvo exato para inspeção (<code>ps -p PID</code>) ou envio de sinal (<code>kill PID</code>)</td>
+</tr>
+<tr>
+<td><code>PPID</code></td>
+<td><code>PID</code> do processo pai (visível no <code>ps -ef</code>)</td>
+<td>Mostra se o processo é filho de <code>PID 1</code> (<code>systemd</code>) ou de outro daemon/shell (se for gerenciado pelo <code>systemd</code>, encerrar o filho pode fazê-lo ser reiniciado automaticamente)</td>
+</tr>
+<tr>
+<td><code>%CPU</code> / <code>%MEM</code></td>
+<td>Percentual atual de processador e memória RAM</td>
+<td>Aponta rapidamente gargalos e processos fora de controle</td>
+</tr>
+<tr>
+<td><code>STAT</code></td>
+<td>Estado de execução (<code>R</code>, <code>S</code>, <code>T</code>, <code>D</code>, <code>Z</code>)</td>
+<td>Diferencia processo ocioso normal (<code>S</code>), em uso de CPU (<code>R</code>) ou suspenso no terminal (<code>T</code>)</td>
+</tr>
+<tr>
+<td><code>COMMAND</code> / <code>CMD</code></td>
+<td>Executável e argumentos que iniciaram o processo</td>
+<td>Confirma exatamente qual programa ou script você está prestes a encerrar</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-envio-de-sinais-com-kill-e-pkill">2.4. Envio de sinais com <code>kill</code> e <code>pkill</code><a class="headerlink" href="#24-envio-de-sinais-com-kill-e-pkill" title="Permanent link">&para;</a></h3>
+<p>O nome <code>kill</code> costuma induzir à ideia de que o comando apenas "mata" processos à força, mas sua função real é <strong>enviar sinais</strong> a um ou mais processos.</p>
+<table>
+<thead>
+<tr>
+<th>Sinal</th>
+<th style="text-align: right;">Número</th>
+<th>Ação</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SIGTERM</code></td>
+<td style="text-align: right;"><code>15</code></td>
+<td>Solicita encerramento gracioso (padrão do <code>kill</code>)</td>
+<td><strong>Sempre como primeira opção:</strong> permite que o processo feche arquivos, libere locks e encerre conexões com segurança</td>
+</tr>
+<tr>
+<td><code>SIGKILL</code></td>
+<td style="text-align: right;"><code>9</code></td>
+<td>Força o encerramento imediato pelo kernel, sem chance de tratamento</td>
+<td><strong>Último recurso:</strong> apenas quando o processo não responde ao <code>SIGTERM</code> e o impacto da parada abrupta foi avaliado</td>
+</tr>
+<tr>
+<td><code>SIGHUP</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td>Historicamente desconexão de terminal; usado por muitos daemons para recarregar configuração</td>
+<td>Quando suportado pelo daemon específico (em serviços <code>systemd</code>, preferir <code>systemctl reload</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 1. Confirmar o PID e o comando antes de enviar qualquer sinal</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ps<span class="w"> </span>-ef<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>nome_processo
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 2. Priorizar o encerramento seguro (SIGTERM - sinal 15, padrão)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">kill</span><span class="w"> </span><span class="m">12345</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Forma explícita equivalente:</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">kill</span><span class="w"> </span>-15<span class="w"> </span><span class="m">12345</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># 3. Validar se o processo encerrou</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>ps<span class="w"> </span>-p<span class="w"> </span><span class="m">12345</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># 4. Somente se não responder ao SIGTERM, recorrer ao encerramento forçado (SIGKILL - sinal 9)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nb">kill</span><span class="w"> </span>-9<span class="w"> </span><span class="m">12345</span>
+</code></pre></div>
+<p>O comando <code>pkill</code> envia sinais selecionando processos por critério (como nome ou usuário), sem precisar informar o <code>PID</code> manualmente. Por atingir todos os processos que correspondam ao padrão informado, a boa prática é <strong>validar antes com <code>pgrep -a</code></strong> quais processos serão afetados:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Verificar primeiro quais processos correspondem ao critério</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>sleep
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Enviar SIGTERM apenas após confirmar o alvo</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>pkill<span class="w"> </span>sleep
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Priorize sempre o encerramento seguro</p>
+<p>Evite usar <code>kill -9</code> como reflexo imediato. Forçar o encerramento sem tentar <code>SIGTERM</code> pode deixar arquivos temporários órfãos, corromper gravações em andamento ou manter travas (<code>locks</code>) que dificultam a reinicialização da aplicação.</p>
+</div>
+<h3 id="25-controle-de-tarefas-na-sessão-do-terminal-jobs">2.5. Controle de tarefas na sessão do terminal (<code>jobs</code>)<a class="headerlink" href="#25-controle-de-tarefas-na-sessão-do-terminal-jobs" title="Permanent link">&para;</a></h3>
+<p>Ao executar comandos interativos em um terminal, nem sempre é necessário abrir outra sessão SSH ou encerrar um comando demorado. O shell permite controlar tarefas (<em>jobs</em>) vinculadas à sessão atual:</p>
+<table>
+<thead>
+<tr>
+<th>Ação / Comando</th>
+<th>O que faz</th>
+<th>Estado resultante</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+C</code></td>
+<td>Envia <code>SIGINT</code> ao processo em primeiro plano</td>
+<td>Encerrado</td>
+<td>Quando você deseja interromper definitivamente o comando atual</td>
+</tr>
+<tr>
+<td><code>Ctrl+Z</code></td>
+<td>Envia <code>SIGTSTP</code> ao processo em primeiro plano</td>
+<td>Suspenso (<code>T</code>)</td>
+<td>Quando precisa pausar uma tarefa e recuperar o prompt sem encerrá-la</td>
+</tr>
+<tr>
+<td><code>jobs</code></td>
+<td>Lista tarefas controladas pela sessão atual do shell (com número <code>[1]</code>, <code>[2]</code>...)</td>
+<td>—</td>
+<td>Para conferir quais tarefas estão suspensas ou rodando em segundo plano</td>
+</tr>
+<tr>
+<td><code>bg %1</code></td>
+<td>Retoma o job <code>1</code> em segundo plano (<em>background</em>)</td>
+<td>Em execução (<code>R</code>/<code>S</code>)</td>
+<td>Quando a tarefa não precisa do teclado e pode continuar enquanto você usa o terminal</td>
+</tr>
+<tr>
+<td><code>fg %1</code></td>
+<td>Traz o job <code>1</code> de volta ao primeiro plano (<em>foreground</em>)</td>
+<td>Em execução (<code>R</code>/<code>S</code>)</td>
+<td>Quando precisa interagir novamente com o comando ou encerrá-lo com <code>Ctrl+C</code></td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo de referência do fluxo de controle de jobs:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Iniciar uma tarefa de demonstração em primeiro plano</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sleep<span class="w"> </span><span class="m">300</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Pressionar Ctrl+Z para suspender (o processo entra em estado T)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># Consultar os jobs da sessão atual</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nb">jobs</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># Retomar o job 1 em segundo plano para continuar usando o prompt</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="nb">bg</span><span class="w"> </span>%1
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="c1"># Conferir o estado do processo em paralelo</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>ps<span class="w"> </span>-o<span class="w"> </span>pid,ppid,stat,cmd<span class="w"> </span>-C<span class="w"> </span>sleep
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="c1"># Trazer de volta ao primeiro plano quando necessário (e encerrar com Ctrl+C ou kill)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nb">fg</span><span class="w"> </span>%1
+</code></pre></div>
+<h3 id="26-comandos-estudados-no-módulo-01">2.6. Comandos estudados no Módulo 01<a class="headerlink" href="#26-comandos-estudados-no-módulo-01" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando / Atalho</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ps aux</code> / <code>ps -ef</code></td>
+<td>Listar processos ativos, usuários, consumo de recursos e relação <code>PID</code>/<code>PPID</code></td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>Monitorar processos, carga média, CPU e memória em tempo real</td>
+</tr>
+<tr>
+<td><code>htop</code></td>
+<td>Monitorar e gerenciar processos em interface interativa</td>
+</tr>
+<tr>
+<td><code>jobs</code></td>
+<td>Listar tarefas suspensas ou em segundo plano na sessão atual do shell</td>
+</tr>
+<tr>
+<td><code>bg [%n]</code></td>
+<td>Retomar uma tarefa suspensa em segundo plano</td>
+</tr>
+<tr>
+<td><code>fg [%n]</code></td>
+<td>Trazer uma tarefa em segundo plano ou suspensa para o primeiro plano</td>
+</tr>
+<tr>
+<td><code>kill [-sinal] PID</code></td>
+<td>Enviar um sinal a um processo específico (<code>SIGTERM</code>/15 por padrão)</td>
+</tr>
+<tr>
+<td><code>pkill [-sinal] padrao</code></td>
+<td>Enviar um sinal a processos selecionados por nome ou critério</td>
+</tr>
+<tr>
+<td><code>Ctrl+C</code> / <code>Ctrl+Z</code></td>
+<td>Interromper (<code>SIGINT</code>) ou suspender (<code>SIGTSTP</code>, estado <code>T</code>) o processo em primeiro plano</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-módulo-02--systemd-serviços-e-daemons">3. Módulo 02 — Systemd, serviços e daemons<a class="headerlink" href="#3-módulo-02--systemd-serviços-e-daemons" title="Permanent link">&para;</a></h2>
+<h3 id="31-papel-do-systemd-pid-1-e-diferença-entre-daemon-e-unit">3.1. Papel do <code>systemd</code> (<code>PID 1</code>) e diferença entre <code>daemon</code> e <code>unit</code><a class="headerlink" href="#31-papel-do-systemd-pid-1-e-diferença-entre-daemon-e-unit" title="Permanent link">&para;</a></h3>
+<p>No Ubuntu Server, o <code>systemd</code> é o primeiro processo iniciado pelo kernel durante o boot, ocupando sempre o <strong><code>PID 1</code></strong>. Ele atua como gerenciador de sistema e serviços: inicializa recursos em paralelo, monitora processos em segundo plano, aplica políticas de reinicialização e centraliza o registro de eventos via <code>journald</code>.</p>
+<p>Uma confusão frequente no início dos estudos é tratar <code>daemon</code> e <code>unit</code> como sinônimos. Embora trabalhem juntos, representam camadas diferentes:</p>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>O que é</th>
+<th>Exemplo no <code>LAB-LINUX-01</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>daemon</code></td>
+<td>Processo real em execução contínua em segundo plano, atendendo requisições sem vínculo com um terminal interativo</td>
+<td>Processo <code>/usr/sbin/sshd</code> escutando na porta TCP <code>22</code></td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>Definição declarativa (arquivo de configuração) que descreve para o <code>systemd</code> como iniciar, parar, recarregar e monitorar um recurso</td>
+<td>Arquivo da unidade <code>ssh.service</code> gerenciada pelo <code>systemd</code></td>
+</tr>
+</tbody>
+</table>
+<p>Em resumo: o <strong><code>daemon</code></strong> é o processo que faz o trabalho; a <strong><code>unit</code></strong> é a ficha técnica que ensina o <code>systemd</code> a controlar esse processo (e outros recursos como sockets, timers e pontos de montagem).</p>
+<h3 id="32-inspeção-de-estado-e-detecção-de-falhas">3.2. Inspeção de estado e detecção de falhas<a class="headerlink" href="#32-inspeção-de-estado-e-detecção-de-falhas" title="Permanent link">&para;</a></h3>
+<p>Antes de alterar qualquer serviço em produção ou laboratório, é indispensável inspecionar sua situação atual:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+<th>O que observar na saída</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl status ssh</code></td>
+<td>Exibir visão detalhada da unidade</td>
+<td>Linhas <code>Loaded</code> (habilitação no boot), <code>Active</code> (estado atual e tempo), <code>Main PID</code> e últimas linhas de log</td>
+</tr>
+<tr>
+<td><code>systemctl is-active ssh</code></td>
+<td>Retornar somente o estado de execução atual</td>
+<td><code>active</code>, <code>inactive</code> ou <code>failed</code> (útil em validação rápida e scripts)</td>
+</tr>
+<tr>
+<td><code>systemctl is-enabled ssh</code></td>
+<td>Retornar se o serviço inicia automaticamente no boot</td>
+<td><code>enabled</code>, <code>disabled</code>, <code>static</code> ou <code>masked</code></td>
+</tr>
+<tr>
+<td><code>systemctl is-failed ssh</code></td>
+<td>Verificar objetivamente se a unidade está em estado de falha</td>
+<td><code>failed</code> (com falha) ou <code>active</code>/<code>inactive</code> (sem falha registrada)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ssh
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>systemctl<span class="w"> </span>is-enabled<span class="w"> </span>ssh
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>systemctl<span class="w"> </span>is-failed<span class="w"> </span>ssh
+</code></pre></div>
+<p><strong>Guia rápido para ler a saída de <code>systemctl status &lt;servico&gt;</code> linha por linha:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo da saída</th>
+<th>O que informa</th>
+<th>Como interpretar no troubleshooting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Loaded:</code></td>
+<td>Caminho do arquivo <code>.service</code> e política de boot (<code>enabled</code>/<code>disabled</code>)</td>
+<td>Confirma se a unit existe, onde está definida e se subirá após um reboot</td>
+</tr>
+<tr>
+<td><code>Active:</code></td>
+<td>Estado atual (<code>active (running)</code>, <code>inactive (dead)</code> ou <code>failed</code>) e há quanto tempo está nesse estado</td>
+<td>Um tempo muito curto (poucos segundos) sugere reinicialização recente ou loop de falhas</td>
+</tr>
+<tr>
+<td><code>Main PID:</code></td>
+<td><code>PID</code> do processo principal do daemon e código de saída em caso de erro</td>
+<td>Liga a camada do <code>systemd</code> à camada de processos (Módulo 01)</td>
+</tr>
+<tr>
+<td><code>Memory:</code> / <code>CPU:</code></td>
+<td>Consumo agregado de recursos da unidade</td>
+<td>Ajuda a correlacionar lentidão do servidor com um serviço específico</td>
+</tr>
+<tr>
+<td>Bloco final de linhas</td>
+<td>Últimas mensagens do <code>journald</code> para aquela unit</td>
+<td>Dá o primeiro indício da falha, mas deve ser aprofundado com <code>journalctl -xeu &lt;unidade&gt; --no-pager</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-execução-atual-vs-inicialização-no-boot-reload-vs-restart">3.3. Execução atual vs. inicialização no boot (<code>reload</code> vs. <code>restart</code>)<a class="headerlink" href="#33-execução-atual-vs-inicialização-no-boot-reload-vs-restart" title="Permanent link">&para;</a></h3>
+<p>No <code>systemd</code>, <strong>controlar se o serviço está rodando agora</strong> e <strong>configurar se ele sobe automaticamente no próximo boot</strong> são operações independentes:</p>
+<table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th>Operações</th>
+<th>Efeito prático</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execução atual (tempo real)</td>
+<td><code>start</code>, <code>stop</code>, <code>reload</code>, <code>restart</code></td>
+<td>Altera apenas o estado presente do serviço; não muda o comportamento após reinicialização do servidor</td>
+</tr>
+<tr>
+<td>Inicialização no boot</td>
+<td><code>enable</code>, <code>disable</code></td>
+<td>Cria ou remove links simbólicos para subir (ou não) a unidade no boot; não inicia nem para o serviço imediatamente (salvo com <code>--now</code>)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="quando-preferir-reload-em-vez-de-restart">Quando preferir <code>reload</code> em vez de <code>restart</code><a class="headerlink" href="#quando-preferir-reload-em-vez-de-restart" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Comportamento interno</th>
+<th>Quando escolher</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo systemctl reload servico</code></td>
+<td>Solicita ao daemon que releia seus arquivos de configuração sem encerrar o processo principal</td>
+<td><strong>Preferível em serviços ativos em produção</strong> (quando suportado pela unidade): aplica ajustes sem derrubar conexões em andamento</td>
+</tr>
+<tr>
+<td><code>sudo systemctl restart servico</code></td>
+<td>Interrompe completamente o processo atual e inicia uma nova instância</td>
+<td>Necessário quando o serviço está parado/com falha, quando a unidade não suporta <code>reload</code> ou quando a mudança exige reinicialização completa</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Cuidado operacional após falha por mudança de configuração</p>
+<p>Quando um serviço entra em falha logo após uma edição de configuração, <strong>não execute <code>sudo systemctl restart</code> às cegas repetidamente</strong>. Leia primeiro o <code>systemctl status</code> e os logs completos com <code>journalctl -xeu &lt;servico&gt; --no-pager</code> para identificar a diretiva inválida ou o erro de permissão/porta. Reiniciar sem corrigir a causa apenas repete a falha e pode agravar a indisponibilidade.</p>
+</div>
+<h3 id="34-leitura-de-logs-por-unidade-com-journalctl">3.4. Leitura de logs por unidade com <code>journalctl</code><a class="headerlink" href="#34-leitura-de-logs-por-unidade-com-journalctl" title="Permanent link">&para;</a></h3>
+<p>O <code>systemctl status</code> mostra apenas um resumo com poucas linhas recentes. Para investigação real de incidentes, o comando <code>journalctl</code> permite consultar os registros completos mantidos pelo <code>systemd-journald</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Consultar as últimas 15 entradas da unidade ssh sem paginação interativa</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span><span class="w"> </span>--no-pager
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Consultar logs detalhados com explicações adicionais (-x) posicionados no fim (-e)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>journalctl<span class="w"> </span>-xeu<span class="w"> </span>ssh<span class="w"> </span>--no-pager
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Significado</th>
+<th>Utilidade no diagnóstico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-u &lt;unidade&gt;</code></td>
+<td>Filtra registros de uma unidade específica (ex.: <code>ssh</code> / <code>ssh.service</code>)</td>
+<td>Elimina ruído de outros serviços e foca no componente afetado</td>
+</tr>
+<tr>
+<td><code>-n &lt;qtd&gt;</code></td>
+<td>Limita a saída às últimas <code>N</code> linhas</td>
+<td>Facilita inspeção rápida e coleta limpa de evidências</td>
+</tr>
+<tr>
+<td><code>-x</code></td>
+<td>Acrescenta textos explicativos do catálogo de mensagens quando disponíveis</td>
+<td>Ajuda a interpretar causas comuns de falhas de inicialização</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>Posiciona diretamente no final dos registros mais recentes</td>
+<td>Acelera a leitura do evento que acabou de ocorrer</td>
+</tr>
+<tr>
+<td><code>--no-pager</code></td>
+<td>Imprime diretamente no terminal sem abrir o paginador <code>less</code></td>
+<td>Evita truncamento lateral e facilita leitura/cópia de linhas completas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-fluxo-de-diagnóstico-de-serviços-no-systemd">3.5. Fluxo de diagnóstico de serviços no <code>systemd</code><a class="headerlink" href="#35-fluxo-de-diagnóstico-de-serviços-no-systemd" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Serviço indisponível ou falha após manutenção"] --&gt; B["Consultar estado: systemctl status e is-active"]
+    B --&gt; C["Ler logs detalhados: journalctl -xeu unidade --no-pager"]
+    C --&gt; D{"Erro de configuração ou sintaxe identificado?"}
+    D --&gt;|Sim| E["Corrigir configuração e validar sintaxe"]
+    D --&gt;|Não| F["Investigar porta, permissões e dependências"]
+    E --&gt; G{"Serviço estava ativo e suporta reload?"}
+    F --&gt; G
+    G --&gt;|Sim| H["Aplicar sudo systemctl reload unidade"]
+    G --&gt;|Não| I["Aplicar sudo systemctl restart unidade"]
+    H --&gt; J["Validar is-active, is-enabled e status"]
+    I --&gt; J</code></pre>
+<h3 id="36-comandos-estudados-no-módulo-02">3.6. Comandos estudados no Módulo 02<a class="headerlink" href="#36-comandos-estudados-no-módulo-02" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl status servico</code></td>
+<td>Inspecionar estado detalhado, <code>PID</code>, habilitação e linhas recentes de log</td>
+</tr>
+<tr>
+<td><code>systemctl is-active servico</code></td>
+<td>Confirmar se a unidade está em execução no momento</td>
+</tr>
+<tr>
+<td><code>systemctl is-enabled servico</code></td>
+<td>Confirmar se a unidade está configurada para iniciar no boot</td>
+</tr>
+<tr>
+<td><code>systemctl is-failed servico</code></td>
+<td>Verificar se a unidade encontra-se em estado de falha</td>
+</tr>
+<tr>
+<td><code>sudo systemctl start\|stop servico</code></td>
+<td>Iniciar ou parar um serviço na execução atual</td>
+</tr>
+<tr>
+<td><code>sudo systemctl reload servico</code></td>
+<td>Recarregar configurações de um serviço ativo sem interromper o processo</td>
+</tr>
+<tr>
+<td><code>sudo systemctl restart servico</code></td>
+<td>Parar e iniciar novamente um serviço</td>
+</tr>
+<tr>
+<td><code>sudo systemctl enable\|disable servico</code></td>
+<td>Habilitar ou desabilitar inicialização automática no boot</td>
+</tr>
+<tr>
+<td><code>journalctl -u servico -n 15 --no-pager</code></td>
+<td>Consultar os últimos registros da unidade sem paginador</td>
+</tr>
+<tr>
+<td><code>journalctl -xeu servico --no-pager</code></td>
+<td>Consultar logs recentes detalhados com mensagens explicativas para troubleshooting</td>
+</tr>
+</tbody>
+</table>
+<h3 id="37-evidências-práticas-observadas-no-lab-linux-01-e-avaliação">3.7. Evidências práticas observadas no <code>LAB-LINUX-01</code> e avaliação<a class="headerlink" href="#37-evidências-práticas-observadas-no-lab-linux-01-e-avaliação" title="Permanent link">&para;</a></h3>
+<p>Durante a prática do Módulo 02 no servidor <code>LAB-LINUX-01</code>, foi executado o comando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span><span class="w"> </span>--no-pager
+</code></pre></div>
+<p>Na saída real observada no laboratório, foram identificados três marcos operacionais fundamentais para leitura de histórico de serviços:</p>
+<table>
+<thead>
+<tr>
+<th>Evidência observada no <code>LAB-LINUX-01</code></th>
+<th>Interpretação técnica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encerramento gracioso do <code>sshd</code> com sinal <code>15</code> (<code>SIGTERM</code>)</td>
+<td>Confirma parada ordenada do daemon antes de reinicialização/desligamento, em contraste com queda abrupta (<code>SIGKILL</code>)</td>
+</tr>
+<tr>
+<td>Marcador de boot do sistema no journal</td>
+<td>Permite separar eventos da inicialização anterior dos eventos do boot atual durante análises de linha do tempo</td>
+</tr>
+<tr>
+<td>Registro de autenticação de <code>lab_user</code> a partir de <code>10.0.2.2</code></td>
+<td>Confirma acesso SSH bem-sucedido originado pelo gateway NAT do host VirtualBox após o restabelecimento do serviço</td>
+</tr>
+</tbody>
+</table>
+<p>Na avaliação do Módulo 02, obteve-se a nota <strong><code>8,0/10</code></strong>, abrangendo teoria e a simulação de chamado de falha no <code>ssh.service</code> após alteração de configuração (documentada integralmente no <a href="../../chamados/chamado-009/">Chamado 009</a>).</p>
+<hr />
+<h2 id="4-módulo-03--gerenciamento-de-pacotes-com-apt">4. Módulo 03 — Gerenciamento de pacotes com <code>apt</code><a class="headerlink" href="#4-módulo-03--gerenciamento-de-pacotes-com-apt" title="Permanent link">&para;</a></h2>
+<h3 id="41-atualização-de-índices-vs-instalação-e-atualização-de-pacotes">4.1. Atualização de índices vs. instalação e atualização de pacotes<a class="headerlink" href="#41-atualização-de-índices-vs-instalação-e-atualização-de-pacotes" title="Permanent link">&para;</a></h3>
+<p>Em distribuições baseadas em Debian e Ubuntu, o <code>apt</code> atua como interface de alto nível sobre o <code>dpkg</code>, resolvendo dependências automaticamente a partir dos repositórios configurados. Um erro clássico de administração é confundir atualização de catálogo com atualização de software:</p>
+<table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Comando</th>
+<th>O que altera no servidor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atualizar índices</td>
+<td><code>sudo apt update</code></td>
+<td>Baixa apenas as listas mais recentes de pacotes e versões disponíveis nos repositórios; <strong>não</strong> instala nem atualiza nenhum software</td>
+</tr>
+<tr>
+<td>Instalar pacote</td>
+<td><code>sudo apt install pacote</code></td>
+<td>Baixa e instala o pacote solicitado junto às dependências necessárias</td>
+</tr>
+<tr>
+<td>Atualizar pacotes instalados</td>
+<td><code>sudo apt upgrade</code></td>
+<td>Instala novas versões dos pacotes já presentes no sistema conforme o índice atualizado</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Confira sempre as dependências antes de confirmar</p>
+<p>Ao executar <code>apt install</code>, <code>apt upgrade</code> ou <code>apt remove</code>, o <code>apt</code> apresenta um resumo dos pacotes que serão instalados, atualizados ou removidos antes de pedir confirmação (<code>S/n</code>). Ler essa lista antes de prosseguir evita efeitos colaterais graves, como a remoção acidental de bibliotecas compartilhadas ou a atualização inesperada de um componente crítico que possa quebrar aplicações em produção.</p>
+</div>
+<h3 id="42-consulta-de-pacotes-com-apt-policy">4.2. Consulta de pacotes com <code>apt policy</code><a class="headerlink" href="#42-consulta-de-pacotes-com-apt-policy" title="Permanent link">&para;</a></h3>
+<p>Antes de instalar ou atualizar um software — ou ao diagnosticar conflitos de versão —, o comando <code>apt policy</code> mostra de forma objetiva o que está instalado, qual versão candidata seria instalada e de qual repositório ela provém:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>apt<span class="w"> </span>policy<span class="w"> </span>tree
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>apt<span class="w"> </span>policy<span class="w"> </span>openssh-server
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Campo observado no <code>apt policy</code></th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Installed</code></td>
+<td>Versão atualmente instalada no servidor (ou <code>(none)</code> se não estiver instalado)</td>
+</tr>
+<tr>
+<td><code>Candidate</code></td>
+<td>Versão que o <code>apt</code> selecionaria em uma instalação ou atualização</td>
+</tr>
+<tr>
+<td>Tabela de versões (<code>Version table</code>)</td>
+<td>Lista todas as versões conhecidas, sua prioridade numérica e o repositório/arquivo de origem</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-instalação-remoção-remove-vs-purge-e-pacotes-órfãos-autoremove">4.3. Instalação, remoção (<code>remove</code> vs. <code>purge</code>) e pacotes órfãos (<code>autoremove</code>)<a class="headerlink" href="#43-instalação-remoção-remove-vs-purge-e-pacotes-órfãos-autoremove" title="Permanent link">&para;</a></h3>
+<p>Remover um pacote no Linux exige decidir o que fazer com os arquivos de configuração e com as dependências que deixaram de ser usadas por outros softwares:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Remove binários do pacote?</th>
+<th>Mantém arquivos de configuração em <code>/etc</code>?</th>
+<th>Remove dependências órfãs automaticamente?</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo apt install pacote</code></td>
+<td>—</td>
+<td>Cria configurações padrão</td>
+<td>—</td>
+<td>Instalar software necessário após <code>sudo apt update</code></td>
+</tr>
+<tr>
+<td><code>sudo apt remove pacote</code></td>
+<td>Sim</td>
+<td><strong>Sim</strong> (mantém configurações)</td>
+<td><strong>Não</strong> (apenas exibe aviso)</td>
+<td>Quando o pacote pode ser reinstalado no futuro preservando ajustes</td>
+</tr>
+<tr>
+<td><code>sudo apt purge pacote</code></td>
+<td>Sim</td>
+<td><strong>Não</strong> (apaga arquivos de configuração gerenciados)</td>
+<td><strong>Não</strong></td>
+<td>Quando é necessário remover completamente o software e limpar configurações antigas ou corrompidas</td>
+</tr>
+<tr>
+<td><code>sudo apt autoremove</code></td>
+<td>Remove apenas pacotes órfãos</td>
+<td>Mantém configurações dos órfãos (use <code>--purge</code> para apagar também)</td>
+<td>Sim, mediante confirmação explícita</td>
+<td>Para limpar dependências instaladas automaticamente que não são mais exigidas por nenhum pacote</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Comportamento do <code>apt remove</code> em relação ao <code>autoremove</code></p>
+<p>O comando <code>sudo apt remove</code> <strong>não</strong> executa a remoção automática de pacotes órfãos. Quando detecta dependências sem uso remanescente, o <code>apt</code> apenas exibe uma notificação sugerindo executar <code>sudo apt autoremove</code>. Isso protege o administrador, permitindo revisar a lista de pacotes órfãos antes de confirmar a limpeza.</p>
+</div>
+<h3 id="44-comandos-estudados-no-módulo-03">4.4. Comandos estudados no Módulo 03<a class="headerlink" href="#44-comandos-estudados-no-módulo-03" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo apt update</code></td>
+<td>Atualizar os índices locais de pacotes a partir dos repositórios configurados</td>
+</tr>
+<tr>
+<td><code>sudo apt upgrade</code></td>
+<td>Atualizar os pacotes instalados para versões mais recentes</td>
+</tr>
+<tr>
+<td><code>apt policy pacote</code></td>
+<td>Consultar versão instalada, versão candidata e repositórios de origem do pacote</td>
+</tr>
+<tr>
+<td><code>sudo apt install pacote</code></td>
+<td>Instalar um pacote e suas dependências após conferência</td>
+</tr>
+<tr>
+<td><code>sudo apt remove pacote</code></td>
+<td>Remover os arquivos do pacote mantendo seus arquivos de configuração</td>
+</tr>
+<tr>
+<td><code>sudo apt purge pacote</code></td>
+<td>Remover o pacote e os arquivos de configuração gerenciados por ele</td>
+</tr>
+<tr>
+<td><code>sudo apt autoremove</code></td>
+<td>Remover explicitamente dependências órfãs não mais necessárias, mediante conferência</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-evidência-prática-no-lab-linux-01--ciclo-de-vida-do-pacote-tree">4.5. Evidência prática no <code>LAB-LINUX-01</code> — Ciclo de vida do pacote <code>tree</code><a class="headerlink" href="#45-evidência-prática-no-lab-linux-01--ciclo-de-vida-do-pacote-tree" title="Permanent link">&para;</a></h3>
+<p>Para observar na prática o funcionamento integrado entre <code>apt</code> e <code>dpkg</code>, foi realizado no <code>LAB-LINUX-01</code> o teste completo de instalação e remoção do pacote <code>tree</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>apt<span class="w"> </span>policy<span class="w"> </span>tree
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>tree
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>tree
+</code></pre></div>
+<p>Observações registradas na execução prática em laboratório:</p>
+<table>
+<thead>
+<tr>
+<th>Etapa prática</th>
+<th>Comportamento observado no <code>LAB-LINUX-01</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo apt install tree</code></td>
+<td>Leitura das listas de pacotes, construção da árvore de dependências, download do pacote <code>.deb</code>, desempacotamento e configuração conduzidos pelo <code>dpkg</code>, incluindo atualização de gatilhos (como páginas de manual)</td>
+</tr>
+<tr>
+<td><code>sudo apt remove tree</code></td>
+<td>Desinstalação dos arquivos do pacote pelo <code>dpkg</code> e apresentação do aviso do <code>apt</code> sobre o uso explícito de <code>sudo apt autoremove</code> quando existirem pacotes instalados automaticamente que não sejam mais necessários</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-troubleshooting">5. Troubleshooting<a class="headerlink" href="#5-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="51-falha-no-serviço-sshservice-após-alteração-de-configuração">5.1. Falha no serviço <code>ssh.service</code> após alteração de configuração<a class="headerlink" href="#51-falha-no-serviço-sshservice-após-alteração-de-configuração" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>O serviço <code>ssh.service</code> entra em estado de falha (<code>failed</code>) após manutenção em sua configuração, impedindo novas conexões remotas ao servidor.</p>
+<p><strong>Causa</strong></p>
+<p>Alteração incorreta ou diretiva inválida aplicada ao serviço antes da recarga/reinicialização, seguida de tentativa de reinicialização sem leitura prévia dos registros de erro.</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ssh
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>systemctl<span class="w"> </span>is-failed<span class="w"> </span>ssh
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>journalctl<span class="w"> </span>-xeu<span class="w"> </span>ssh<span class="w"> </span>--no-pager
+</code></pre></div>
+<p><strong>Solução</strong></p>
+<ol>
+<li>Ler a mensagem exata do erro no <code>journalctl -xeu ssh --no-pager</code> antes de tentar reiniciar o serviço novamente.</li>
+<li>Localizar a linha indicada no arquivo de configuração (<code>cat -n /etc/ssh/sshd_config</code>), corrigir a diretiva inválida (<code>sudo nano /etc/ssh/sshd_config</code>) e validar a sintaxe com <code>sudo sshd -t</code> <em>(referência complementar)</em>.</li>
+<li>Aplicar <code>sudo systemctl restart ssh</code> (ou <code>sudo systemctl reload ssh</code> caso o serviço já estivesse ativo e suportasse recarga sem interrupção).</li>
+<li>Confirmar a normalização com <code>systemctl is-active ssh</code>, <code>systemctl is-enabled ssh</code> e <code>systemctl status ssh</code>.</li>
+</ol>
+<p><strong>Aprendizado</strong></p>
+<p>Reiniciar um serviço às cegas não corrige erros de configuração e pode agravar a indisponibilidade. Inspecionar o status e os logs da unidade antes de agir acelera a resolução e evita retrabalho.</p>
+<p><strong>Referência:</strong> <a href="../../chamados/chamado-009/">Chamado 009</a>.</p>
+<h3 id="52-processo-suspenso-em-estado-t-após-ctrlz">5.2. Processo suspenso em estado <code>T</code> após <code>Ctrl+Z</code><a class="headerlink" href="#52-processo-suspenso-em-estado-t-após-ctrlz" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Um comando aparentemente "sumiu" do terminal ou mantém um recurso ocupado mesmo depois de o prompt voltar a aceitar digitação.</p>
+<p><strong>Causa</strong></p>
+<p>Utilização de <code>Ctrl+Z</code> (<code>SIGTSTP</code>) no lugar de <code>Ctrl+C</code> (<code>SIGINT</code>), deixando o processo pausado em estado <code>T</code> (<em>stopped</em>) na sessão atual em vez de encerrado.</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">jobs</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ps<span class="w"> </span>-eo<span class="w"> </span>pid,ppid,stat,cmd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-w<span class="w"> </span>T
+</code></pre></div>
+<p><strong>Solução</strong></p>
+<p>Decidir se a tarefa deve continuar ou ser encerrada:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Retomar em segundo plano</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nb">bg</span><span class="w"> </span>%1
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1"># Ou trazer ao primeiro plano para finalizar com Ctrl+C</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nb">fg</span><span class="w"> </span>%1
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1"># Ou encerrar diretamente com sinal gracioso (SIGTERM)</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="nb">kill</span><span class="w"> </span>&lt;PID&gt;
+</code></pre></div>
+<p><strong>Aprendizado</strong></p>
+<p>Diferenciar interrupção (<code>Ctrl+C</code>) de suspensão (<code>Ctrl+Z</code>) evita acúmulo de processos parados em sessões administrativas e facilita o uso produtivo do terminal.</p>
+<h3 id="53-uso-prematuro-de-kill--9-sigkill">5.3. Uso prematuro de <code>kill -9</code> (<code>SIGKILL</code>)<a class="headerlink" href="#53-uso-prematuro-de-kill--9-sigkill" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Aplicação apresenta arquivos temporários residuais, bloqueios presos ou necessidade de recuperação após ser finalizada manualmente.</p>
+<p><strong>Causa</strong></p>
+<p>Envio direto de <code>SIGKILL</code> (<code>kill -9</code>) sem tentar primeiro o encerramento gracioso com <code>SIGTERM</code> (<code>kill</code> / <code>kill -15</code>).</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>ps<span class="w"> </span>-ef<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>nome_processo
+</code></pre></div>
+<p><strong>Solução</strong></p>
+<p>Adotar sempre o escalonamento seguro: validar o <code>PID</code>, enviar <code>kill &lt;PID&gt;</code> (<code>SIGTERM</code>), aguardar e verificar se o processo encerrou; somente em caso de não resposta comprovada recorrer a <code>kill -9 &lt;PID&gt;</code>.</p>
+<p><strong>Aprendizado</strong></p>
+<p><code>SIGTERM</code> permite que o software encerre com integridade; <code>SIGKILL</code> é recurso de exceção.</p>
+<h3 id="54-confusão-entre-remoção-de-pacote-remoção-de-configurações-e-limpeza-de-órfãos">5.4. Confusão entre remoção de pacote, remoção de configurações e limpeza de órfãos<a class="headerlink" href="#54-confusão-entre-remoção-de-pacote-remoção-de-configurações-e-limpeza-de-órfãos" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Ao reinstalar um software anteriormente removido com <code>apt remove</code>, configurações antigas voltam a ser aplicadas; ou o administrador espera que <code>apt remove</code> limpe automaticamente todas as dependências não utilizadas.</p>
+<p><strong>Causa</strong></p>
+<p>Desconhecimento da diferença entre <code>apt remove</code> (preserva arquivos de configuração), <code>apt purge</code> (remove configurações gerenciadas) e <code>apt autoremove</code> (comando explícito para dependências órfãs).</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>apt<span class="w"> </span>policy<span class="w"> </span>pacote
+</code></pre></div>
+<p><strong>Solução</strong></p>
+<ul>
+<li>Utilizar <code>sudo apt purge pacote</code> quando for desejável eliminar também os arquivos de configuração do pacote.</li>
+<li>Revisar a lista apresentada antes de executar <code>sudo apt autoremove</code> para remover dependências órfãs com segurança.</li>
+</ul>
+<p><strong>Aprendizado</strong></p>
+<p>Entender o ciclo de vida no <code>apt</code> evita tanto configurações residuais indesejadas quanto remoções acidentais de dependências.</p>
+<hr />
+<h2 id="6-atividades-práticas">6. Atividades práticas<a class="headerlink" href="#6-atividades-práticas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Chamado</th>
+<th>Cenário técnico</th>
+<th>Documentação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>009</td>
+<td>Diagnóstico de falha no serviço <code>ssh.service</code> após manutenção de configuração</td>
+<td><a href="../../chamados/chamado-009/">Consultar</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="61-chamado-009--falha-no-serviço-sshservice-após-manutenção-de-configuração">6.1. Chamado 009 — Falha no serviço <code>ssh.service</code> após manutenção de configuração<a class="headerlink" href="#61-chamado-009--falha-no-serviço-sshservice-após-manutenção-de-configuração" title="Permanent link">&para;</a></h3>
+<p>Simulação integrante da avaliação do Módulo 02 no <code>LAB-LINUX-01</code> (nota <code>8,0/10</code>). O cenário trabalhou a investigação de indisponibilidade do serviço <code>ssh.service</code> após alteração de configuração, reforçando a disciplina de consultar <code>systemctl status</code> e <code>journalctl -xeu ssh --no-pager</code> antes de executar <code>sudo systemctl restart ssh</code>, além de validar estado atual (<code>is-active</code>), inicialização no boot (<code>is-enabled</code>) e critérios de decisão entre <code>reload</code> e <code>restart</code>.</p>
+<p>Conhecimentos relacionados:</p>
+<ul>
+<li>Arquitetura do <code>systemd</code> (<code>PID 1</code>), <code>daemon</code> e <code>unit</code>.</li>
+<li>Consulta de status e falhas com <code>systemctl</code>.</li>
+<li>Análise de logs por unidade com <code>journalctl</code>.</li>
+<li>Diferenciação entre <code>reload</code> e <code>restart</code> em serviços ativos.</li>
+<li>Validação pós-correção de disponibilidade e inicialização automática.</li>
+</ul>
+<h3 id="62-práticas-complementares-em-laboratório">6.2. Práticas complementares em laboratório<a class="headerlink" href="#62-práticas-complementares-em-laboratório" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Inspeção real de histórico do OpenSSH no <code>LAB-LINUX-01</code> via <code>journalctl -u ssh -n 15 --no-pager</code>, identificando encerramento gracioso (<code>SIGTERM</code> / sinal <code>15</code>), marcador de boot e autenticação de <code>lab_user</code> a partir de <code>10.0.2.2</code>.</li>
+<li>Exercício completo do ciclo de vida de pacotes com <code>tree</code> (<code>sudo apt install tree</code> e <code>sudo apt remove tree</code>), observando as etapas do <code>apt</code>/<code>dpkg</code> e o aviso de <code>autoremove</code>.</li>
+</ul>
+<hr />
+<h2 id="7-competências-desenvolvidas">7. Competências desenvolvidas<a class="headerlink" href="#7-competências-desenvolvidas" title="Permanent link">&para;</a></h2>
+<h3 id="processos-sinais-e-jobs">Processos, sinais e jobs<a class="headerlink" href="#processos-sinais-e-jobs" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Compreender <code>PID</code>, <code>PPID</code> e relação hierárquica entre processos pai e filho.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Monitorar processos, estados (<code>S</code>, <code>T</code>, <code>R</code>) e consumo de CPU/memória com <code>ps</code>, <code>top</code> e <code>htop</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Enviar sinais com <code>kill</code> e <code>pkill</code>, priorizando <code>SIGTERM</code> antes de <code>SIGKILL</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Controlar tarefas na sessão do terminal com <code>Ctrl+C</code>, <code>Ctrl+Z</code>, <code>jobs</code>, <code>bg</code> e <code>fg</code>.</li>
+</ul>
+<h3 id="systemd-serviços-e-logs-de-unidade">Systemd, serviços e logs de unidade<a class="headerlink" href="#systemd-serviços-e-logs-de-unidade" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Explicar o papel do <code>systemd</code> (<code>PID 1</code>) e diferenciar <code>daemon</code> de <code>unit</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Inspecionar serviços com <code>systemctl status</code>, <code>is-active</code>, <code>is-enabled</code> e <code>is-failed</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Diferenciar controle de execução atual (<code>start</code>, <code>stop</code>, <code>reload</code>, <code>restart</code>) de inicialização no boot (<code>enable</code>, <code>disable</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Escolher adequadamente entre <code>reload</code> e <code>restart</code> em serviços ativos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Investigar falhas de serviços com <code>journalctl -u</code> e <code>journalctl -xeu --no-pager</code> antes de reiniciar.</li>
+</ul>
+<h3 id="gerenciamento-de-pacotes-com-apt">Gerenciamento de pacotes com <code>apt</code><a class="headerlink" href="#gerenciamento-de-pacotes-com-apt" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Diferenciar atualização de índices (<code>apt update</code>) de instalação/atualização de pacotes (<code>apt install</code>, <code>apt upgrade</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Avaliar dependências e origem de versões com <code>apt policy</code> antes de confirmar alterações.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Diferenciar <code>apt remove</code>, <code>apt purge</code> e o papel explícito de <code>apt autoremove</code>.</li>
+</ul>
+<p>As competências acima representam os conteúdos estudados e praticados nesta etapa da trilha no ambiente <code>LAB-LINUX-01</code>.</p>
+<hr />
+<h2 id="8-evolução-do-aprendizado">8. Evolução do aprendizado<a class="headerlink" href="#8-evolução-do-aprendizado" title="Permanent link">&para;</a></h2>
+<h3 id="81-conhecimentos-iniciais">8.1. Conhecimentos iniciais<a class="headerlink" href="#81-conhecimentos-iniciais" title="Permanent link">&para;</a></h3>
+<p>Antes desta aula, o gerenciamento de pacotes e serviços havia sido introduzido de forma básica na Aula 01 para viabilizar o acesso remoto via OpenSSH. A Aula 04 aprofundou a visão de execução interna do Linux, conectando processos, sinais, gerenciamento de unidades pelo <code>systemd</code>, leitura de logs por serviço e manutenção segura de pacotes.</p>
+<h3 id="82-dificuldades-identificadas">8.2. Dificuldades identificadas<a class="headerlink" href="#82-dificuldades-identificadas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Diferenciar conceitualmente <code>daemon</code> (processo em execução) e <code>unit</code> (definição controlada pelo <code>systemd</code>).</li>
+<li>Lembrar de consultar os logs da unidade com <code>journalctl</code> antes de tentar reiniciar um serviço em falha após mudança de configuração.</li>
+<li>Distinguir na prática quando <code>reload</code> é preferível a <code>restart</code> em serviços ativos.</li>
+<li>Compreender que <code>apt remove</code> mantém arquivos de configuração e não remove automaticamente pacotes órfãos sem <code>apt autoremove</code>.</li>
+</ul>
+<h3 id="83-ações-de-desenvolvimento">8.3. Ações de desenvolvimento<a class="headerlink" href="#83-ações-de-desenvolvimento" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Prática direta no <code>LAB-LINUX-01</code> com comandos de inspeção de processos, controle de jobs e envio de sinais.</li>
+<li>Leitura guiada de saída real do <code>journalctl -u ssh -n 15 --no-pager</code> correlacionando sinal <code>SIGTERM</code>, evento de boot e autenticação de <code>lab_user</code>.</li>
+<li>Avaliação formal do Módulo 02 (nota <code>8,0/10</code>) com simulação de incidente no <code>ssh.service</code>.</li>
+<li>Teste prático de instalação e remoção do pacote <code>tree</code>, observando etapas do <code>apt</code>/<code>dpkg</code> e avisos de dependências.</li>
+</ul>
+<h3 id="84-evolução-observada">8.4. Evolução observada<a class="headerlink" href="#84-evolução-observada" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Conhecimento</th>
+<th>Evolução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processos e estados</td>
+<td>Leitura segura de <code>PID</code>, <code>PPID</code>, estados <code>S</code>/<code>T</code> e consumo de CPU/memória</td>
+</tr>
+<tr>
+<td>Sinais e controle de jobs</td>
+<td>Priorização de <code>SIGTERM</code> sobre <code>SIGKILL</code> e domínio de <code>Ctrl+Z</code>, <code>jobs</code>, <code>bg</code> e <code>fg</code></td>
+</tr>
+<tr>
+<td>Arquitetura <code>systemd</code></td>
+<td>Separação clara entre <code>daemon</code> e <code>unit</code>, e entre execução atual e boot</td>
+</tr>
+<tr>
+<td>Diagnóstico de serviços</td>
+<td>Investigação com <code>systemctl</code> e <code>journalctl -xeu --no-pager</code> antes de reiniciar</td>
+</tr>
+<tr>
+<td>Manutenção de pacotes</td>
+<td>Conferência de dependências, uso de <code>apt policy</code> e distinção entre <code>remove</code>, <code>purge</code> e <code>autoremove</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-consolidação-do-aprendizado">9. Consolidação do aprendizado<a class="headerlink" href="#9-consolidação-do-aprendizado" title="Permanent link">&para;</a></h2>
+<p>A conclusão dos três módulos da Aula 04 consolidou uma visão operacional integrada de servidores Linux:</p>
+<ol>
+<li><strong>Processos</strong> mostram o que está acontecendo na memória e na CPU neste instante, permitindo intervenções graduais e seguras (<code>SIGTERM</code> antes de <code>SIGKILL</code>; <code>jobs</code>/<code>bg</code>/<code>fg</code> para tarefas da sessão).</li>
+<li><strong>Systemd e <code>journalctl</code></strong> dão controle estruturado sobre a disponibilidade dos serviços e fornecem evidências objetivas para diagnosticar falhas sem agir às cegas (<code>status</code> + <code>journalctl -xeu</code> antes de <code>restart</code>; <code>reload</code> quando possível em serviço ativo; validar sempre <code>is-active</code> e <code>is-enabled</code>).</li>
+<li><strong><code>apt</code> e <code>dpkg</code></strong> garantem previsibilidade na instalação, atualização e remoção de software, reduzindo riscos de quebra de dependências ou resíduos de configuração (<code>apt update</code> ≠ <code>apt upgrade</code>; revisar dependências; <code>remove</code> ≠ <code>purge</code>; <code>autoremove</code> explícito).</li>
+</ol>
+<h3 id="91-como-pensar-como-administrador-linux-na-aula-04">9.1. Como pensar como administrador Linux na Aula 04<a class="headerlink" href="#91-como-pensar-como-administrador-linux-na-aula-04" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Processo consumindo muito recurso ou travado?</strong> Confirme <code>PID</code>, <code>PPID</code> e <code>CMD</code> primeiro (<code>ps</code>/<code>top</code>/<code>htop</code>). Se pertencer a um serviço do <code>systemd</code>, administre via <code>systemctl</code> em vez de matar o processo avulso; se for processo avulso, tente <code>kill PID</code> (<code>SIGTERM</code>) antes de <code>kill -9 PID</code> (<code>SIGKILL</code>).</li>
+<li><strong>Serviço falhou após manutenção?</strong> Nunca dê <code>restart</code> em loop às cegas. Leia <code>systemctl status</code> e <code>journalctl -xeu &lt;unidade&gt; --no-pager</code>, localize e corrija a configuração, valide sintaxe (ex.: <code>sudo sshd -t</code>), suba o serviço (<code>reload</code> se ativo, <code>restart</code> se parado/em falha) e confirme <code>is-active</code> + <code>is-enabled</code>.</li>
+<li><strong>Vai instalar, atualizar ou remover um pacote?</strong> Atualize o índice (<code>sudo apt update</code>), consulte origem e versão (<code>apt policy</code>), leia a lista de dependências antes de confirmar, escolha conscientemente entre <code>remove</code> (mantém configs) e <code>purge</code> (apaga configs) e só rode <code>sudo apt autoremove</code> após revisar os pacotes listados.</li>
+</ul>
+<hr />
+<h2 id="10-observação-documental">10. Observação documental<a class="headerlink" href="#10-observação-documental" title="Permanent link">&para;</a></h2>
+<p>Este documento foi consolidado no fechamento da Aula 04 com base nas atividades reais executadas no laboratório <code>LAB-LINUX-01</code> (Ubuntu Server, usuário <code>lab_user</code>) e na avaliação do Módulo 02 (nota <code>8,0/10</code>).</p>
+<p>Em conformidade com as diretrizes de integridade documental do repositório:</p>
+<ul>
+<li>Os eventos citados nas seções 3.7 e 4.5 (saída observada de <code>journalctl -u ssh -n 15 --no-pager</code> com sinal <code>15</code>/<code>SIGTERM</code>, marcador de boot e autenticação de <code>lab_user</code> via <code>10.0.2.2</code>, bem como o ciclo prático com o pacote <code>tree</code>) correspondem a evidências reais observadas no laboratório, descritas de forma factual sem transcrição bruta fabricada.</li>
+<li>Os blocos de comandos e fluxogramas apresentados ao longo dos módulos constituem procedimentos técnicos de referência para estudo e resposta rápida a incidentes.</li>
+</ul>
+<hr />
+<h2 id="11-próxima-aula">11. Próxima aula<a class="headerlink" href="#11-próxima-aula" title="Permanent link">&para;</a></h2>
+<p>Com a conclusão de processos, serviços e pacotes, a próxima etapa da trilha aprofundará a investigação de logs do sistema operacional, correlação de eventos e diagnóstico integrado de incidentes.</p>
+<p><strong>Próxima aula:</strong> Aula 05 — Logs e diagnóstico (consultar <a href="../planejamento-aulas-03-a-05/">Planejamento das próximas aulas</a>).</p>
+<hr />
+<h2 id="12-navegação">12. Navegação<a class="headerlink" href="#12-navegação" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../">Página inicial</a></li>
+<li><a href="../aula-03-arquivos-e-diretorios/">Aula anterior — Arquivos e diretórios</a></li>
+<li><a href="../../chamados/chamado-009/">Chamado 009 — Falha no serviço SSH</a></li>
+<li><a href="../../comandos/catalogo-de-comandos/">Catálogo de comandos</a></li>
+<li><a href="../../troubleshooting/">Base de troubleshooting</a></li>
+<li><a href="../planejamento-aulas-03-a-05/">Planejamento das próximas aulas</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../aula-03-arquivos-e-diretorios/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Aula 03 — Arquivos e diretórios">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Aula 03 — Arquivos e diretórios
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../planejamento-aulas-03-a-05/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Planejamento das aulas 03 a 05">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Planejamento das aulas 03 a 05
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Alex Sandro Vieira de Melo
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/alesvmcoding" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.tracking", "navigation.path", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

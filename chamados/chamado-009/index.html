@@ -1,0 +1,2251 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Laboratório prático de administração Linux, infraestrutura, segurança e automação.">
+      
+      
+        <meta name="author" content="Alex Sandro Vieira de Melo">
+      
+      
+        <link rel="canonical" href="https://alesvmcoding.github.io/administracao-de-sistemas-linux/chamados/chamado-009/">
+      
+      
+        <link rel="prev" href="../chamado-008/">
+      
+      
+        <link rel="next" href="../../comandos/catalogo-de-comandos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração - Administração de Sistemas Linux</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chamado-009--diagnóstico-de-falha-no-serviço-ssh-após-manutenção-de-configuração" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Administração de Sistemas Linux" class="md-header__button md-logo" aria-label="Administração de Sistemas Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.62 8.35c-.42.28-1.75 1.04-1.95 1.19-.39.31-.75.29-1.14-.01-.2-.16-1.53-.92-1.95-1.19-.48-.31-.45-.7.08-.92 1.64-.69 3.28-.64 4.91.03.49.21.51.6.05.9m7.22 7.28c-.93-2.09-2.2-3.99-3.84-5.66a4.3 4.3 0 0 1-1.06-1.88c-.1-.33-.17-.67-.24-1.01-.2-.88-.29-1.78-.7-2.61-.73-1.58-2-2.4-3.84-2.47-1.81.05-3.16.81-3.95 2.4-.21.43-.36.88-.46 1.34-.17.76-.32 1.55-.5 2.32-.15.65-.45 1.21-.96 1.71-1.61 1.57-2.9 3.37-3.88 5.35-.14.29-.28.58-.37.88-.19.66.29 1.12.99.96.44-.09.88-.18 1.3-.31.41-.15.57-.05.67.35.65 2.15 2.07 3.66 4.24 4.5 4.12 1.56 8.93-.66 9.97-4.58.07-.27.17-.37.47-.27.46.14.93.24 1.4.35.49.09.85-.16.92-.64.03-.26-.06-.49-.16-.73"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Administração de Sistemas Linux
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Ativar tema escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Ativar tema escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Ativar tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Ativar tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartilhar" aria-label="Compartilhar" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/alesvmcoding/administracao-de-sistemas-linux" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alesvmcoding/administracao-de-sistemas-linux
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../aulas/aula-01-fundamentos-linux/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Aulas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Chamados técnicos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../comandos/catalogo-de-comandos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Base de conhecimento
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Administração de Sistemas Linux" class="md-nav__button md-logo" aria-label="Administração de Sistemas Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.62 8.35c-.42.28-1.75 1.04-1.95 1.19-.39.31-.75.29-1.14-.01-.2-.16-1.53-.92-1.95-1.19-.48-.31-.45-.7.08-.92 1.64-.69 3.28-.64 4.91.03.49.21.51.6.05.9m7.22 7.28c-.93-2.09-2.2-3.99-3.84-5.66a4.3 4.3 0 0 1-1.06-1.88c-.1-.33-.17-.67-.24-1.01-.2-.88-.29-1.78-.7-2.61-.73-1.58-2-2.4-3.84-2.47-1.81.05-3.16.81-3.95 2.4-.21.43-.36.88-.46 1.34-.17.76-.32 1.55-.5 2.32-.15.65-.45 1.21-.96 1.71-1.61 1.57-2.9 3.37-3.88 5.35-.14.29-.28.58-.37.88-.19.66.29 1.12.99.96.44-.09.88-.18 1.3-.31.41-.15.57-.05.67.35.65 2.15 2.07 3.66 4.24 4.5 4.12 1.56 8.93-.66 9.97-4.58.07-.27.17-.37.47-.27.46.14.93.24 1.4.35.49.09.85-.16.92-.64.03-.26-.06-.49-.16-.73"/></svg>
+
+    </a>
+    Administração de Sistemas Linux
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alesvmcoding/administracao-de-sistemas-linux" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alesvmcoding/administracao-de-sistemas-linux
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aulas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aulas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-01-fundamentos-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 01 — Fundamentos Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-02-usuarios-grupos-permissoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 02 — Usuários, grupos e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-03-arquivos-e-diretorios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 03 — Arquivos e diretórios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-04-processos-servicos-pacotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 04 — Processos, serviços e pacotes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/planejamento-aulas-03-a-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento das aulas 03 a 05
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamados técnicos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chamados técnicos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-001/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 001 — Identificação e diagnóstico de servidor Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-002/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 002 — Diagnóstico de conectividade e SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-003/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 003 — Provisionamento de usuários e grupos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-004/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 004 — Configuração de proprietários e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-005/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 005 — Revogação de acessos de usuário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-006/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 006 — Provisionamento de ambiente de suporte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-007/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 007 — Validação de permissões e revogação de acessos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-008/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 008 — Falhas recorrentes em servidor de aplicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-identificação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Identificação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vínculo-com-a-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vínculo com a aula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cenário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-procedimento-técnico-de-referência" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Procedimento técnico de referência
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Procedimento técnico de referência">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-inspeção-inicial-do-estado-do-serviço" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Inspeção inicial do estado do serviço
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-coleta-e-análise-de-logs-detalhados-antes-de-reiniciar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Coleta e análise de logs detalhados antes de reiniciar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-correção-da-configuração-validação-da-sintaxe-e-escolha-entre-reload-e-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Correção da configuração, validação da sintaxe e escolha entre reload e restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-recuperação-e-validação-pós-intervenção" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Recuperação e validação pós-intervenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-finalidade-dos-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Finalidade dos comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-fluxo-do-atendimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Fluxo do atendimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-informações-recuperadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Informações recuperadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-reinicialização-às-cegas-repetindo-a-falha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Reinicialização às cegas repetindo a falha
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-serviço-ativo-no-momento-mas-desabilitado-no-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Serviço ativo no momento, mas desabilitado no boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-uso-de-restart-quando-reload-era-suficiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Uso de restart quando reload era suficiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-critérios-de-validação-técnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Critérios de validação técnica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-conhecimentos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Conhecimentos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aprendizados-técnicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aprendizados técnicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Aprendizados técnicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-evolução-do-conhecimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1. Evolução do conhecimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-aplicação-em-ambientes-corporativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. Aplicação em ambientes corporativos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-boas-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3. Boas práticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-observação-documental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Observação documental
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Navegação
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../troubleshooting/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base de conhecimento
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Base de conhecimento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comandos/catalogo-de-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-identificação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Identificação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vínculo-com-a-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vínculo com a aula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cenário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-procedimento-técnico-de-referência" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Procedimento técnico de referência
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Procedimento técnico de referência">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-inspeção-inicial-do-estado-do-serviço" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Inspeção inicial do estado do serviço
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-coleta-e-análise-de-logs-detalhados-antes-de-reiniciar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Coleta e análise de logs detalhados antes de reiniciar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-correção-da-configuração-validação-da-sintaxe-e-escolha-entre-reload-e-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Correção da configuração, validação da sintaxe e escolha entre reload e restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-recuperação-e-validação-pós-intervenção" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Recuperação e validação pós-intervenção
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-finalidade-dos-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Finalidade dos comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-fluxo-do-atendimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Fluxo do atendimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-informações-recuperadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Informações recuperadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-reinicialização-às-cegas-repetindo-a-falha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Reinicialização às cegas repetindo a falha
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-serviço-ativo-no-momento-mas-desabilitado-no-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Serviço ativo no momento, mas desabilitado no boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-uso-de-restart-quando-reload-era-suficiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Uso de restart quando reload era suficiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-critérios-de-validação-técnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Critérios de validação técnica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-conhecimentos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Conhecimentos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aprendizados-técnicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aprendizados técnicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Aprendizados técnicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-evolução-do-conhecimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1. Evolução do conhecimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-aplicação-em-ambientes-corporativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. Aplicação em ambientes corporativos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-boas-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3. Boas práticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-observação-documental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Observação documental
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Navegação
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navegação" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Início
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Chamados técnicos
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="chamado-009--diagnóstico-de-falha-no-serviço-ssh-após-manutenção-de-configuração">Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração<a class="headerlink" href="#chamado-009--diagnóstico-de-falha-no-serviço-ssh-após-manutenção-de-configuração" title="Permanent link">&para;</a></h1>
+<h2 id="1-identificação">1. Identificação<a class="headerlink" href="#1-identificação" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Servidor: <code>LAB-LINUX-01</code>.</li>
+<li>Categoria: Administração Linux — Serviços e Systemd.</li>
+<li>Tipo: Simulação de incidente e troubleshooting (avaliação prática do Módulo 02 — nota <code>8,0/10</code>).</li>
+<li>Status documental: Parcialmente recuperado.</li>
+</ul>
+<h2 id="2-vínculo-com-a-aula">2. Vínculo com a aula<a class="headerlink" href="#2-vínculo-com-a-aula" title="Permanent link">&para;</a></h2>
+<p><a href="../../aulas/aula-04-processos-servicos-pacotes/">Aula 04 — Processos, serviços e pacotes</a></p>
+<p><strong>Módulos relacionados:</strong></p>
+<ul>
+<li>Módulo 02 — Systemd, serviços e daemons.</li>
+</ul>
+<h2 id="3-cenário">3. Cenário<a class="headerlink" href="#3-cenário" title="Permanent link">&para;</a></h2>
+<p>Após uma manutenção de configuração em um servidor Linux (<code>LAB-LINUX-01</code>), o serviço <code>ssh.service</code> apresentou falha e deixou de aceitar conexões remotas, comprometendo o acesso administrativo via SSH.</p>
+<p>O atendimento simulado tem como foco aplicar um método seguro e estruturado de investigação no <code>systemd</code>: inspecionar o estado atual da unidade e consultar os logs detalhados no <code>journalctl</code> <strong>antes</strong> de executar <code>sudo systemctl restart ssh</code> às cegas, identificar e corrigir a causa da falha, escolher adequadamente entre <code>reload</code> e <code>restart</code>, e validar tanto a execução ativa quanto a inicialização automática no boot.</p>
+<h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Inspecionar o estado detalhado da unidade <code>ssh.service</code> com <code>systemctl</code>.</li>
+<li>Consultar os logs completos da unidade via <code>journalctl</code> antes de qualquer tentativa de reinicialização.</li>
+<li>Identificar a causa da falha registrada após a manutenção de configuração (sem repetir <code>restart</code> às cegas).</li>
+<li>Aplicar a correção necessária e decidir conscientemente entre <code>reload</code> e <code>restart</code>.</li>
+<li>Validar após a normalização se o serviço está ativo (<code>is-active</code>) e habilitado para iniciar automaticamente no boot (<code>is-enabled</code>).</li>
+<li>Documentar o fluxo técnico para referência rápida em incidentes semelhantes de suporte e infraestrutura.</li>
+</ul>
+<h2 id="5-procedimento-técnico-de-referência">5. Procedimento técnico de referência<a class="headerlink" href="#5-procedimento-técnico-de-referência" title="Permanent link">&para;</a></h2>
+<h3 id="51-inspeção-inicial-do-estado-do-serviço">5.1. Inspeção inicial do estado do serviço<a class="headerlink" href="#51-inspeção-inicial-do-estado-do-serviço" title="Permanent link">&para;</a></h3>
+<p>Antes de realizar qualquer alteração, verificar o estado atual da unidade e confirmar se ela está em falha:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ssh
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>systemctl<span class="w"> </span>is-failed<span class="w"> </span>ssh
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>systemctl<span class="w"> </span>is-enabled<span class="w"> </span>ssh
+</code></pre></div>
+<p>O que observar nesta etapa:</p>
+<ul>
+<li>Linha <code>Loaded</code>: confirma o caminho da unit (<code>ssh.service</code>) e se a inicialização no boot está <code>enabled</code> ou <code>disabled</code>.</li>
+<li>Linha <code>Active</code>: indica se o serviço está <code>active (running)</code>, <code>inactive (dead)</code> ou <code>failed</code>.</li>
+<li><code>Main PID</code> e código de saída: indicam se o daemon <code>sshd</code> encerrou com erro de configuração ao tentar subir.</li>
+</ul>
+<h3 id="52-coleta-e-análise-de-logs-detalhados-antes-de-reiniciar">5.2. Coleta e análise de logs detalhados antes de reiniciar<a class="headerlink" href="#52-coleta-e-análise-de-logs-detalhados-antes-de-reiniciar" title="Permanent link">&para;</a></h3>
+<p>O <code>systemctl status</code> exibe apenas um recorte resumido das últimas mensagens. Para enxergar o motivo real da falha antes de agir, consultar o <code>journalctl</code> filtrado pela unidade <code>ssh</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>journalctl<span class="w"> </span>-xeu<span class="w"> </span>ssh<span class="w"> </span>--no-pager
+</code></pre></div>
+<p>Para inspecionar a linha do tempo recente do serviço (como eventos de parada, boot e autenticações anteriores):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span><span class="w"> </span>--no-pager
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Por que ler o log antes de reiniciar</p>
+<p>Executar <code>sudo systemctl restart ssh</code> imediatamente após uma falha de configuração apenas repete o erro de inicialização, polui o log e pode derrubar sessões remanescentes sem resolver a causa raiz. O <code>journalctl -xeu ssh --no-pager</code> aponta diretamente a linha ou diretiva rejeitada pelo daemon.</p>
+</div>
+<h3 id="53-correção-da-configuração-validação-da-sintaxe-e-escolha-entre-reload-e-restart">5.3. Correção da configuração, validação da sintaxe e escolha entre <code>reload</code> e <code>restart</code><a class="headerlink" href="#53-correção-da-configuração-validação-da-sintaxe-e-escolha-entre-reload-e-restart" title="Permanent link">&para;</a></h3>
+<p>Após identificar no log qual arquivo e linha causaram o erro (por exemplo, <code>/etc/ssh/sshd_config</code>), localizar o trecho afetado, corrigir a diretiva e validar a sintaxe do OpenSSH antes de aplicar a mudança ao serviço <em>(procedimento técnico de referência complementar)</em>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 1. Localizar a linha indicada no log de erro</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>cat<span class="w"> </span>-n<span class="w"> </span>/etc/ssh/sshd_config
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># 2. Editar o arquivo de configuração para corrigir a diretiva inválida (Ctrl+O para salvar, Ctrl+X para sair)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/ssh/sshd_config
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># 3. Validar a sintaxe do OpenSSH antes de recarregar ou reiniciar (sem saída indica sintaxe válida)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-t
+</code></pre></div>
+<p>Com a configuração validada, escolher a ação apropriada no <code>systemd</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Situação do serviço</th>
+<th>Comando indicado</th>
+<th>Motivo técnico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serviço ativo (<code>active</code>) sofrendo ajuste de configuração compatível</td>
+<td><code>sudo systemctl reload ssh</code></td>
+<td>Recarrega a configuração sem encerrar o processo principal nem derrubar sessões ativas</td>
+</tr>
+<tr>
+<td>Serviço parado ou em estado de falha (<code>failed</code> / <code>inactive</code>) após correção</td>
+<td><code>sudo systemctl restart ssh</code></td>
+<td>Sobe uma nova instância limpa do daemon <code>sshd</code> com a configuração corrigida</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-recuperação-e-validação-pós-intervenção">5.4. Recuperação e validação pós-intervenção<a class="headerlink" href="#54-recuperação-e-validação-pós-intervenção" title="Permanent link">&para;</a></h3>
+<p>Após corrigir a causa identificada nos logs e restabelecer o serviço:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ssh
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>systemctl<span class="w"> </span>is-enabled<span class="w"> </span>ssh
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+</code></pre></div>
+<p>Como validação complementar de camada de rede no servidor, pode-se confirmar a porta TCP <code>22</code> em escuta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp
+</code></pre></div>
+<h3 id="55-finalidade-dos-comandos">5.5. Finalidade dos comandos<a class="headerlink" href="#55-finalidade-dos-comandos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl status ssh</code></td>
+<td>Consultar estado detalhado da unidade, <code>Main PID</code>, habilitação e resumo de logs</td>
+</tr>
+<tr>
+<td><code>systemctl is-active ssh</code></td>
+<td>Confirmar objetivamente se o serviço está ativo (<code>active</code>)</td>
+</tr>
+<tr>
+<td><code>systemctl is-enabled ssh</code></td>
+<td>Confirmar se o serviço iniciará automaticamente no próximo boot (<code>enabled</code>)</td>
+</tr>
+<tr>
+<td><code>systemctl is-failed ssh</code></td>
+<td>Verificar se a unidade permanece marcada em estado de falha (<code>failed</code>)</td>
+</tr>
+<tr>
+<td><code>journalctl -xeu ssh --no-pager</code></td>
+<td>Ler os logs detalhados da unidade com mensagens explicativas sem paginação</td>
+</tr>
+<tr>
+<td><code>journalctl -u ssh -n 15 --no-pager</code></td>
+<td>Consultar os 15 registros mais recentes da unidade <code>ssh</code></td>
+</tr>
+<tr>
+<td><code>cat -n /etc/ssh/sshd_config</code></td>
+<td>Inspecionar o arquivo de configuração numerando linhas para localizar o erro apontado no log</td>
+</tr>
+<tr>
+<td><code>sudo nano /etc/ssh/sshd_config</code></td>
+<td>Editar o arquivo de configuração no terminal para corrigir a diretiva inválida <em>(referência complementar)</em></td>
+</tr>
+<tr>
+<td><code>sudo sshd -t</code></td>
+<td>Validar a sintaxe da configuração do OpenSSH antes de recarregar ou reiniciar <em>(referência complementar)</em></td>
+</tr>
+<tr>
+<td><code>sudo systemctl reload ssh</code></td>
+<td>Recarregar configurações de um serviço ativo sem interromper o processo</td>
+</tr>
+<tr>
+<td><code>sudo systemctl restart ssh</code></td>
+<td>Reiniciar completamente o serviço após correção de falha</td>
+</tr>
+<tr>
+<td><code>sudo ss -tlnp</code></td>
+<td>Confirmar que o daemon <code>sshd</code> voltou a escutar na porta TCP <code>22</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="56-fluxo-do-atendimento">5.6. Fluxo do atendimento<a class="headerlink" href="#56-fluxo-do-atendimento" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Incidente: falha no ssh.service após manutenção"] --&gt; B["Consultar estado: systemctl status ssh"]
+    B --&gt; C["Ler logs completos: journalctl -xeu ssh --no-pager"]
+    C --&gt; D["Identificar causa no log antes de reiniciar"]
+    D --&gt; E["Corrigir configuração e validar sintaxe"]
+    E --&gt; F{"Serviço ativo suportando recarga?"}
+    F --&gt;|Sim| G["Executar sudo systemctl reload ssh"]
+    F --&gt;|Não| H["Executar sudo systemctl restart ssh"]
+    G --&gt; I["Validar is-active, is-enabled e status"]
+    H --&gt; I
+    I --&gt; J{"Serviço active e enabled?"}
+    J --&gt;|Sim| K["Confirmar acesso e documentar chamado"]
+    J --&gt;|Não| C</code></pre>
+<h2 id="6-validação">6. Validação<a class="headerlink" href="#6-validação" title="Permanent link">&para;</a></h2>
+<p>Após a correção e o restabelecimento do serviço, os comandos abaixo confirmam a normalização operacional:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ssh
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>systemctl<span class="w"> </span>is-enabled<span class="w"> </span>ssh
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>systemctl<span class="w"> </span>is-failed<span class="w"> </span>ssh
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+</code></pre></div>
+<p>Resultados esperados para encerramento seguro:</p>
+<ul>
+<li><code>systemctl is-active ssh</code> retorna <code>active</code>.</li>
+<li><code>systemctl is-enabled ssh</code> retorna <code>enabled</code> (garantindo persistência após reinicialização do servidor).</li>
+<li><code>systemctl is-failed ssh</code> não retorna <code>failed</code> (retorna <code>active</code>).</li>
+<li><code>systemctl status ssh</code> apresenta <code>Active: active (running)</code> com <code>Main PID</code> válido e sem novos erros nos registros recentes.</li>
+</ul>
+<h2 id="7-informações-recuperadas">7. Informações recuperadas<a class="headerlink" href="#7-informações-recuperadas" title="Permanent link">&para;</a></h2>
+<p>Os registros abaixo correspondem às informações reais validadas no encerramento do Módulo 02 no <code>LAB-LINUX-01</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Informação</th>
+<th>Registro observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ambiente de laboratório</td>
+<td><code>LAB-LINUX-01</code> (Ubuntu Server, usuário <code>lab_user</code>)</td>
+</tr>
+<tr>
+<td>Contexto avaliativo</td>
+<td>Avaliação do Módulo 02 (Systemd, serviços e daemons) — nota <code>8,0/10</code></td>
+</tr>
+<tr>
+<td>Serviço avaliado</td>
+<td><code>ssh.service</code> (OpenSSH)</td>
+</tr>
+<tr>
+<td>Execução real de <code>journalctl -u ssh -n 15 --no-pager</code></td>
+<td>Evidenciou encerramento gracioso do daemon com sinal <code>15</code> (<code>SIGTERM</code>), marcador de boot do sistema e autenticação de <code>lab_user</code> a partir de <code>10.0.2.2</code></td>
+</tr>
+<tr>
+<td>Lição operacional validada</td>
+<td>Inspecionar <code>systemctl status ssh</code> e <code>journalctl -xeu ssh --no-pager</code> antes de executar <code>sudo systemctl restart ssh</code>; validar <code>is-active</code> e <code>is-enabled</code>; diferenciar <code>reload</code> de <code>restart</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-troubleshooting">8. Troubleshooting<a class="headerlink" href="#8-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="81-reinicialização-às-cegas-repetindo-a-falha">8.1. Reinicialização às cegas repetindo a falha<a class="headerlink" href="#81-reinicialização-às-cegas-repetindo-a-falha" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Executar <code>sudo systemctl restart ssh</code> retorna erro imediato informando que o job falhou (<code>Job for ssh.service failed</code>) e orienta a consultar <code>systemctl status</code> e <code>journalctl -xeu</code>.</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>journalctl<span class="w"> </span>-xeu<span class="w"> </span>ssh<span class="w"> </span>--no-pager
+</code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<p>Interromper tentativas repetidas de <code>restart</code>, localizar no log a diretiva ou linha rejeitada na configuração do serviço, corrigir o arquivo e validar antes de iniciar novamente.</p>
+<p><strong>Aprendizado</strong></p>
+<p>O <code>systemd</code> informa explicitamente onde procurar a causa raiz. Ler o log economiza tempo de atendimento e evita agravar o incidente.</p>
+<h3 id="82-serviço-ativo-no-momento-mas-desabilitado-no-boot">8.2. Serviço ativo no momento, mas desabilitado no boot<a class="headerlink" href="#82-serviço-ativo-no-momento-mas-desabilitado-no-boot" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>O acesso SSH volta a funcionar imediatamente após <code>sudo systemctl restart ssh</code>, mas deixa de responder novamente após uma reinicialização do servidor.</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ssh
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>systemctl<span class="w"> </span>is-enabled<span class="w"> </span>ssh
+</code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<p>Caso <code>is-enabled</code> retorne <code>disabled</code>, habilitar a inicialização automática:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>ssh
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>systemctl<span class="w"> </span>is-enabled<span class="w"> </span>ssh
+</code></pre></div>
+<p><strong>Aprendizado</strong></p>
+<p>Execução atual (<code>start</code>/<code>restart</code>) e inicialização automática no boot (<code>enable</code>/<code>disable</code>) são independentes. Todo fechamento de incidente em serviço crítico exige validar ambos os estados.</p>
+<h3 id="83-uso-de-restart-quando-reload-era-suficiente">8.3. Uso de <code>restart</code> quando <code>reload</code> era suficiente<a class="headerlink" href="#83-uso-de-restart-quando-reload-era-suficiente" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Interrupção desnecessária de serviço ativo durante aplicação de um ajuste de configuração suportado por recarga.</p>
+<p><strong>Diagnóstico</strong></p>
+<p>Avaliar se a unidade já está <code>active</code> e se a alteração pode ser aplicada com <code>reload</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ssh
+</code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<p>Em serviços ativos em produção que suportam recarga, preferir <code>sudo systemctl reload ssh</code> após validar a sintaxe da configuração, reservando <code>restart</code> para falhas, paradas ou alterações que exijam reinício completo do daemon.</p>
+<p><strong>Aprendizado</strong></p>
+<p>Escolher <code>reload</code> em vez de <code>restart</code> reduz o impacto sobre usuários e conexões em andamento durante janelas de manutenção.</p>
+<h2 id="9-critérios-de-validação-técnica">9. Critérios de validação técnica<a class="headerlink" href="#9-critérios-de-validação-técnica" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspeção prévia</td>
+<td>Estado verificado com <code>systemctl status ssh</code> antes de qualquer ação corretiva</td>
+</tr>
+<tr>
+<td>Diagnóstico em logs</td>
+<td>Causa investigada com <code>journalctl -xeu ssh --no-pager</code> antes de reiniciar</td>
+</tr>
+<tr>
+<td>Critério de intervenção</td>
+<td>Distinção correta entre <code>reload</code> (serviço ativo) e <code>restart</code> (serviço em falha/parado)</td>
+</tr>
+<tr>
+<td>Disponibilidade imediata</td>
+<td><code>systemctl is-active ssh</code> retorna <code>active</code></td>
+</tr>
+<tr>
+<td>Persistência no boot</td>
+<td><code>systemctl is-enabled ssh</code> retorna <code>enabled</code></td>
+</tr>
+<tr>
+<td>Ausência de falha residual</td>
+<td><code>systemctl is-failed ssh</code> sem indicação de <code>failed</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-conhecimentos-relacionados">10. Conhecimentos relacionados<a class="headerlink" href="#10-conhecimentos-relacionados" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Arquitetura do <code>systemd</code> (<code>PID 1</code>).</li>
+<li>Diferença entre <code>daemon</code> (processo em execução) e <code>unit</code> (definição controlada pelo <code>systemd</code>).</li>
+<li>Inspeção de serviços com <code>systemctl status</code>, <code>is-active</code>, <code>is-enabled</code> e <code>is-failed</code>.</li>
+<li>Consulta de logs por unidade com <code>journalctl -u</code> e <code>journalctl -xeu --no-pager</code>.</li>
+<li>Diferença entre controle de execução atual (<code>start</code>, <code>stop</code>, <code>reload</code>, <code>restart</code>) e inicialização no boot (<code>enable</code>, <code>disable</code>).</li>
+<li>Sinais de encerramento gracioso (<code>SIGTERM</code> / sinal <code>15</code>) registrados no journal.</li>
+<li>Boas práticas de resposta a incidentes em serviços críticos de acesso remoto.</li>
+</ul>
+<h2 id="11-aprendizados-técnicos">11. Aprendizados técnicos<a class="headerlink" href="#11-aprendizados-técnicos" title="Permanent link">&para;</a></h2>
+<h3 id="111-evolução-do-conhecimento">11.1. Evolução do conhecimento<a class="headerlink" href="#111-evolução-do-conhecimento" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Conhecimento</th>
+<th>Aprendizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagnóstico antes da ação</td>
+<td>Consultar <code>systemctl status</code> e <code>journalctl -xeu</code> antes de executar <code>restart</code></td>
+</tr>
+<tr>
+<td><code>daemon</code> vs. <code>unit</code></td>
+<td>Compreender que <code>sshd</code> é o processo em segundo plano e <code>ssh.service</code> é a unidade que o gerencia</td>
+</tr>
+<tr>
+<td><code>reload</code> vs. <code>restart</code></td>
+<td>Priorizar <code>reload</code> em serviços ativos quando aplicável para minimizar impacto</td>
+</tr>
+<tr>
+<td>Validação completa</td>
+<td>Confirmar tanto <code>is-active</code> quanto <code>is-enabled</code> após recuperar um serviço crítico</td>
+</tr>
+<tr>
+<td>Leitura do journal</td>
+<td>Interpretar sinais (<code>SIGTERM</code>/15), marcadores de boot e eventos de autenticação de <code>lab_user</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-aplicação-em-ambientes-corporativos">11.2. Aplicação em ambientes corporativos<a class="headerlink" href="#112-aplicação-em-ambientes-corporativos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Resposta rápida e segura a indisponibilidades de serviços críticos (SSH, servidores web, bancos de dados e agentes de monitoramento) após janelas de mudança.</li>
+<li>Prevenção de bloqueio de acesso administrativo remoto (<em>lockout</em>) durante manutenções no OpenSSH.</li>
+<li>Padronização de checklists de pós-mudança exigindo validação de estado ativo, logs limpos e habilitação no boot.</li>
+</ul>
+<h3 id="113-boas-práticas">11.3. Boas práticas<a class="headerlink" href="#113-boas-práticas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Nunca reiniciar um serviço em falha repetidamente sem ler primeiro o <code>journalctl -xeu &lt;unidade&gt; --no-pager</code>.</li>
+<li>Ao alterar configurações do OpenSSH remotamente, manter uma sessão SSH aberta enquanto valida a sintaxe e testa uma nova conexão em paralelo.</li>
+<li>Utilizar <code>--no-pager</code> ao consultar logs para diagnóstico rápido ou coleta de evidências sem truncamento.</li>
+<li>Confirmar sempre <code>is-active</code> e <code>is-enabled</code> antes de encerrar o chamado.</li>
+</ul>
+<h2 id="12-observação-documental">12. Observação documental<a class="headerlink" href="#12-observação-documental" title="Permanent link">&para;</a></h2>
+<p>Este chamado foi registrado como <strong>Parcialmente recuperado</strong> com base na simulação prática executada na avaliação do Módulo 02 da Aula 04 no laboratório <code>LAB-LINUX-01</code> (nota <code>8,0/10</code>) e nas observações reais obtidas com <code>journalctl -u ssh -n 15 --no-pager</code> (sinal <code>15</code>/<code>SIGTERM</code>, marcador de boot e autenticação de <code>lab_user</code> via <code>10.0.2.2</code>).</p>
+<p>As saídas brutas integrais de terminal não foram arquivadas textualmente; portanto, nenhum log foi fabricado ou simulado como saída real. Os blocos de comandos e o fluxo apresentados constituem procedimentos técnicos de referência alinhados integralmente ao cenário validado.</p>
+<hr />
+<h2 id="13-navegação">13. Navegação<a class="headerlink" href="#13-navegação" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../">Página inicial</a></li>
+<li><a href="../../aulas/aula-04-processos-servicos-pacotes/">Aula 04 — Processos, serviços e pacotes</a></li>
+<li><a href="../">Catálogo de chamados</a></li>
+<li><a href="../chamado-008/">Chamado anterior — 008</a></li>
+<li><a href="../../comandos/catalogo-de-comandos/">Catálogo de comandos</a></li>
+<li><a href="../../troubleshooting/">Base de troubleshooting</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../chamado-008/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 008 — Falhas recorrentes em servidor de aplicação">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Chamado 008 — Falhas recorrentes em servidor de aplicação
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../comandos/catalogo-de-comandos/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Catálogo de comandos">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Catálogo de comandos
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Alex Sandro Vieira de Melo
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/alesvmcoding" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.tracking", "navigation.path", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

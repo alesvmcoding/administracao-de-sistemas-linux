@@ -29,7 +29,7 @@
     
     
       
-        <title>Chamado 004 - Proprietários e permissões - Administração de Sistemas Linux</title>
+        <title>Chamado 004 — Configuração de proprietários e permissões - Administração de Sistemas Linux</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Chamado 004 - Proprietários e permissões
+              Chamado 004 — Configuração de proprietários e permissões
             
           </span>
         </div>
@@ -404,6 +404,8 @@
       
         
       
+        
+      
     
     
     
@@ -463,7 +465,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 01 - Fundamentos Linux
+    Aula 01 — Fundamentos Linux
   
 
     
@@ -491,7 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 02 - Usuários, grupos e permissões
+    Aula 02 — Usuários, grupos e permissões
   
 
     
@@ -519,7 +521,35 @@
   <span class="md-ellipsis">
     
   
-    Aula 03 - Arquivos e diretórios
+    Aula 03 — Arquivos e diretórios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-04-processos-servicos-pacotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 04 — Processos, serviços e pacotes
   
 
     
@@ -547,7 +577,7 @@
   <span class="md-ellipsis">
     
   
-    Planejamento das próximas aulas
+    Planejamento das aulas 03 a 05
   
 
     
@@ -581,6 +611,8 @@
       
         
           
+        
+      
         
       
         
@@ -670,7 +702,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 001 - Identificação do servidor
+    Chamado 001 — Identificação e diagnóstico de servidor Linux
   
 
     
@@ -698,7 +730,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 002 - Conectividade e SSH
+    Chamado 002 — Diagnóstico de conectividade e SSH
   
 
     
@@ -726,7 +758,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 003 - Usuários e grupos
+    Chamado 003 — Provisionamento de usuários e grupos
   
 
     
@@ -763,7 +795,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 004 - Proprietários e permissões
+    Chamado 004 — Configuração de proprietários e permissões
   
 
     
@@ -781,7 +813,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 004 - Proprietários e permissões
+    Chamado 004 — Configuração de proprietários e permissões
   
 
     
@@ -1371,7 +1403,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 005 - Revogação de acessos
+    Chamado 005 — Revogação de acessos de usuário
   
 
     
@@ -1399,7 +1431,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 006 - Provisionamento e revogação
+    Chamado 006 — Provisionamento de ambiente de suporte
   
 
     
@@ -1427,7 +1459,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 - Investigação de permissões
+    Chamado 007 — Validação de permissões e revogação de acessos
   
 
     
@@ -1455,7 +1487,35 @@
   <span class="md-ellipsis">
     
   
-    Chamado 008 - Análise de incidentes
+    Chamado 008 — Falhas recorrentes em servidor de aplicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-009/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
   
 
     
@@ -2613,8 +2673,29 @@
 <a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt
 <a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt/lab_monitoramento
 </code></pre></div>
-<p><strong>Orientação técnica</strong></p>
-<p>Validar a identidade do usuário, os grupos atribuídos e as permissões do diretório antes de realizar alterações.</p>
+<p><strong>Procedimento corretivo de referência</strong></p>
+<p>Aplicar a correção conforme a causa confirmada no diagnóstico:</p>
+<ul>
+<li><strong>Usuário não associado ao grupo <code>monitoramento</code>:</strong></li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>monitoramento<span class="w"> </span>analista01
+</code></pre></div>
+<p><em>(Encerrar a sessão ativa do usuário e iniciar nova sessão para que o grupo seja reconhecido.)</em></p>
+<ul>
+<li><strong>Grupo proprietário do diretório incorreto:</strong></li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>chgrp<span class="w"> </span>monitoramento<span class="w"> </span>/opt/lab_monitoramento
+</code></pre></div>
+<ul>
+<li><strong>Ausência de permissão de leitura ou travessia (<code>r-x</code>) para o grupo:</strong></li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">750</span><span class="w"> </span>/opt/lab_monitoramento
+</code></pre></div>
+<p><strong>Validação</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>id<span class="w"> </span>analista01
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt/lab_monitoramento
+</code></pre></div>
+<p>Repetir o teste de acesso como <code>analista01</code> (<code>su - analista01</code>, <code>cd /opt/lab_monitoramento</code>, <code>ls</code>).</p>
 <h3 id="102-usuário-acessa-o-diretório-mas-não-consegue-ler-o-arquivo">10.2. Usuário acessa o diretório, mas não consegue ler o arquivo<a class="headerlink" href="#102-usuário-acessa-o-diretório-mas-não-consegue-ler-o-arquivo" title="Permanent link">&para;</a></h3>
 <p><strong>Sintoma</strong></p>
 <p>O usuário consegue acessar o diretório, porém não consegue consultar o conteúdo do relatório.</p>
@@ -2625,28 +2706,28 @@
 <li>Restrições adicionais de acesso.</li>
 </ul>
 <p><strong>Diagnóstico</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>id<span class="w"> </span>analista01
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt/lab_monitoramento
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>ls<span class="w"> </span>-l<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>id<span class="w"> </span>analista01
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt/lab_monitoramento
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>ls<span class="w"> </span>-l<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
 </code></pre></div>
 <p><strong>Procedimento corretivo de referência</strong></p>
 <p>Caso seja confirmado que o grupo proprietário está incorreto:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>chgrp<span class="w"> </span>monitoramento<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>sudo<span class="w"> </span>chgrp<span class="w"> </span>monitoramento<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
 </code></pre></div>
 <p>Caso a permissão esteja incorreta:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
 </code></pre></div>
 <p><strong>Validação</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
 </code></pre></div>
 <p>Realizar novamente o teste de leitura como <code>analista01</code>.</p>
 <h3 id="103-usuário-consegue-modificar-ou-excluir-arquivos-indevidamente">10.3. Usuário consegue modificar ou excluir arquivos indevidamente<a class="headerlink" href="#103-usuário-consegue-modificar-ou-excluir-arquivos-indevidamente" title="Permanent link">&para;</a></h3>
 <p><strong>Sintoma</strong></p>
 <p>O usuário consegue realizar operações que deveriam estar restritas.</p>
 <p><strong>Diagnóstico</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>id<span class="w"> </span>analista01
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt/lab_monitoramento
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>ls<span class="w"> </span>-l<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>id<span class="w"> </span>analista01
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt/lab_monitoramento
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>ls<span class="w"> </span>-l<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
 </code></pre></div>
 <p><strong>Verificações</strong></p>
 <ul>
@@ -2657,6 +2738,22 @@
 <li>Existência de privilégios adicionais.</li>
 <li>Existência de ACLs ou outras configurações de acesso.</li>
 </ul>
+<p><strong>Procedimento corretivo de referência</strong></p>
+<p>Remover permissões excessivas e restaurar propriedade e modos conforme o princípio do menor privilégio:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># Restaurar proprietário e grupo proprietário esperados</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:monitoramento<span class="w"> </span>/opt/lab_monitoramento
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:monitoramento<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="c1"># Remover escrita do grupo no diretório (impedindo criar, renomear e excluir) e no arquivo</span>
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">750</span><span class="w"> </span>/opt/lab_monitoramento
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
+</code></pre></div>
+<p>Se <code>sudo -l -U analista01</code> revelar privilégio administrativo indevido, revogar a associação ao grupo <code>sudo</code> (<code>sudo gpasswd -d analista01 sudo</code>).</p>
+<p><strong>Validação</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/opt/lab_monitoramento
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>ls<span class="w"> </span>-l<span class="w"> </span>/opt/lab_monitoramento/relatorio.txt
+</code></pre></div>
+<p>Retestar as operações de escrita, criação, renomeação e exclusão como <code>analista01</code> para confirmar que estão negadas.</p>
 <p><strong>Aprendizado</strong></p>
 <p>Restringir a escrita no arquivo não é suficiente para impedir sua exclusão quando o usuário possui as permissões necessárias no diretório.</p>
 <h3 id="104-alteração-de-grupos-não-reconhecida-na-sessão">10.4. Alteração de grupos não reconhecida na sessão<a class="headerlink" href="#104-alteração-de-grupos-não-reconhecida-na-sessão" title="Permanent link">&para;</a></h3>
@@ -2664,9 +2761,9 @@
 <p>A sessão do usuário foi iniciada antes da alteração dos grupos suplementares.</p>
 <p><strong>Orientação</strong></p>
 <p>Encerrar a sessão existente e realizar uma nova autenticação.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">exit</span>
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>su<span class="w"> </span>-<span class="w"> </span>analista01
-<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>id
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nb">exit</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>su<span class="w"> </span>-<span class="w"> </span>analista01
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>id
 </code></pre></div>
 <p><strong>Aprendizado</strong></p>
 <p>Sessões existentes podem manter as associações de grupos anteriores até que uma nova sessão seja iniciada.</p>
@@ -2842,7 +2939,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../chamado-003/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 003 - Usuários e grupos">
+          <a href="../chamado-003/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 003 — Provisionamento de usuários e grupos">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2852,20 +2949,20 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Chamado 003 - Usuários e grupos
+                Chamado 003 — Provisionamento de usuários e grupos
               </div>
             </div>
           </a>
         
         
           
-          <a href="../chamado-005/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Chamado 005 - Revogação de acessos">
+          <a href="../chamado-005/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Chamado 005 — Revogação de acessos de usuário">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Chamado 005 - Revogação de acessos
+                Chamado 005 — Revogação de acessos de usuário
               </div>
             </div>
             <div class="md-footer__button md-icon">

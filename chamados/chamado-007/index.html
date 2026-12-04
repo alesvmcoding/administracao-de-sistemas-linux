@@ -29,7 +29,7 @@
     
     
       
-        <title>Chamado 007 - Investigação de permissões - Administração de Sistemas Linux</title>
+        <title>Chamado 007 — Validação de permissões e revogação de acessos - Administração de Sistemas Linux</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Chamado 007 - Investigação de permissões
+              Chamado 007 — Validação de permissões e revogação de acessos
             
           </span>
         </div>
@@ -404,6 +404,8 @@
       
         
       
+        
+      
     
     
     
@@ -463,7 +465,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 01 - Fundamentos Linux
+    Aula 01 — Fundamentos Linux
   
 
     
@@ -491,7 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 02 - Usuários, grupos e permissões
+    Aula 02 — Usuários, grupos e permissões
   
 
     
@@ -519,7 +521,35 @@
   <span class="md-ellipsis">
     
   
-    Aula 03 - Arquivos e diretórios
+    Aula 03 — Arquivos e diretórios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-04-processos-servicos-pacotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 04 — Processos, serviços e pacotes
   
 
     
@@ -547,7 +577,7 @@
   <span class="md-ellipsis">
     
   
-    Planejamento das próximas aulas
+    Planejamento das aulas 03 a 05
   
 
     
@@ -581,6 +611,8 @@
       
         
           
+        
+      
         
       
         
@@ -670,7 +702,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 001 - Identificação do servidor
+    Chamado 001 — Identificação e diagnóstico de servidor Linux
   
 
     
@@ -698,7 +730,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 002 - Conectividade e SSH
+    Chamado 002 — Diagnóstico de conectividade e SSH
   
 
     
@@ -726,7 +758,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 003 - Usuários e grupos
+    Chamado 003 — Provisionamento de usuários e grupos
   
 
     
@@ -754,7 +786,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 004 - Proprietários e permissões
+    Chamado 004 — Configuração de proprietários e permissões
   
 
     
@@ -782,7 +814,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 005 - Revogação de acessos
+    Chamado 005 — Revogação de acessos de usuário
   
 
     
@@ -810,7 +842,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 006 - Provisionamento e revogação
+    Chamado 006 — Provisionamento de ambiente de suporte
   
 
     
@@ -847,7 +879,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 - Investigação de permissões
+    Chamado 007 — Validação de permissões e revogação de acessos
   
 
     
@@ -865,7 +897,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 - Investigação de permissões
+    Chamado 007 — Validação de permissões e revogação de acessos
   
 
     
@@ -1245,7 +1277,35 @@
   <span class="md-ellipsis">
     
   
-    Chamado 008 - Análise de incidentes
+    Chamado 008 — Falhas recorrentes em servidor de aplicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-009/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
   
 
     
@@ -2027,13 +2087,24 @@
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>sudo<span class="w"> </span>-k
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>sudo<span class="w"> </span>-v
 </code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<p>A partir de uma conta administrativa, confirmar privilégios delegados e estado da conta:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>-l<span class="w"> </span>-U<span class="w"> </span>usuario
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>passwd<span class="w"> </span>-S<span class="w"> </span>usuario
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sudo<span class="w"> </span>chage<span class="w"> </span>-l<span class="w"> </span>usuario
+</code></pre></div>
+<ul>
+<li>Se o usuário não tiver privilégio <code>sudo</code> e a delegação for autorizada, adicioná-lo com <code>sudo usermod -aG sudo usuario</code> e iniciar nova sessão.</li>
+<li>Se a senha estiver bloqueada (<code>L</code>) ou a conta expirada, confirmar se houve revogação intencional antes de qualquer ajuste autorizado.</li>
+<li>Caso tenha privilégio e conta ativa, conferir a senha e revalidar com <code>sudo -v</code>.</li>
+</ul>
 <p><strong>Aprendizado:</strong> diferenciar problemas de autenticação de ausência de privilégios administrativos.</p>
 <h3 id="72-permission-denied-durante-redirecionamento">7.2. <code>Permission denied</code> durante redirecionamento<a class="headerlink" href="#72-permission-denied-durante-redirecionamento" title="Permanent link">&para;</a></h3>
 <p><strong>Sintoma:</strong> falha ao tentar inserir conteúdo em <code>/opt/lab_permissoes/teste.txt</code>.</p>
 <p><strong>Solução aplicada / Alternativa técnica:</strong> ajustar propriedade ou utilizar <code>sudo tee</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:equipe_teste<span class="w"> </span>/opt/lab_permissoes
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:equipe_teste<span class="w"> </span>/opt/lab_permissoes/teste.txt
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Ambiente de testes"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/opt/lab_permissoes/teste.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:equipe_teste<span class="w"> </span>/opt/lab_permissoes
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>lab_user:equipe_teste<span class="w"> </span>/opt/lab_permissoes/teste.txt
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Ambiente de testes"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/opt/lab_permissoes/teste.txt
 </code></pre></div>
 <h3 id="73-confirmação-durante-exclusão-de-arquivo">7.3. Confirmação durante exclusão de arquivo<a class="headerlink" href="#73-confirmação-durante-exclusão-de-arquivo" title="Permanent link">&para;</a></h3>
 <p><strong>Sintoma:</strong> <code>rm: remove write-protected regular file 'relatorio.txt'?</code></p>
@@ -2041,19 +2112,19 @@
 <h3 id="74-parâmetro-de-expiração-incorreto">7.4. Parâmetro de expiração incorreto<a class="headerlink" href="#74-parâmetro-de-expiração-incorreto" title="Permanent link">&para;</a></h3>
 <p><strong>Comando incorreto:</strong> <code>sudo passwd --expiredate 1 teste01</code></p>
 <p><strong>Comando correto:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>--expiredate<span class="w"> </span><span class="m">1</span><span class="w"> </span>teste01
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>chage<span class="w"> </span>-l<span class="w"> </span>teste01
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>--expiredate<span class="w"> </span><span class="m">1</span><span class="w"> </span>teste01
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>chage<span class="w"> </span>-l<span class="w"> </span>teste01
 </code></pre></div>
 <h3 id="75-consulta-incorreta-de-sessões">7.5. Consulta incorreta de sessões<a class="headerlink" href="#75-consulta-incorreta-de-sessões" title="Permanent link">&para;</a></h3>
 <p><strong>Comando incorreto:</strong> <code>who teste01</code></p>
 <p><strong>Comando correto:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>who<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-w<span class="w"> </span>teste01
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>-u<span class="w"> </span>teste01
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>who<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-w<span class="w"> </span>teste01
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>-u<span class="w"> </span>teste01
 </code></pre></div>
 <h3 id="76-falha-de-acesso-ao-diretório-pessoal">7.6. Falha de acesso ao diretório pessoal<a class="headerlink" href="#76-falha-de-acesso-ao-diretório-pessoal" title="Permanent link">&para;</a></h3>
 <p><strong>Sintoma:</strong> falha ao listar o conteúdo do diretório pessoal de outro usuário (<code>750</code>).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/home/teste01
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/home/teste01
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/home/teste01
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/home/teste01
 </code></pre></div>
 <p><strong>Aprendizado:</strong> diferenciar a consulta das propriedades de um diretório da listagem de seu conteúdo.</p>
 <h2 id="8-critérios-de-validação-técnica">8. Critérios de validação técnica<a class="headerlink" href="#8-critérios-de-validação-técnica" title="Permanent link">&para;</a></h2>
@@ -2162,7 +2233,7 @@
 <li><a href="../../aulas/aula-02-usuarios-grupos-permissoes/">Aula 02 — Usuários, grupos e permissões</a></li>
 <li><a href="../">Catálogo de chamados</a></li>
 <li><a href="../chamado-006/">Chamado anterior — 006</a></li>
-<li><a href="../../aulas/planejamento-aulas-03-a-05/">Continuidade — Planejamento das aulas 03 a 05</a></li>
+<li><a href="../chamado-008/">Próximo chamado — 008</a></li>
 </ul>
 
 
@@ -2199,7 +2270,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../chamado-006/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 006 - Provisionamento e revogação">
+          <a href="../chamado-006/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 006 — Provisionamento de ambiente de suporte">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2209,20 +2280,20 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Chamado 006 - Provisionamento e revogação
+                Chamado 006 — Provisionamento de ambiente de suporte
               </div>
             </div>
           </a>
         
         
           
-          <a href="../chamado-008/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Chamado 008 - Análise de incidentes">
+          <a href="../chamado-008/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Chamado 008 — Falhas recorrentes em servidor de aplicação">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Chamado 008 - Análise de incidentes
+                Chamado 008 — Falhas recorrentes em servidor de aplicação
               </div>
             </div>
             <div class="md-footer__button md-icon">

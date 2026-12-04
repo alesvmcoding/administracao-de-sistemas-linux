@@ -29,7 +29,7 @@
     
     
       
-        <title>Chamado 002 - Conectividade e SSH - Administração de Sistemas Linux</title>
+        <title>Chamado 002 — Diagnóstico de conectividade e SSH - Administração de Sistemas Linux</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Chamado 002 - Conectividade e SSH
+              Chamado 002 — Diagnóstico de conectividade e SSH
             
           </span>
         </div>
@@ -404,6 +404,8 @@
       
         
       
+        
+      
     
     
     
@@ -463,7 +465,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 01 - Fundamentos Linux
+    Aula 01 — Fundamentos Linux
   
 
     
@@ -491,7 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 02 - Usuários, grupos e permissões
+    Aula 02 — Usuários, grupos e permissões
   
 
     
@@ -519,7 +521,35 @@
   <span class="md-ellipsis">
     
   
-    Aula 03 - Arquivos e diretórios
+    Aula 03 — Arquivos e diretórios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-04-processos-servicos-pacotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 04 — Processos, serviços e pacotes
   
 
     
@@ -547,7 +577,7 @@
   <span class="md-ellipsis">
     
   
-    Planejamento das próximas aulas
+    Planejamento das aulas 03 a 05
   
 
     
@@ -581,6 +611,8 @@
       
         
           
+        
+      
         
       
         
@@ -670,7 +702,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 001 - Identificação do servidor
+    Chamado 001 — Identificação e diagnóstico de servidor Linux
   
 
     
@@ -707,7 +739,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 002 - Conectividade e SSH
+    Chamado 002 — Diagnóstico de conectividade e SSH
   
 
     
@@ -725,7 +757,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 002 - Conectividade e SSH
+    Chamado 002 — Diagnóstico de conectividade e SSH
   
 
     
@@ -1078,6 +1110,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#103-falha-na-resolução-de-nomes-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Falha na resolução de nomes (DNS)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1200,7 +1243,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 003 - Usuários e grupos
+    Chamado 003 — Provisionamento de usuários e grupos
   
 
     
@@ -1228,7 +1271,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 004 - Proprietários e permissões
+    Chamado 004 — Configuração de proprietários e permissões
   
 
     
@@ -1256,7 +1299,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 005 - Revogação de acessos
+    Chamado 005 — Revogação de acessos de usuário
   
 
     
@@ -1284,7 +1327,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 006 - Provisionamento e revogação
+    Chamado 006 — Provisionamento de ambiente de suporte
   
 
     
@@ -1312,7 +1355,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 - Investigação de permissões
+    Chamado 007 — Validação de permissões e revogação de acessos
   
 
     
@@ -1340,7 +1383,35 @@
   <span class="md-ellipsis">
     
   
-    Chamado 008 - Análise de incidentes
+    Chamado 008 — Falhas recorrentes em servidor de aplicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-009/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
   
 
     
@@ -1819,6 +1890,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#103-falha-na-resolução-de-nomes-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Falha na resolução de nomes (DNS)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2069,6 +2151,22 @@
 <td><code>ping -c 4 google.com</code></td>
 <td>Avaliar a resolução de nomes e a conectividade</td>
 </tr>
+<tr>
+<td><code>cat /etc/resolv.conf</code></td>
+<td>Consultar o arquivo de resolução DNS utilizado pelo sistema <em>(referência complementar)</em></td>
+</tr>
+<tr>
+<td><code>resolvectl status</code></td>
+<td>Consultar servidores DNS ativos por interface no Ubuntu Server <em>(referência complementar)</em></td>
+</tr>
+<tr>
+<td><code>resolvectl query google.com</code></td>
+<td>Testar resolução DNS diretamente pelo resolvedor local <em>(referência complementar)</em></td>
+</tr>
+<tr>
+<td><code>getent hosts google.com</code></td>
+<td>Testar resolução de nomes pelo sistema sem depender de ICMP <em>(referência complementar)</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="6-interpretação-dos-testes">6. Interpretação dos testes<a class="headerlink" href="#6-interpretação-dos-testes" title="Permanent link">&para;</a></h2>
@@ -2272,8 +2370,71 @@
 <li>Confirmar o endereço e a porta utilizados pelo cliente SSH.</li>
 <li>Verificar possíveis restrições de firewall.</li>
 </ul>
+<p><strong>Solução / Ação corretiva conforme a causa identificada</strong></p>
+<table>
+<thead>
+<tr>
+<th>Achado no diagnóstico</th>
+<th>Ação corretiva de referência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openssh-server</code> não instalado (<code>apt policy openssh-server</code>)</td>
+<td><code>sudo apt update</code> e <code>sudo apt install openssh-server -y</code></td>
+</tr>
+<tr>
+<td>Serviço SSH inativo ou desabilitado</td>
+<td><code>sudo systemctl enable --now ssh</code></td>
+</tr>
+<tr>
+<td>Serviço SSH em estado <code>failed</code></td>
+<td>Ler <code>journalctl -xeu ssh --no-pager</code> antes de reiniciar; corrigir erro de configuração, validar com <code>sudo sshd -t</code> e executar <code>sudo systemctl restart ssh</code></td>
+</tr>
+<tr>
+<td>Porta TCP <code>22</code> não aparece em <code>sudo ss -tlnp</code></td>
+<td>Inspecionar <code>systemctl status ssh</code> e <code>journalctl -xeu ssh --no-pager</code> para confirmar se o daemon <code>sshd</code> iniciou corretamente</td>
+</tr>
+<tr>
+<td>Tudo ativo no servidor, mas o cliente não conecta</td>
+<td>Ajustar o redirecionamento NAT no VirtualBox (<code>127.0.0.1:2222</code> → <code>22</code>) e testar novamente com <code>ssh -p 2222 lab_user@127.0.0.1</code></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Aprendizado</strong></p>
 <p>O funcionamento do acesso remoto depende tanto da configuração do serviço no servidor quanto da comunicação entre o cliente e o ambiente virtualizado.</p>
+<h3 id="103-falha-na-resolução-de-nomes-dns">10.3. Falha na resolução de nomes (DNS)<a class="headerlink" href="#103-falha-na-resolução-de-nomes-dns" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>A conectividade com um endereço IP externo funciona (<code>ping -c 4 8.8.8.8</code>), mas a comunicação por nome de domínio falha (<code>ping -c 4 google.com</code>).</p>
+<p><strong>Possíveis causas</strong></p>
+<ul>
+<li>Serviço resolvedor local (<code>systemd-resolved</code>) parado ou em falha.</li>
+<li>Interface de rede sem servidor DNS atribuído pelo ambiente NAT/DHCP.</li>
+<li>Arquivo <code>/etc/resolv.conf</code> inconsistente ou sem <code>nameserver</code> válido.</li>
+<li>Bloqueio de ICMP confundido com falha de DNS (quando o nome resolve, mas o <code>ping</code> não responde).</li>
+</ul>
+<p><strong>Procedimento de diagnóstico (referência complementar)</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>cat<span class="w"> </span>/etc/resolv.conf
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>resolvectl<span class="w"> </span>status
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>resolvectl<span class="w"> </span>query<span class="w"> </span>google.com
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>getent<span class="w"> </span>hosts<span class="w"> </span>google.com
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>systemctl<span class="w"> </span>status<span class="w"> </span>systemd-resolved
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>systemd-resolved<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span><span class="w"> </span>--no-pager
+</code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<ol>
+<li><strong>Se <code>systemd-resolved</code> estiver parado ou em falha:</strong> ler os logs com <code>journalctl -u systemd-resolved -n 15 --no-pager</code>, corrigir eventual inconsistência apontada e restabelecer o serviço com <code>sudo systemctl restart systemd-resolved</code> (garantindo <code>sudo systemctl enable systemd-resolved</code>).</li>
+<li><strong>Se <code>resolvectl status</code> não listar servidores DNS para a interface (<code>enp0s3</code>):</strong> verificar a conectividade e a configuração NAT/rede do VirtualBox e do computador host; consultar em modo leitura os arquivos de rede em <code>/etc/netplan/</code> (<code>ls -l /etc/netplan/</code> e <code>cat</code>) antes de qualquer alteração autorizada.</li>
+<li><strong>Se <code>resolvectl query google.com</code> e <code>getent hosts google.com</code> retornarem endereços IP mesmo com falha no <code>ping</code>:</strong> o DNS está operacional e a ausência de resposta no <code>ping</code> decorre de filtragem ICMP, não de falha de DNS.</li>
+</ol>
+<p><strong>Validação pós-tratativa</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>resolvectl<span class="w"> </span>status
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>resolvectl<span class="w"> </span>query<span class="w"> </span>google.com
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>getent<span class="w"> </span>hosts<span class="w"> </span>google.com
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>google.com
+</code></pre></div>
+<p><strong>Aprendizado</strong></p>
+<p>Detectar falha de DNS pelo <code>ping</code> é apenas o ponto de partida. A resolução prática exige verificar <code>/etc/resolv.conf</code>, os servidores DNS ativos por interface (<code>resolvectl status</code>), o estado do serviço <code>systemd-resolved</code> e confirmar a tradução de nomes por comandos dedicados (<code>resolvectl query</code> / <code>getent hosts</code>).</p>
 <h2 id="11-critérios-de-validação-técnica">11. Critérios de validação técnica<a class="headerlink" href="#11-critérios-de-validação-técnica" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2432,7 +2593,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../chamado-001/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 001 - Identificação do servidor">
+          <a href="../chamado-001/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 001 — Identificação e diagnóstico de servidor Linux">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2442,20 +2603,20 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Chamado 001 - Identificação do servidor
+                Chamado 001 — Identificação e diagnóstico de servidor Linux
               </div>
             </div>
           </a>
         
         
           
-          <a href="../chamado-003/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Chamado 003 - Usuários e grupos">
+          <a href="../chamado-003/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Chamado 003 — Provisionamento de usuários e grupos">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Chamado 003 - Usuários e grupos
+                Chamado 003 — Provisionamento de usuários e grupos
               </div>
             </div>
             <div class="md-footer__button md-icon">

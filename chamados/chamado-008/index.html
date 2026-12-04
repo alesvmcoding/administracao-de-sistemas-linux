@@ -18,7 +18,7 @@
         <link rel="prev" href="../chamado-007/">
       
       
-        <link rel="next" href="../../comandos/catalogo-de-comandos/">
+        <link rel="next" href="../chamado-009/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>Chamado 008 - Análise de incidentes - Administração de Sistemas Linux</title>
+        <title>Chamado 008 — Falhas recorrentes em servidor de aplicação - Administração de Sistemas Linux</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Chamado 008 - Análise de incidentes
+              Chamado 008 — Falhas recorrentes em servidor de aplicação
             
           </span>
         </div>
@@ -404,6 +404,8 @@
       
         
       
+        
+      
     
     
     
@@ -463,7 +465,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 01 - Fundamentos Linux
+    Aula 01 — Fundamentos Linux
   
 
     
@@ -491,7 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Aula 02 - Usuários, grupos e permissões
+    Aula 02 — Usuários, grupos e permissões
   
 
     
@@ -519,7 +521,35 @@
   <span class="md-ellipsis">
     
   
-    Aula 03 - Arquivos e diretórios
+    Aula 03 — Arquivos e diretórios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-04-processos-servicos-pacotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 04 — Processos, serviços e pacotes
   
 
     
@@ -547,7 +577,7 @@
   <span class="md-ellipsis">
     
   
-    Planejamento das próximas aulas
+    Planejamento das aulas 03 a 05
   
 
     
@@ -581,6 +611,8 @@
       
         
           
+        
+      
         
       
         
@@ -670,7 +702,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 001 - Identificação do servidor
+    Chamado 001 — Identificação e diagnóstico de servidor Linux
   
 
     
@@ -698,7 +730,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 002 - Conectividade e SSH
+    Chamado 002 — Diagnóstico de conectividade e SSH
   
 
     
@@ -726,7 +758,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 003 - Usuários e grupos
+    Chamado 003 — Provisionamento de usuários e grupos
   
 
     
@@ -754,7 +786,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 004 - Proprietários e permissões
+    Chamado 004 — Configuração de proprietários e permissões
   
 
     
@@ -782,7 +814,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 005 - Revogação de acessos
+    Chamado 005 — Revogação de acessos de usuário
   
 
     
@@ -810,7 +842,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 006 - Provisionamento e revogação
+    Chamado 006 — Provisionamento de ambiente de suporte
   
 
     
@@ -838,7 +870,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 007 - Investigação de permissões
+    Chamado 007 — Validação de permissões e revogação de acessos
   
 
     
@@ -875,7 +907,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 008 - Análise de incidentes
+    Chamado 008 — Falhas recorrentes em servidor de aplicação
   
 
     
@@ -893,7 +925,7 @@
   <span class="md-ellipsis">
     
   
-    Chamado 008 - Análise de incidentes
+    Chamado 008 — Falhas recorrentes em servidor de aplicação
   
 
     
@@ -919,10 +951,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-identificação-do-chamado" class="md-nav__link">
+  <a href="#1-identificação" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Identificação do chamado
+        1. Identificação
       
     </span>
   </a>
@@ -930,10 +962,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-descrição-do-incidente" class="md-nav__link">
+  <a href="#2-vínculo-com-a-aula" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Descrição do incidente
+        2. Vínculo com a aula
       
     </span>
   </a>
@@ -941,10 +973,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-objetivos-técnicos" class="md-nav__link">
+  <a href="#3-cenário" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Objetivos técnicos
+        3. Cenário
       
     </span>
   </a>
@@ -952,10 +984,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-fluxo-de-atendimento" class="md-nav__link">
+  <a href="#4-requisitos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Fluxo de atendimento
+        4. Requisitos
       
     </span>
   </a>
@@ -963,22 +995,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-etapa-01--identificação-e-coleta-de-evidências" class="md-nav__link">
+  <a href="#5-procedimento-técnico-de-referência" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Etapa 01 — Identificação e coleta de evidências
+        5. Procedimento técnico de referência
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5. Etapa 01 — Identificação e coleta de evidências">
+    <nav class="md-nav" aria-label="5. Procedimento técnico de referência">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#51-identificação-do-ambiente" class="md-nav__link">
+  <a href="#51-etapa-01--identificação-e-coleta-de-evidências" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.1. Identificação do ambiente
+        5.1. Etapa 01 — Identificação e coleta de evidências
       
     </span>
   </a>
@@ -986,10 +1018,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#52-localização-do-arquivo-de-log" class="md-nav__link">
+  <a href="#52-etapa-02--inspeção-e-classificação-dos-eventos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2. Localização do arquivo de log
+        5.2. Etapa 02 — Inspeção e classificação dos eventos
       
     </span>
   </a>
@@ -997,10 +1029,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#53-preparação-do-diretório-do-chamado" class="md-nav__link">
+  <a href="#53-etapa-03--análise-dos-eventos-e-diagnóstico-preliminar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.3. Preparação do diretório do chamado
+        5.3. Etapa 03 — Análise dos eventos e diagnóstico preliminar
       
     </span>
   </a>
@@ -1008,10 +1040,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#54-preservação-da-evidência" class="md-nav__link">
+  <a href="#54-finalidade-dos-comandos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.4. Preservação da evidência
+        5.4. Finalidade dos comandos
       
     </span>
   </a>
@@ -1019,10 +1051,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#55-validação-da-estrutura" class="md-nav__link">
+  <a href="#55-fluxo-do-atendimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.5. Validação da estrutura
+        5.5. Fluxo do atendimento
       
     </span>
   </a>
@@ -1035,22 +1067,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-etapa-02--classificação-dos-eventos" class="md-nav__link">
+  <a href="#6-validação" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Etapa 02 — Classificação dos eventos
+        6. Validação
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="6. Etapa 02 — Classificação dos eventos">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-informações-recuperadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Informações recuperadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#61-conteúdo-da-evidência" class="md-nav__link">
+  <a href="#81-relatórios-gerados-no-diretório-incorreto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.1. Conteúdo da evidência
+        8.1. Relatórios gerados no diretório incorreto
       
     </span>
   </a>
@@ -1058,10 +1112,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#62-verificação-da-quantidade-de-registros" class="md-nav__link">
+  <a href="#82-expressão-regular-interpretada-pelo-shell-grep--e-errorwarning" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2. Verificação da quantidade de registros
+        8.2. Expressão regular interpretada pelo shell (grep -E {ERROR|WARNING})
       
     </span>
   </a>
@@ -1069,10 +1123,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#63-inspeção-inicial-do-conteúdo" class="md-nav__link">
+  <a href="#83-redirecionamento-para-diretório-is-a-directory-e-relatório-vazio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.3. Inspeção inicial do conteúdo
+        8.3. Redirecionamento para diretório (Is a directory) e relatório vazio
       
     </span>
   </a>
@@ -1080,93 +1134,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#64-geração-dos-relatórios" class="md-nav__link">
+  <a href="#84-parâmetro-incorreto-na-contagem-de-linhas-wc--n-e-consulta-de-ajuda-ls---help" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.4. Geração dos relatórios
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6.4. Geração dos relatórios">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#relatório-de-erros" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Relatório de erros
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#relatório-de-alertas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Relatório de alertas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#relatório-de-eventos-informativos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Relatório de eventos informativos
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#65-organização-dos-relatórios" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6.5. Organização dos relatórios
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#66-consolidação-dos-eventos-críticos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6.6. Consolidação dos eventos críticos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#67-validação-dos-relatórios" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6.7. Validação dos relatórios
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#68-estrutura-final-de-referência" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6.8. Estrutura final de referência
+        8.4. Parâmetro incorreto na contagem de linhas (wc -n) e consulta de ajuda (ls --help)
       
     </span>
   </a>
@@ -1179,22 +1150,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-etapa-03--validação-da-integridade" class="md-nav__link">
+  <a href="#9-critérios-de-validação-técnica" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Etapa 03 — Validação da integridade
+        9. Critérios de validação técnica
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="7. Etapa 03 — Validação da integridade">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-conhecimentos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Conhecimentos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aprendizados-técnicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aprendizados técnicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Aprendizados técnicos">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#71-objetivo" class="md-nav__link">
+  <a href="#111-evolução-do-conhecimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.1. Objetivo
+        11.1. Evolução do conhecimento
       
     </span>
   </a>
@@ -1202,10 +1195,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#72-comparação-dos-arquivos" class="md-nav__link">
+  <a href="#112-aplicação-em-ambientes-corporativos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.2. Comparação dos arquivos
+        11.2. Aplicação em ambientes corporativos
       
     </span>
   </a>
@@ -1213,21 +1206,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#73-validação-do-código-de-saída" class="md-nav__link">
+  <a href="#113-boas-práticas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.3. Validação do código de saída
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#74-interpretação" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.4. Interpretação
+        11.3. Boas práticas
       
     </span>
   </a>
@@ -1240,370 +1222,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-etapa-04--análise-dos-eventos" class="md-nav__link">
+  <a href="#12-observação-documental" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Etapa 04 — Análise dos eventos
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. Etapa 04 — Análise dos eventos">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#81-distribuição-dos-registros" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.1. Distribuição dos registros
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#82-linha-do-tempo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.2. Linha do tempo
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#83-linha-do-tempo-dos-eventos-críticos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.3. Linha do tempo dos eventos críticos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#84-falhas-identificadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.4. Falhas identificadas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#85-alertas-identificados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.5. Alertas identificados
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-diagnóstico-preliminar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Diagnóstico preliminar
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Diagnóstico preliminar">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#91-correlação-entre-armazenamento-e-backup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.1. Correlação entre armazenamento e backup
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#92-matriz-de-investigação" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.2. Matriz de investigação
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#93-resultado-do-diagnóstico" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.3. Resultado do diagnóstico
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-próximas-ações-recomendadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Próximas ações recomendadas
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. Próximas ações recomendadas">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#101-verificação-de-memória" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.1. Verificação de memória
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#102-verificação-de-armazenamento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.2. Verificação de armazenamento
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#103-investigação-do-backup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.3. Investigação do backup
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#104-investigação-do-banco-de-dados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.4. Investigação do banco de dados
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#105-investigação-da-autenticação" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.5. Investigação da autenticação
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-registro-técnico-do-atendimento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. Registro técnico do atendimento
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="11. Registro técnico do atendimento">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#descrição-do-incidente" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Descrição do incidente
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#atividades-realizadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Atividades realizadas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#evidências-encontradas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Evidências encontradas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#diagnóstico-preliminar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Diagnóstico preliminar
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#próximas-ações-recomendadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Próximas ações recomendadas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#status-do-incidente" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Status do incidente
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-troubleshooting-durante-o-atendimento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. Troubleshooting durante o atendimento
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="12. Troubleshooting durante o atendimento">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#121-relatórios-gerados-no-diretório-incorreto" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.1. Relatórios gerados no diretório incorreto
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#122-expressão-regular-incorreta" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.2. Expressão regular incorreta
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#123-redirecionamento-para-diretório" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.3. Redirecionamento para diretório
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#124-relatório-vazio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.4. Relatório vazio
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#125-parâmetro-incorreto-na-contagem-de-linhas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.5. Parâmetro incorreto na contagem de linhas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#126-listagem-recursiva" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.6. Listagem recursiva
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-comandos-utilizados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Comandos utilizados
+        12. Observação documental
       
     </span>
   </a>
@@ -1611,54 +1233,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-boas-práticas-aplicadas" class="md-nav__link">
+  <a href="#13-navegação" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14. Boas práticas aplicadas
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-considerações-sobre-as-evidências" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. Considerações sobre as evidências
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#16-resultado-do-atendimento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16. Resultado do atendimento
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#17-vínculo-com-a-aula" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        17. Vínculo com a aula
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#navegação" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Navegação
+        13. Navegação
       
     </span>
   </a>
@@ -1669,6 +1247,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-009/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1812,10 +1418,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-identificação-do-chamado" class="md-nav__link">
+  <a href="#1-identificação" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Identificação do chamado
+        1. Identificação
       
     </span>
   </a>
@@ -1823,10 +1429,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-descrição-do-incidente" class="md-nav__link">
+  <a href="#2-vínculo-com-a-aula" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Descrição do incidente
+        2. Vínculo com a aula
       
     </span>
   </a>
@@ -1834,10 +1440,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-objetivos-técnicos" class="md-nav__link">
+  <a href="#3-cenário" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Objetivos técnicos
+        3. Cenário
       
     </span>
   </a>
@@ -1845,10 +1451,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-fluxo-de-atendimento" class="md-nav__link">
+  <a href="#4-requisitos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Fluxo de atendimento
+        4. Requisitos
       
     </span>
   </a>
@@ -1856,22 +1462,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-etapa-01--identificação-e-coleta-de-evidências" class="md-nav__link">
+  <a href="#5-procedimento-técnico-de-referência" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Etapa 01 — Identificação e coleta de evidências
+        5. Procedimento técnico de referência
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5. Etapa 01 — Identificação e coleta de evidências">
+    <nav class="md-nav" aria-label="5. Procedimento técnico de referência">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#51-identificação-do-ambiente" class="md-nav__link">
+  <a href="#51-etapa-01--identificação-e-coleta-de-evidências" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.1. Identificação do ambiente
+        5.1. Etapa 01 — Identificação e coleta de evidências
       
     </span>
   </a>
@@ -1879,10 +1485,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#52-localização-do-arquivo-de-log" class="md-nav__link">
+  <a href="#52-etapa-02--inspeção-e-classificação-dos-eventos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2. Localização do arquivo de log
+        5.2. Etapa 02 — Inspeção e classificação dos eventos
       
     </span>
   </a>
@@ -1890,10 +1496,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#53-preparação-do-diretório-do-chamado" class="md-nav__link">
+  <a href="#53-etapa-03--análise-dos-eventos-e-diagnóstico-preliminar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.3. Preparação do diretório do chamado
+        5.3. Etapa 03 — Análise dos eventos e diagnóstico preliminar
       
     </span>
   </a>
@@ -1901,10 +1507,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#54-preservação-da-evidência" class="md-nav__link">
+  <a href="#54-finalidade-dos-comandos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.4. Preservação da evidência
+        5.4. Finalidade dos comandos
       
     </span>
   </a>
@@ -1912,10 +1518,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#55-validação-da-estrutura" class="md-nav__link">
+  <a href="#55-fluxo-do-atendimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.5. Validação da estrutura
+        5.5. Fluxo do atendimento
       
     </span>
   </a>
@@ -1928,22 +1534,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-etapa-02--classificação-dos-eventos" class="md-nav__link">
+  <a href="#6-validação" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Etapa 02 — Classificação dos eventos
+        6. Validação
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="6. Etapa 02 — Classificação dos eventos">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-informações-recuperadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Informações recuperadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#61-conteúdo-da-evidência" class="md-nav__link">
+  <a href="#81-relatórios-gerados-no-diretório-incorreto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.1. Conteúdo da evidência
+        8.1. Relatórios gerados no diretório incorreto
       
     </span>
   </a>
@@ -1951,10 +1579,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#62-verificação-da-quantidade-de-registros" class="md-nav__link">
+  <a href="#82-expressão-regular-interpretada-pelo-shell-grep--e-errorwarning" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2. Verificação da quantidade de registros
+        8.2. Expressão regular interpretada pelo shell (grep -E {ERROR|WARNING})
       
     </span>
   </a>
@@ -1962,10 +1590,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#63-inspeção-inicial-do-conteúdo" class="md-nav__link">
+  <a href="#83-redirecionamento-para-diretório-is-a-directory-e-relatório-vazio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.3. Inspeção inicial do conteúdo
+        8.3. Redirecionamento para diretório (Is a directory) e relatório vazio
       
     </span>
   </a>
@@ -1973,93 +1601,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#64-geração-dos-relatórios" class="md-nav__link">
+  <a href="#84-parâmetro-incorreto-na-contagem-de-linhas-wc--n-e-consulta-de-ajuda-ls---help" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.4. Geração dos relatórios
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6.4. Geração dos relatórios">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#relatório-de-erros" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Relatório de erros
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#relatório-de-alertas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Relatório de alertas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#relatório-de-eventos-informativos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Relatório de eventos informativos
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#65-organização-dos-relatórios" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6.5. Organização dos relatórios
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#66-consolidação-dos-eventos-críticos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6.6. Consolidação dos eventos críticos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#67-validação-dos-relatórios" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6.7. Validação dos relatórios
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#68-estrutura-final-de-referência" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6.8. Estrutura final de referência
+        8.4. Parâmetro incorreto na contagem de linhas (wc -n) e consulta de ajuda (ls --help)
       
     </span>
   </a>
@@ -2072,22 +1617,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-etapa-03--validação-da-integridade" class="md-nav__link">
+  <a href="#9-critérios-de-validação-técnica" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Etapa 03 — Validação da integridade
+        9. Critérios de validação técnica
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="7. Etapa 03 — Validação da integridade">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-conhecimentos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Conhecimentos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aprendizados-técnicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aprendizados técnicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Aprendizados técnicos">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#71-objetivo" class="md-nav__link">
+  <a href="#111-evolução-do-conhecimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.1. Objetivo
+        11.1. Evolução do conhecimento
       
     </span>
   </a>
@@ -2095,10 +1662,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#72-comparação-dos-arquivos" class="md-nav__link">
+  <a href="#112-aplicação-em-ambientes-corporativos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.2. Comparação dos arquivos
+        11.2. Aplicação em ambientes corporativos
       
     </span>
   </a>
@@ -2106,21 +1673,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#73-validação-do-código-de-saída" class="md-nav__link">
+  <a href="#113-boas-práticas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.3. Validação do código de saída
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#74-interpretação" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.4. Interpretação
+        11.3. Boas práticas
       
     </span>
   </a>
@@ -2133,370 +1689,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-etapa-04--análise-dos-eventos" class="md-nav__link">
+  <a href="#12-observação-documental" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Etapa 04 — Análise dos eventos
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. Etapa 04 — Análise dos eventos">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#81-distribuição-dos-registros" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.1. Distribuição dos registros
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#82-linha-do-tempo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.2. Linha do tempo
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#83-linha-do-tempo-dos-eventos-críticos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.3. Linha do tempo dos eventos críticos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#84-falhas-identificadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.4. Falhas identificadas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#85-alertas-identificados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.5. Alertas identificados
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-diagnóstico-preliminar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Diagnóstico preliminar
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Diagnóstico preliminar">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#91-correlação-entre-armazenamento-e-backup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.1. Correlação entre armazenamento e backup
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#92-matriz-de-investigação" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.2. Matriz de investigação
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#93-resultado-do-diagnóstico" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.3. Resultado do diagnóstico
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-próximas-ações-recomendadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Próximas ações recomendadas
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. Próximas ações recomendadas">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#101-verificação-de-memória" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.1. Verificação de memória
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#102-verificação-de-armazenamento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.2. Verificação de armazenamento
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#103-investigação-do-backup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.3. Investigação do backup
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#104-investigação-do-banco-de-dados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.4. Investigação do banco de dados
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#105-investigação-da-autenticação" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10.5. Investigação da autenticação
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-registro-técnico-do-atendimento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. Registro técnico do atendimento
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="11. Registro técnico do atendimento">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#descrição-do-incidente" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Descrição do incidente
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#atividades-realizadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Atividades realizadas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#evidências-encontradas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Evidências encontradas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#diagnóstico-preliminar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Diagnóstico preliminar
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#próximas-ações-recomendadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Próximas ações recomendadas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#status-do-incidente" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Status do incidente
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-troubleshooting-durante-o-atendimento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. Troubleshooting durante o atendimento
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="12. Troubleshooting durante o atendimento">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#121-relatórios-gerados-no-diretório-incorreto" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.1. Relatórios gerados no diretório incorreto
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#122-expressão-regular-incorreta" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.2. Expressão regular incorreta
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#123-redirecionamento-para-diretório" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.3. Redirecionamento para diretório
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#124-relatório-vazio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.4. Relatório vazio
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#125-parâmetro-incorreto-na-contagem-de-linhas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.5. Parâmetro incorreto na contagem de linhas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#126-listagem-recursiva" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12.6. Listagem recursiva
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-comandos-utilizados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Comandos utilizados
+        12. Observação documental
       
     </span>
   </a>
@@ -2504,54 +1700,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-boas-práticas-aplicadas" class="md-nav__link">
+  <a href="#13-navegação" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14. Boas práticas aplicadas
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-considerações-sobre-as-evidências" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. Considerações sobre as evidências
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#16-resultado-do-atendimento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16. Resultado do atendimento
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#17-vínculo-com-a-aula" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        17. Vínculo com a aula
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#navegação" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Navegação
+        13. Navegação
       
     </span>
   </a>
@@ -2627,349 +1779,94 @@
 
 
 <h1 id="chamado-008--falhas-recorrentes-em-servidor-de-aplicação">Chamado 008 — Falhas recorrentes em servidor de aplicação<a class="headerlink" href="#chamado-008--falhas-recorrentes-em-servidor-de-aplicação" title="Permanent link">&para;</a></h1>
-<h2 id="1-identificação-do-chamado">1. Identificação do chamado<a class="headerlink" href="#1-identificação-do-chamado" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Informação</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Chamado</td>
-<td>008</td>
-</tr>
-<tr>
-<td>Classificação</td>
-<td>Incidente</td>
-</tr>
-<tr>
-<td>Prioridade</td>
-<td>P2 — Alta</td>
-</tr>
-<tr>
-<td>Solicitante</td>
-<td>Equipe de Operações</td>
-</tr>
-<tr>
-<td>Responsável</td>
-<td>Analista de Suporte Técnico</td>
-</tr>
-<tr>
-<td>Servidor</td>
-<td>LAB-LINUX-01</td>
-</tr>
-<tr>
-<td>Sistema operacional</td>
-<td>Ubuntu Server</td>
-</tr>
-<tr>
-<td>Ambiente</td>
-<td>Laboratório</td>
-</tr>
-<tr>
-<td>Status</td>
-<td>Em investigação</td>
-</tr>
-</tbody>
-</table>
-<h2 id="2-descrição-do-incidente">2. Descrição do incidente<a class="headerlink" href="#2-descrição-do-incidente" title="Permanent link">&para;</a></h2>
-<p>A equipe de Operações solicitou uma investigação sobre falhas recorrentes registradas em um servidor de aplicação.</p>
-<p>Entre 08h00 e 08h45, foram registrados eventos relacionados à conexão com banco de dados, autenticação e execução de backup, além de alertas de utilização elevada de memória e espaço reduzido em disco.</p>
-<p>O atendimento teve como objetivo localizar os registros, preservar as evidências, classificar os eventos e elaborar um diagnóstico preliminar.</p>
+<h2 id="1-identificação">1. Identificação<a class="headerlink" href="#1-identificação" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Servidor: <code>LAB-LINUX-01</code> (Ubuntu Server — ambiente de laboratório).</li>
+<li>Categoria: Administração Linux — Arquivos, logs e investigação de incidentes.</li>
+<li>Tipo: Incidente simulado (Prioridade <code>P2 — Alta</code>, Solicitante: Equipe de Operações).</li>
+<li>Status do incidente: Em investigação.</li>
+<li>Status documental: Parcialmente recuperado.</li>
+</ul>
+<h2 id="2-vínculo-com-a-aula">2. Vínculo com a aula<a class="headerlink" href="#2-vínculo-com-a-aula" title="Permanent link">&para;</a></h2>
+<p><a href="../../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></p>
+<p><strong>Módulos relacionados:</strong></p>
+<ul>
+<li>Módulo 01 — Navegação e manipulação de arquivos.</li>
+<li>Módulo 02 — Pesquisa de arquivos.</li>
+<li>Módulo 03 — Visualização e manipulação de conteúdo.</li>
+</ul>
+<h2 id="3-cenário">3. Cenário<a class="headerlink" href="#3-cenário" title="Permanent link">&para;</a></h2>
+<p>A Equipe de Operações solicitou uma investigação sobre falhas recorrentes registradas em um servidor de aplicação (<code>LAB-LINUX-01</code>). Entre 08h00 e 08h45, foram registrados eventos relacionados à conexão com banco de dados, autenticação e execução de backup, além de alertas de utilização elevada de memória e espaço reduzido em disco.</p>
+<p>O atendimento teve como objetivo localizar os registros, preservar uma cópia íntegra da evidência, classificar os eventos em relatórios padronizados, elaborar um diagnóstico preliminar separando fatos de hipóteses e documentar as próximas ações recomendadas sem encerrar o incidente sem comprovação da normalização.</p>
 <div class="admonition info">
 <p class="admonition-title">Cenário simulado</p>
-<p>Este chamado representa uma situação simulada de suporte técnico em ambiente de laboratório.</p>
-<p>Os eventos foram produzidos para desenvolver competências relacionadas à administração Linux, análise de logs, organização de evidências e investigação de incidentes.</p>
+<p>Este chamado representa uma situação simulada de suporte técnico em ambiente de laboratório para desenvolver competências em análise de logs, organização de evidências e investigação estruturada de incidentes.</p>
 </div>
-<h2 id="3-objetivos-técnicos">3. Objetivos técnicos<a class="headerlink" href="#3-objetivos-técnicos" title="Permanent link">&para;</a></h2>
+<h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Identificar o servidor e o ambiente de trabalho.</li>
-<li>Localizar arquivos de log.</li>
-<li>Preservar uma cópia da evidência.</li>
-<li>Organizar arquivos e diretórios.</li>
-<li>Classificar os eventos registrados.</li>
-<li>Gerar relatórios individuais e consolidados.</li>
-<li>Validar a integridade do conteúdo.</li>
-<li>Identificar possíveis relações entre eventos.</li>
-<li>Elaborar um diagnóstico preliminar.</li>
-<li>Documentar as próximas ações recomendadas.</li>
+<li>Identificar o servidor e o usuário conectados (<code>hostname</code>, <code>whoami</code>).</li>
+<li>Localizar arquivos de log em <code>~/lab_arquivos</code> com <code>find</code>.</li>
+<li>Criar estrutura separada para evidências e relatórios (<code>evidencias/</code> e <code>relatorios/</code>).</li>
+<li>Preservar cópia do log original (<code>sistema-original.log</code>) sem alterar a origem.</li>
+<li>Classificar todos os eventos (<code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>) e gerar relatório consolidado de eventos críticos preservando a ordem cronológica.</li>
+<li>Validar a quantidade de registros (<code>wc -l</code>) e a igualdade de conteúdo da evidência (<code>diff</code> e <code>echo $?</code>).</li>
+<li>Elaborar linha do tempo, diagnóstico preliminar e recomendações técnicas para continuidade da investigação.</li>
 </ul>
-<h2 id="4-fluxo-de-atendimento">4. Fluxo de atendimento<a class="headerlink" href="#4-fluxo-de-atendimento" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart TD
-    A[Recebimento do incidente] --&gt; B[Identificação do ambiente]
-    B --&gt; C[Localização dos logs]
-    C --&gt; D[Coleta de evidências]
-    D --&gt; E[Classificação dos eventos]
-    E --&gt; F[Geração de relatórios]
-    F --&gt; G[Validação dos resultados]
-    G --&gt; H[Comparação de arquivos]
-    H --&gt; I[Análise dos eventos]
-    I --&gt; J[Diagnóstico preliminar]
-    J --&gt; K{Causa raiz confirmada?}
-    K --&gt;|Não| L[Recomendar investigação adicional]
-    K --&gt;|Sim| M[Planejar tratativa]
-    L --&gt; N[Registrar atendimento]
-    M --&gt; N</code></pre>
-<hr />
-<h2 id="5-etapa-01--identificação-e-coleta-de-evidências">5. Etapa 01 — Identificação e coleta de evidências<a class="headerlink" href="#5-etapa-01--identificação-e-coleta-de-evidências" title="Permanent link">&para;</a></h2>
-<h3 id="51-identificação-do-ambiente">5.1. Identificação do ambiente<a class="headerlink" href="#51-identificação-do-ambiente" title="Permanent link">&para;</a></h3>
-<p>Comandos utilizados:</p>
+<h2 id="5-procedimento-técnico-de-referência">5. Procedimento técnico de referência<a class="headerlink" href="#5-procedimento-técnico-de-referência" title="Permanent link">&para;</a></h2>
+<h3 id="51-etapa-01--identificação-e-coleta-de-evidências">5.1. Etapa 01 — Identificação e coleta de evidências<a class="headerlink" href="#51-etapa-01--identificação-e-coleta-de-evidências" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hostname
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>whoami
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.log"</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>chamado-008/evidencias<span class="w"> </span>chamado-008/relatorios
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos/chamado-008
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>cp<span class="w"> </span>-p<span class="w"> </span>../logs/sistema.log<span class="w"> </span>evidencias/
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>mv<span class="w"> </span>evidencias/sistema.log<span class="w"> </span>evidencias/sistema-original.log
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos/chamado-008
 </code></pre></div>
-<p>Resultados:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>LAB-LINUX-01
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>lab_user
+<p>Estrutura de organização definida para o atendimento:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>chamado-008/
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── evidencias/
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│   └── sistema-original.log
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>└── relatorios/
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    ├── alertas.txt
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    ├── erros.txt
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    ├── eventos-criticos.txt
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    └── informativos.txt
 </code></pre></div>
-<p>O ambiente identificado corresponde ao servidor virtual utilizado nas atividades práticas.</p>
-<h3 id="52-localização-do-arquivo-de-log">5.2. Localização do arquivo de log<a class="headerlink" href="#52-localização-do-arquivo-de-log" title="Permanent link">&para;</a></h3>
-<p>A pesquisa foi realizada a partir do diretório de trabalho do laboratório.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.log"</span>
-</code></pre></div>
-<p>Resultado obtido:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./logs/sistema.log
-</code></pre></div>
-<p>O arquivo sistema.log foi identificado como a fonte dos registros utilizados na investigação.</p>
-<h3 id="53-preparação-do-diretório-do-chamado">5.3. Preparação do diretório do chamado<a class="headerlink" href="#53-preparação-do-diretório-do-chamado" title="Permanent link">&para;</a></h3>
-<p>Foi criada uma estrutura específica para separar as evidências dos relatórios produzidos.</p>
-<p>Procedimento consolidado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>chamado-008/evidencias<span class="w"> </span>chamado-008/relatorios
-</code></pre></div>
-<p>Estrutura:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>chamado-008/
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>├── evidencias/
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>└── relatorios/
-</code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Diretório</th>
-<th>Finalidade</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>evidencias</td>
-<td>Armazenar a cópia do log utilizado na investigação</td>
-</tr>
-<tr>
-<td>relatorios</td>
-<td>Armazenar os resultados das análises</td>
-</tr>
-</tbody>
-</table>
-<h3 id="54-preservação-da-evidência">5.4. Preservação da evidência<a class="headerlink" href="#54-preservação-da-evidência" title="Permanent link">&para;</a></h3>
-<p>A partir do diretório do chamado, foi realizada a cópia do arquivo de log.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos/chamado-008
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>cp<span class="w"> </span>-p<span class="w"> </span>../logs/sistema.log<span class="w"> </span>evidencias/
-</code></pre></div>
-<p>Posteriormente, o arquivo foi renomeado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>mv<span class="w"> </span>evidencias/sistema.log<span class="w"> </span>evidencias/sistema-original.log
-</code></pre></div>
-<p>A opção -p solicita a preservação de atributos como permissões, propriedade e timestamps, quando permitido.</p>
 <div class="admonition note">
 <p class="admonition-title">Preservação de evidências</p>
-<p>O arquivo de origem foi mantido separado dos relatórios.</p>
-<p>A análise foi realizada sobre uma cópia do log, evitando alterações desnecessárias na fonte dos registros.</p>
+<p>A opção <code>-p</code> do <code>cp</code> solicita a preservação de permissões, propriedade e timestamps, quando permitido. Toda a análise foi realizada sobre a cópia em <code>evidencias/</code>, mantendo o arquivo original intacto.</p>
 </div>
-<h3 id="55-validação-da-estrutura">5.5. Validação da estrutura<a class="headerlink" href="#55-validação-da-estrutura" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos/chamado-008
+<h3 id="52-etapa-02--inspeção-e-classificação-dos-eventos">5.2. Etapa 02 — Inspeção e classificação dos eventos<a class="headerlink" href="#52-etapa-02--inspeção-e-classificação-dos-eventos" title="Permanent link">&para;</a></h3>
+<p>Conteúdo do log simulado analisado (<code>evidencias/sistema-original.log</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>08:00 INFO Servidor iniciado
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>08:05 INFO Servico SSH iniciado
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>08:10 WARNING Uso de memoria elevado
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>08:15 ERROR Falha na conexao com banco de dados
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>08:20 INFO Usuario autenticado
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>08:25 ERROR Falha na autenticacao
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>08:30 WARNING Espaco em disco reduzido
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>08:35 INFO Backup iniciado
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>08:40 ERROR Falha na execucao do backup
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>08:45 INFO Servidor operacional
 </code></pre></div>
-<p>Estrutura inicial:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>chamado-008/
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>├── evidencias/
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>│   └── sistema-original.log
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>└── relatorios/
-</code></pre></div>
-<hr />
-<h2 id="6-etapa-02--classificação-dos-eventos">6. Etapa 02 — Classificação dos eventos<a class="headerlink" href="#6-etapa-02--classificação-dos-eventos" title="Permanent link">&para;</a></h2>
-<h3 id="61-conteúdo-da-evidência">6.1. Conteúdo da evidência<a class="headerlink" href="#61-conteúdo-da-evidência" title="Permanent link">&para;</a></h3>
-<p>O arquivo de log simulado utilizado no atendimento contém os seguintes registros:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>08:00 INFO Servidor iniciado
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>08:05 INFO Servico SSH iniciado
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>08:10 WARNING Uso de memoria elevado
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>08:15 ERROR Falha na conexao com banco de dados
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>08:20 INFO Usuario autenticado
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>08:25 ERROR Falha na autenticacao
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>08:30 WARNING Espaco em disco reduzido
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>08:35 INFO Backup iniciado
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>08:40 ERROR Falha na execucao do backup
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>08:45 INFO Servidor operacional
-</code></pre></div>
-<h3 id="62-verificação-da-quantidade-de-registros">6.2. Verificação da quantidade de registros<a class="headerlink" href="#62-verificação-da-quantidade-de-registros" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos/chamado-008
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>wc<span class="w"> </span>-l<span class="w"> </span>evidencias/sistema-original.log
-</code></pre></div>
-<p>Quantidade identificada:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>10
-</code></pre></div>
-<h3 id="63-inspeção-inicial-do-conteúdo">6.3. Inspeção inicial do conteúdo<a class="headerlink" href="#63-inspeção-inicial-do-conteúdo" title="Permanent link">&para;</a></h3>
-<p>Foram utilizados os comandos head e tail para consultar os registros iniciais e finais.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>head<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>evidencias/sistema-original.log
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>evidencias/sistema-original.log
-</code></pre></div>
-<p>Esses comandos permitem realizar uma inspeção inicial sem a necessidade de visualizar integralmente arquivos extensos.</p>
-<h3 id="64-geração-dos-relatórios">6.4. Geração dos relatórios<a class="headerlink" href="#64-geração-dos-relatórios" title="Permanent link">&para;</a></h3>
-<p>Os comandos abaixo representam o procedimento consolidado para geração dos relatórios nos diretórios apropriados.</p>
-<h4 id="relatório-de-erros">Relatório de erros<a class="headerlink" href="#relatório-de-erros" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/erros.txt
-</code></pre></div>
-<p>Conteúdo:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>08:15 ERROR Falha na conexao com banco de dados
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>08:25 ERROR Falha na autenticacao
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>08:40 ERROR Falha na execucao do backup
-</code></pre></div>
-<h4 id="relatório-de-alertas">Relatório de alertas<a class="headerlink" href="#relatório-de-alertas" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>grep<span class="w"> </span><span class="s2">"WARNING"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/alertas.txt
-</code></pre></div>
-<p>Conteúdo:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>08:10 WARNING Uso de memoria elevado
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>08:30 WARNING Espaco em disco reduzido
-</code></pre></div>
-<h4 id="relatório-de-eventos-informativos">Relatório de eventos informativos<a class="headerlink" href="#relatório-de-eventos-informativos" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>grep<span class="w"> </span><span class="s2">"INFO"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/informativos.txt
-</code></pre></div>
-<p>Conteúdo:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>08:00 INFO Servidor iniciado
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>08:05 INFO Servico SSH iniciado
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>08:20 INFO Usuario autenticado
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>08:35 INFO Backup iniciado
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>08:45 INFO Servidor operacional
-</code></pre></div>
-<h3 id="65-organização-dos-relatórios">6.5. Organização dos relatórios<a class="headerlink" href="#65-organização-dos-relatórios" title="Permanent link">&para;</a></h3>
-<p>Durante a execução inicial, os relatórios foram gerados no diretório de evidências.</p>
-<p>A organização foi ajustada mediante a movimentação dos três arquivos para o diretório destinado aos resultados da investigação.</p>
-<p>Comando executado a partir de evidencias:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>mv<span class="w"> </span>alertas.txt<span class="w"> </span>erros.txt<span class="w"> </span>informativos.txt<span class="w"> </span>../relatorios/
-</code></pre></div>
-<p>Validação:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ls
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>ls<span class="w"> </span>../relatorios/
-</code></pre></div>
-<p>O diretório de evidências passou a manter somente o log após a remoção dos arquivos de relatório incorretos.</p>
-<h3 id="66-consolidação-dos-eventos-críticos">6.6. Consolidação dos eventos críticos<a class="headerlink" href="#66-consolidação-dos-eventos-críticos" title="Permanent link">&para;</a></h3>
-<p>Para reunir os eventos ERROR e WARNING em um único relatório, foi utilizada uma expressão regular estendida.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log
-</code></pre></div>
-<p>Resultado obtido:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>08:10 WARNING Uso de memoria elevado
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>08:15 ERROR Falha na conexao com banco de dados
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>08:25 ERROR Falha na autenticacao
-<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>08:30 WARNING Espaco em disco reduzido
-<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>08:40 ERROR Falha na execucao do backup
-</code></pre></div>
-<p>Após validar a saída, o resultado foi redirecionado para o diretório de relatórios.</p>
-<p>Procedimento padronizado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>../relatorios/eventos-criticos.txt
+<p>Procedimento consolidado de contagem, inspeção inicial e geração dos relatórios:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos/chamado-008
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>wc<span class="w"> </span>-l<span class="w"> </span>evidencias/sistema-original.log
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>head<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>evidencias/sistema-original.log
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>evidencias/sistema-original.log
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/erros.txt
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>grep<span class="w"> </span><span class="s2">"WARNING"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/alertas.txt
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>grep<span class="w"> </span><span class="s2">"INFO"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/informativos.txt
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>evidencias/sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>relatorios/eventos-criticos.txt
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Preservação da ordem cronológica</p>
-<p>A utilização de uma única pesquisa com múltiplos padrões permite preservar a ordem dos registros no arquivo de origem.</p>
-<p>Pesquisas separadas, adicionadas sucessivamente ao mesmo arquivo, podem agrupar os eventos por classificação e alterar sua sequência original.</p>
+<p>Utilizar uma única pesquisa com múltiplos padrões (<code>grep -E "ERROR|WARNING"</code>) preserva a ordem original dos registros do arquivo de origem, evitando agrupamentos artificiais por tipo de evento.</p>
 </div>
-<h3 id="67-validação-dos-relatórios">6.7. Validação dos relatórios<a class="headerlink" href="#67-validação-dos-relatórios" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Relatório</th>
-<th style="text-align: right;">Registros identificados</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>informativos.txt</td>
-<td style="text-align: right;">5</td>
-</tr>
-<tr>
-<td>alertas.txt</td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr>
-<td>erros.txt</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr>
-<td>eventos-criticos.txt</td>
-<td style="text-align: right;">5</td>
-</tr>
-</tbody>
-</table>
-<p>O relatório consolidado reúne os dois alertas e os três erros.</p>
-<p>Portanto, os cinco eventos críticos não representam registros adicionais ao total de dez eventos do log original.</p>
-<h3 id="68-estrutura-final-de-referência">6.8. Estrutura final de referência<a class="headerlink" href="#68-estrutura-final-de-referência" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>chamado-008/
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>├── evidencias/
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>│   └── sistema-original.log
-<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>└── relatorios/
-<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>    ├── alertas.txt
-<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>    ├── erros.txt
-<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>    ├── eventos-criticos.txt
-<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>    └── informativos.txt
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Padronização da nomenclatura</p>
-<p>Na execução registrada, o relatório consolidado foi gerado com o nome eventos_criticos.txt.</p>
-<p>A nomenclatura definida para a documentação é eventos-criticos.txt.</p>
-<p>A renomeação foi orientada, mas sua execução não consta nas evidências disponíveis.</p>
-</div>
-<hr />
-<h2 id="7-etapa-03--validação-da-integridade">7. Etapa 03 — Validação da integridade<a class="headerlink" href="#7-etapa-03--validação-da-integridade" title="Permanent link">&para;</a></h2>
-<h3 id="71-objetivo">7.1. Objetivo<a class="headerlink" href="#71-objetivo" title="Permanent link">&para;</a></h3>
-<p>Confirmar se o conteúdo da cópia utilizada como evidência corresponde ao conteúdo do arquivo de origem.</p>
-<h3 id="72-comparação-dos-arquivos">7.2. Comparação dos arquivos<a class="headerlink" href="#72-comparação-dos-arquivos" title="Permanent link">&para;</a></h3>
-<p>Comando executado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>diff<span class="w"> </span>~/lab_arquivos/logs/sistema.log<span class="w"> </span>~/lab_arquivos/chamado-008/evidencias/sistema-original.log
-</code></pre></div>
-<p>Nenhuma diferença foi apresentada.</p>
-<h3 id="73-validação-do-código-de-saída">7.3. Validação do código de saída<a class="headerlink" href="#73-validação-do-código-de-saída" title="Permanent link">&para;</a></h3>
-<p>Imediatamente após a comparação, foi executado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
-</code></pre></div>
-<p>Resultado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>0
-</code></pre></div>
-<h3 id="74-interpretação">7.4. Interpretação<a class="headerlink" href="#74-interpretação" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Código de saída</th>
-<th>Significado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td>Nenhuma diferença encontrada</td>
-</tr>
-<tr>
-<td>1</td>
-<td>Diferenças encontradas</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Erro durante a comparação</td>
-</tr>
-</tbody>
-</table>
-<p>O resultado confirmou que os conteúdos dos arquivos comparados eram idênticos no momento da verificação.</p>
-<pre class="mermaid"><code>flowchart LR
-    A[Log de origem] --&gt; C[diff]
-    B[Cópia da evidência] --&gt; C
-    C --&gt; D{Código de saída}
-    D --&gt;|0| E[Conteúdo idêntico]
-    D --&gt;|1| F[Diferenças identificadas]
-    D --&gt;|2| G[Erro na comparação]</code></pre>
-<div class="admonition warning">
-<p class="admonition-title">Limites da validação</p>
-<p>O comando diff permite confirmar a igualdade do conteúdo.</p>
-<p>Essa comparação não comprova, isoladamente, a igualdade de todos os metadados, a autenticidade histórica dos arquivos ou a ausência de alterações anteriores à coleta.</p>
-</div>
-<hr />
-<h2 id="8-etapa-04--análise-dos-eventos">8. Etapa 04 — Análise dos eventos<a class="headerlink" href="#8-etapa-04--análise-dos-eventos" title="Permanent link">&para;</a></h2>
-<h3 id="81-distribuição-dos-registros">8.1. Distribuição dos registros<a class="headerlink" href="#81-distribuição-dos-registros" title="Permanent link">&para;</a></h3>
+<h3 id="53-etapa-03--análise-dos-eventos-e-diagnóstico-preliminar">5.3. Etapa 03 — Análise dos eventos e diagnóstico preliminar<a class="headerlink" href="#53-etapa-03--análise-dos-eventos-e-diagnóstico-preliminar" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2980,533 +1877,375 @@
 </thead>
 <tbody>
 <tr>
-<td>INFO</td>
+<td><code>INFO</code></td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">50%</td>
 </tr>
 <tr>
-<td>WARNING</td>
+<td><code>WARNING</code></td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">20%</td>
 </tr>
 <tr>
-<td>ERROR</td>
+<td><code>ERROR</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">30%</td>
 </tr>
 <tr>
-<td>Total</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">100%</td>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Os eventos classificados como WARNING e ERROR representam metade dos registros analisados.</p>
-<h3 id="82-linha-do-tempo">8.2. Linha do tempo<a class="headerlink" href="#82-linha-do-tempo" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Horário</th>
-<th>Classificação</th>
-<th>Evento</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>08:00</td>
-<td>INFO</td>
-<td>Servidor iniciado</td>
-</tr>
-<tr>
-<td>08:05</td>
-<td>INFO</td>
-<td>Serviço SSH iniciado</td>
-</tr>
-<tr>
-<td>08:10</td>
-<td>WARNING</td>
-<td>Uso de memória elevado</td>
-</tr>
-<tr>
-<td>08:15</td>
-<td>ERROR</td>
-<td>Falha na conexão com banco de dados</td>
-</tr>
-<tr>
-<td>08:20</td>
-<td>INFO</td>
-<td>Usuário autenticado</td>
-</tr>
-<tr>
-<td>08:25</td>
-<td>ERROR</td>
-<td>Falha na autenticação</td>
-</tr>
-<tr>
-<td>08:30</td>
-<td>WARNING</td>
-<td>Espaço em disco reduzido</td>
-</tr>
-<tr>
-<td>08:35</td>
-<td>INFO</td>
-<td>Backup iniciado</td>
-</tr>
-<tr>
-<td>08:40</td>
-<td>ERROR</td>
-<td>Falha na execução do backup</td>
-</tr>
-<tr>
-<td>08:45</td>
-<td>INFO</td>
-<td>Servidor operacional</td>
-</tr>
-</tbody>
-</table>
-<h3 id="83-linha-do-tempo-dos-eventos-críticos">8.3. Linha do tempo dos eventos críticos<a class="headerlink" href="#83-linha-do-tempo-dos-eventos-críticos" title="Permanent link">&para;</a></h3>
+<p>Linha do tempo dos eventos críticos:</p>
 <pre class="mermaid"><code>flowchart TD
-    A["08:10 — WARNING&lt;br&gt;Uso elevado de memória"]
-    B["08:15 — ERROR&lt;br&gt;Falha na conexão com banco de dados"]
-    C["08:25 — ERROR&lt;br&gt;Falha na autenticação"]
-    D["08:30 — WARNING&lt;br&gt;Espaço reduzido em disco"]
-    E["08:40 — ERROR&lt;br&gt;Falha na execução do backup"]
-
-    A --&gt; B --&gt; C --&gt; D --&gt; E</code></pre>
-<h3 id="84-falhas-identificadas">8.4. Falhas identificadas<a class="headerlink" href="#84-falhas-identificadas" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Falha</th>
-<th>Possível impacto</th>
-<th>Impacto confirmado?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Conexão com banco de dados</td>
-<td>Indisponibilidade de funcionalidades dependentes do banco</td>
-<td>Não</td>
-</tr>
-<tr>
-<td>Autenticação</td>
-<td>Dificuldade de acesso a sistemas ou serviços</td>
-<td>Não</td>
-</tr>
-<tr>
-<td>Execução de backup</td>
-<td>Comprometimento da rotina de proteção de dados</td>
-<td>Não</td>
-</tr>
-</tbody>
-</table>
-<p>Os impactos apresentados são possibilidades técnicas. O log não contém informações suficientes para determinar a extensão dos impactos.</p>
-<h3 id="85-alertas-identificados">8.5. Alertas identificados<a class="headerlink" href="#85-alertas-identificados" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Recurso</th>
-<th>Condição registrada</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Memória</td>
-<td>Utilização elevada</td>
-</tr>
-<tr>
-<td>Armazenamento</td>
-<td>Espaço disponível reduzido</td>
-</tr>
-</tbody>
-</table>
-<p>Os registros não apresentam valores quantitativos de utilização de memória ou armazenamento.</p>
-<p>Portanto, não foi possível determinar a gravidade exata dessas condições.</p>
-<hr />
-<h2 id="9-diagnóstico-preliminar">9. Diagnóstico preliminar<a class="headerlink" href="#9-diagnóstico-preliminar" title="Permanent link">&para;</a></h2>
-<h3 id="91-correlação-entre-armazenamento-e-backup">9.1. Correlação entre armazenamento e backup<a class="headerlink" href="#91-correlação-entre-armazenamento-e-backup" title="Permanent link">&para;</a></h3>
-<p>Durante a análise, foi identificada uma sequência de eventos que pode indicar uma relação entre o espaço reduzido em disco e a falha na execução do backup.</p>
-<pre class="mermaid"><code>flowchart TD
-    A["08:30 — Espaço reduzido em disco"]
-    B["08:35 — Backup iniciado"]
-    C["08:40 — Falha na execução do backup"]
-    D["Hipótese: armazenamento insuficiente"]
-    E{Causa confirmada?}
-    F[Verificar destino do backup]
-    G[Verificar capacidade disponível]
-    H[Analisar logs específicos]
-
-    A --&gt; B --&gt; C --&gt; D --&gt; E
-    E --&gt;|Não| F
-    F --&gt; G --&gt; H</code></pre>
-<p>A sequência cronológica demonstra que o alerta de armazenamento ocorreu antes do início e da falha do backup.</p>
-<p>Entretanto, não foi confirmado:</p>
-<ul>
-<li>Se o backup utilizava o armazenamento afetado.</li>
-<li>Se o espaço disponível era insuficiente para concluir a operação.</li>
-<li>Se existiam problemas de permissões.</li>
-<li>Se o destino do backup estava disponível.</li>
-<li>Se a falha estava relacionada a outro componente.</li>
-</ul>
-<div class="admonition warning">
-<p class="admonition-title">Correlação não comprova causalidade</p>
-<p>A proximidade temporal entre dois eventos permite levantar hipóteses, mas não é suficiente para confirmar a causa raiz de um incidente.</p>
-</div>
-<h3 id="92-matriz-de-investigação">9.2. Matriz de investigação<a class="headerlink" href="#92-matriz-de-investigação" title="Permanent link">&para;</a></h3>
+    A["08:10 — WARNING&lt;br&gt;Uso elevado de memória"] --&gt; B["08:15 — ERROR&lt;br&gt;Falha na conexão com banco de dados"]
+    B --&gt; C["08:25 — ERROR&lt;br&gt;Falha na autenticação"]
+    C --&gt; D["08:30 — WARNING&lt;br&gt;Espaço reduzido em disco"]
+    D --&gt; E["08:40 — ERROR&lt;br&gt;Falha na execução do backup"]</code></pre>
+<p>Correlação identificada e matriz de investigação:</p>
 <table>
 <thead>
 <tr>
 <th>Evidência</th>
 <th>Hipótese técnica</th>
-<th>Verificação recomendada</th>
+<th>Verificação recomendada (próximas ações)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Uso elevado de memória</td>
+<td>Uso elevado de memória (<code>08:10</code>)</td>
 <td>Consumo excessivo por processos</td>
-<td>Analisar utilização de memória e processos</td>
+<td>Analisar utilização de memória e processos (<code>free -h</code>, <code>top</code>)</td>
 </tr>
 <tr>
-<td>Falha de conexão com banco</td>
+<td>Falha de conexão com banco (<code>08:15</code>)</td>
 <td>Indisponibilidade ou problema de conectividade</td>
-<td>Validar serviço, rede e logs da aplicação</td>
+<td>Validar serviço, rede e logs específicos da aplicação e do banco</td>
 </tr>
 <tr>
-<td>Falha de autenticação</td>
-<td>Problema de credenciais, permissões ou serviço de autenticação</td>
-<td>Analisar registros específicos de acesso</td>
+<td>Falha de autenticação (<code>08:25</code>)</td>
+<td>Problema de credenciais, permissões ou serviço</td>
+<td>Analisar registros específicos de autenticação e acesso</td>
 </tr>
 <tr>
-<td>Espaço reduzido em disco</td>
+<td>Espaço reduzido em disco (<code>08:30</code>)</td>
 <td>Capacidade de armazenamento comprometida</td>
-<td>Verificar sistemas de arquivos e pontos de montagem</td>
+<td>Verificar sistemas de arquivos e pontos de montagem (<code>df -h</code>)</td>
 </tr>
 <tr>
-<td>Falha na execução do backup</td>
-<td>Problema de armazenamento, acesso ou execução</td>
-<td>Analisar destino e logs específicos do backup</td>
+<td>Falha na execução do backup (<code>08:40</code>)</td>
+<td>Armazenamento insuficiente, permissão ou destino indisponível</td>
+<td>Identificar destino do backup, capacidade disponível e logs específicos</td>
 </tr>
 </tbody>
 </table>
-<p>As hipóteses apresentadas são possibilidades de investigação, não causas confirmadas.</p>
-<h3 id="93-resultado-do-diagnóstico">9.3. Resultado do diagnóstico<a class="headerlink" href="#93-resultado-do-diagnóstico" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Resultado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Falhas identificadas</td>
-<td>Sim</td>
-</tr>
-<tr>
-<td>Alertas identificados</td>
-<td>Sim</td>
-</tr>
-<tr>
-<td>Conteúdo da evidência validado</td>
-<td>Sim</td>
-</tr>
-<tr>
-<td>Hipóteses levantadas</td>
-<td>Sim</td>
-</tr>
-<tr>
-<td>Causa raiz confirmada</td>
-<td>Não</td>
-</tr>
-<tr>
-<td>Ações corretivas executadas</td>
-<td>Não</td>
-</tr>
-<tr>
-<td>Normalização dos serviços confirmada</td>
-<td>Não</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="10-próximas-ações-recomendadas">10. Próximas ações recomendadas<a class="headerlink" href="#10-próximas-ações-recomendadas" title="Permanent link">&para;</a></h2>
-<h3 id="101-verificação-de-memória">10.1. Verificação de memória<a class="headerlink" href="#101-verificação-de-memória" title="Permanent link">&para;</a></h3>
-<p>Comandos recomendados:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>free<span class="w"> </span>-h
-<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>top
-</code></pre></div>
-<p>Objetivos:</p>
-<ul>
-<li>Identificar a utilização atual de memória.</li>
-<li>Verificar a memória disponível.</li>
-<li>Identificar processos com consumo elevado.</li>
-<li>Consultar registros históricos, quando disponíveis.</li>
-</ul>
-<h3 id="102-verificação-de-armazenamento">10.2. Verificação de armazenamento<a class="headerlink" href="#102-verificação-de-armazenamento" title="Permanent link">&para;</a></h3>
-<p>Comandos recomendados:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>df<span class="w"> </span>-h
-<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>df<span class="w"> </span>-h<span class="w"> </span>/
-</code></pre></div>
-<p>Objetivos:</p>
-<ul>
-<li>Identificar sistemas de arquivos com utilização elevada.</li>
-<li>Verificar a capacidade disponível.</li>
-<li>Identificar o ponto de montagem utilizado pelo backup.</li>
-<li>Comparar a capacidade disponível com o volume necessário para a operação.</li>
-</ul>
-<h3 id="103-investigação-do-backup">10.3. Investigação do backup<a class="headerlink" href="#103-investigação-do-backup" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Identificar a ferramenta responsável pelo backup.</li>
-<li>Consultar os logs específicos da execução.</li>
-<li>Verificar o diretório ou armazenamento de destino.</li>
-<li>Validar as permissões necessárias.</li>
-<li>Verificar a disponibilidade do destino.</li>
-<li>Identificar o motivo registrado para a falha.</li>
-<li>Avaliar a possibilidade de reprocessamento.</li>
-</ul>
-<div class="admonition danger">
-<p class="admonition-title">Reprocessamento em ambiente corporativo</p>
-<p>A execução manual de um backup deve ser realizada somente após a validação da capacidade disponível, das condições operacionais, dos possíveis impactos e da autorização necessária.</p>
+<div class="admonition warning">
+<p class="admonition-title">Correlação não comprova causalidade</p>
+<p>A proximidade temporal entre o alerta de espaço reduzido (<code>08:30</code>), o início (<code>08:35</code>) e a falha do backup (<code>08:40</code>) permite levantar uma hipótese técnica, mas não comprova causa raiz. O registro final (<code>08:45 INFO Servidor operacional</code>) tampouco comprova a normalização de banco, autenticação e backup; portanto, o incidente permanece <strong>Em investigação</strong>.</p>
 </div>
-<h3 id="104-investigação-do-banco-de-dados">10.4. Investigação do banco de dados<a class="headerlink" href="#104-investigação-do-banco-de-dados" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Identificar o serviço de banco de dados utilizado.</li>
-<li>Validar a disponibilidade do serviço.</li>
-<li>Verificar a conectividade entre a aplicação e o banco.</li>
-<li>Consultar os registros específicos da aplicação e do banco.</li>
-<li>Investigar possíveis falhas de configuração ou autenticação.</li>
-</ul>
-<h3 id="105-investigação-da-autenticação">10.5. Investigação da autenticação<a class="headerlink" href="#105-investigação-da-autenticação" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Identificar o serviço responsável pela autenticação.</li>
-<li>Consultar os registros de acesso.</li>
-<li>Verificar a disponibilidade do serviço.</li>
-<li>Investigar possíveis problemas de credenciais ou permissões.</li>
-<li>Validar se ocorreram novas falhas após o evento registrado.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Escopo do atendimento</p>
-<p>As verificações desta seção representam recomendações para continuidade da investigação.</p>
-<p>Não foram executadas como parte da análise do Chamado 008.</p>
-</div>
-<hr />
-<h2 id="11-registro-técnico-do-atendimento">11. Registro técnico do atendimento<a class="headerlink" href="#11-registro-técnico-do-atendimento" title="Permanent link">&para;</a></h2>
-<h3 id="descrição-do-incidente">Descrição do incidente<a class="headerlink" href="#descrição-do-incidente" title="Permanent link">&para;</a></h3>
-<p>Entre 08h00 e 08h45, foram registrados eventos de falha no servidor LAB-LINUX-01, relacionados à conexão com banco de dados, autenticação e execução de backup, além de alertas de utilização elevada de memória e espaço reduzido em disco.</p>
-<h3 id="atividades-realizadas">Atividades realizadas<a class="headerlink" href="#atividades-realizadas" title="Permanent link">&para;</a></h3>
-<p>Realizada a localização e coleta do arquivo de log, preservando uma cópia para análise.</p>
-<p>Os registros foram classificados em eventos informativos, alertas e erros, com a geração de relatórios individuais e um relatório consolidado de eventos críticos.</p>
-<p>Foi realizada a comparação entre o arquivo de origem e a cópia da evidência, confirmando a igualdade de seus conteúdos no momento da verificação.</p>
-<h3 id="evidências-encontradas">Evidências encontradas<a class="headerlink" href="#evidências-encontradas" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Cinco eventos informativos.</li>
-<li>Dois alertas relacionados à memória e ao armazenamento.</li>
-<li>Três erros relacionados ao banco de dados, autenticação e backup.</li>
-</ul>
-<h3 id="diagnóstico-preliminar">Diagnóstico preliminar<a class="headerlink" href="#diagnóstico-preliminar" title="Permanent link">&para;</a></h3>
-<p>Identificada uma possível relação entre o alerta de espaço reduzido em disco e a falha na execução do backup.</p>
-<p>Entretanto, são necessárias verificações adicionais para confirmar a causa raiz.</p>
-<h3 id="próximas-ações-recomendadas">Próximas ações recomendadas<a class="headerlink" href="#próximas-ações-recomendadas" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Verificar a utilização de memória e armazenamento.</li>
-<li>Identificar o destino do backup e sua capacidade disponível.</li>
-<li>Analisar os logs específicos do processo de backup.</li>
-<li>Validar a conectividade com o banco de dados.</li>
-<li>Investigar as falhas de autenticação.</li>
-<li>Avaliar a possibilidade de reprocessamento após as verificações necessárias e mediante autorização.</li>
-</ul>
-<h3 id="status-do-incidente">Status do incidente<a class="headerlink" href="#status-do-incidente" title="Permanent link">&para;</a></h3>
-<p><strong>Em investigação.</strong></p>
-<p>O último registro informa que o servidor estava operacional às 08h45.</p>
-<p>Entretanto, não foram identificadas evidências suficientes para confirmar a resolução das falhas registradas.</p>
-<hr />
-<h2 id="12-troubleshooting-durante-o-atendimento">12. Troubleshooting durante o atendimento<a class="headerlink" href="#12-troubleshooting-durante-o-atendimento" title="Permanent link">&para;</a></h2>
-<h3 id="121-relatórios-gerados-no-diretório-incorreto">12.1. Relatórios gerados no diretório incorreto<a class="headerlink" href="#121-relatórios-gerados-no-diretório-incorreto" title="Permanent link">&para;</a></h3>
-<p><strong>Problema:</strong> arquivos de análise armazenados junto à evidência.</p>
-<p><strong>Tratativa executada:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>mv<span class="w"> </span>alertas.txt<span class="w"> </span>erros.txt<span class="w"> </span>informativos.txt<span class="w"> </span>../relatorios/
-</code></pre></div>
-<p><strong>Resultado:</strong> separação entre a evidência e os relatórios produzidos.</p>
-<h3 id="122-expressão-regular-incorreta">12.2. Expressão regular incorreta<a class="headerlink" href="#122-expressão-regular-incorreta" title="Permanent link">&para;</a></h3>
-<p><strong>Problema:</strong> interpretação do operador | pelo shell.</p>
-<p>Comando incorreto:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="o">{</span>ERROR<span class="p">|</span>WARNING<span class="o">}</span><span class="w"> </span>sistema-original.log
-</code></pre></div>
-<p>Comando correto:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log
-</code></pre></div>
-<p><strong>Resultado:</strong> identificação dos cinco eventos críticos.</p>
-<h3 id="123-redirecionamento-para-diretório">12.3. Redirecionamento para diretório<a class="headerlink" href="#123-redirecionamento-para-diretório" title="Permanent link">&para;</a></h3>
-<p><strong>Problema:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>Is a directory
-</code></pre></div>
-<p>O redirecionamento foi realizado inicialmente para um diretório, sem informar o nome do arquivo de destino.</p>
-<p>Procedimento correto:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>../relatorios/eventos-criticos.txt
-</code></pre></div>
-<h3 id="124-relatório-vazio">12.4. Relatório vazio<a class="headerlink" href="#124-relatório-vazio" title="Permanent link">&para;</a></h3>
-<p><strong>Problema:</strong> criação de um arquivo sem conteúdo após uma pesquisa incorreta.</p>
-<p><strong>Tratativa:</strong></p>
-<ul>
-<li>Identificação do arquivo vazio.</li>
-<li>Remoção do relatório incorreto.</li>
-<li>Validação da pesquisa sem redirecionamento.</li>
-<li>Geração do relatório com a expressão regular adequada.</li>
-</ul>
-<h3 id="125-parâmetro-incorreto-na-contagem-de-linhas">12.5. Parâmetro incorreto na contagem de linhas<a class="headerlink" href="#125-parâmetro-incorreto-na-contagem-de-linhas" title="Permanent link">&para;</a></h3>
-<p>Comando incorreto:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>wc<span class="w"> </span>-n<span class="w"> </span>eventos-criticos.txt
-</code></pre></div>
-<p>Comando correto:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>eventos-criticos.txt
-</code></pre></div>
-<p><strong>Resultado:</strong> identificação dos cinco registros esperados.</p>
-<h3 id="126-listagem-recursiva">12.6. Listagem recursiva<a class="headerlink" href="#126-listagem-recursiva" title="Permanent link">&para;</a></h3>
-<p>A documentação do comando foi consultada para identificar o parâmetro adequado.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>ls<span class="w"> </span>--help
-</code></pre></div>
-<p>Posteriormente, foi realizada a validação recursiva:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>ls<span class="w"> </span>-R
-</code></pre></div>
-<p><strong>Resultado:</strong> confirmação da organização dos arquivos e diretórios do chamado.</p>
-<p><a href="../../troubleshooting/">Consultar base de troubleshooting</a></p>
-<hr />
-<h2 id="13-comandos-utilizados">13. Comandos utilizados<a class="headerlink" href="#13-comandos-utilizados" title="Permanent link">&para;</a></h2>
+<h3 id="54-finalidade-dos-comandos">5.4. Finalidade dos comandos<a class="headerlink" href="#54-finalidade-dos-comandos" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th>Comando</th>
-<th>Aplicação no atendimento</th>
+<th>Finalidade</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>hostname</td>
-<td>Identificação do servidor</td>
+<td><code>hostname</code> / <code>whoami</code></td>
+<td>Identificar o servidor (<code>LAB-LINUX-01</code>) e o usuário (<code>lab_user</code>)</td>
 </tr>
 <tr>
-<td>whoami</td>
-<td>Identificação do usuário</td>
+<td><code>find . -type f -name "*.log"</code></td>
+<td>Localizar o arquivo de log na estrutura do laboratório</td>
 </tr>
 <tr>
-<td>cd</td>
-<td>Navegação entre diretórios</td>
+<td><code>mkdir -p</code></td>
+<td>Criar os diretórios <code>evidencias/</code> e <code>relatorios/</code></td>
 </tr>
 <tr>
-<td>ls</td>
-<td>Listagem e validação da estrutura</td>
+<td><code>cp -p</code></td>
+<td>Copiar a evidência solicitando preservação de atributos</td>
 </tr>
 <tr>
-<td>find</td>
-<td>Localização do arquivo de log</td>
+<td><code>mv</code></td>
+<td>Renomear a evidência e organizar relatórios no diretório correto</td>
 </tr>
 <tr>
-<td>mkdir</td>
-<td>Criação dos diretórios</td>
+<td><code>head</code> / <code>tail</code></td>
+<td>Inspecionar rapidamente registros iniciais e finais</td>
 </tr>
 <tr>
-<td>cp -p</td>
-<td>Cópia da evidência com solicitação de preservação de atributos</td>
+<td><code>grep</code> / <code>grep -E</code></td>
+<td>Classificar eventos e consolidar alertas e erros mantendo a ordem cronológica</td>
 </tr>
 <tr>
-<td>mv</td>
-<td>Movimentação e renomeação de arquivos</td>
+<td><code>wc -l</code></td>
+<td>Validar a quantidade de registros nos relatórios gerados</td>
 </tr>
 <tr>
-<td>rm</td>
-<td>Exclusão de relatórios incorretos</td>
+<td><code>diff</code> / <code>echo $?</code></td>
+<td>Confirmar igualdade de conteúdo entre o log de origem e a cópia da evidência</td>
 </tr>
 <tr>
-<td>head</td>
-<td>Inspeção dos registros iniciais</td>
-</tr>
-<tr>
-<td>tail</td>
-<td>Inspeção dos registros finais</td>
-</tr>
-<tr>
-<td>cat</td>
-<td>Visualização dos relatórios</td>
-</tr>
-<tr>
-<td>grep</td>
-<td>Classificação e pesquisa de eventos</td>
-</tr>
-<tr>
-<td>grep -E</td>
-<td>Pesquisa com múltiplos padrões</td>
-</tr>
-<tr>
-<td>wc -l</td>
-<td>Contagem de linhas</td>
-</tr>
-<tr>
-<td>diff</td>
-<td>Comparação do conteúdo dos arquivos</td>
-</tr>
-<tr>
-<td>echo $?</td>
-<td>Consulta do código de saída</td>
-</tr>
-<tr>
-<td>ls --help</td>
-<td>Consulta à documentação do comando</td>
+<td><code>ls -R</code> / <code>ls --help</code></td>
+<td>Validar recursivamente a estrutura final e consultar opções do comando</td>
 </tr>
 </tbody>
 </table>
-<p><a href="../../comandos/catalogo-de-comandos/">Consultar catálogo completo de comandos</a></p>
-<h2 id="14-boas-práticas-aplicadas">14. Boas práticas aplicadas<a class="headerlink" href="#14-boas-práticas-aplicadas" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Separação entre evidências e relatórios.</li>
-<li>Preservação do arquivo de origem.</li>
-<li>Utilização de privilégios mínimos.</li>
-<li>Validação de arquivos antes de operações de exclusão.</li>
-<li>Pesquisa textual antes do redirecionamento.</li>
-<li>Preservação da sequência original dos eventos.</li>
-<li>Padronização de nomes de arquivos.</li>
-<li>Validação da estrutura de diretórios.</li>
-<li>Comparação do conteúdo das evidências.</li>
-<li>Consulta à documentação dos comandos.</li>
-<li>Separação entre fatos e hipóteses.</li>
-<li>Registro das limitações da investigação.</li>
-<li>Não execução de ações corretivas sem diagnóstico e autorização.</li>
-<li>Não encerramento do incidente sem confirmação da resolução.</li>
-</ul>
-<h2 id="15-considerações-sobre-as-evidências">15. Considerações sobre as evidências<a class="headerlink" href="#15-considerações-sobre-as-evidências" title="Permanent link">&para;</a></h2>
-<p>Durante o desenvolvimento do laboratório, o ambiente virtual foi reconstruído em outro computador.</p>
-<p>A estrutura funcional, os arquivos e os registros simulados necessários para continuidade do atendimento foram restabelecidos.</p>
-<p>Os timestamps, identificadores e demais registros históricos da instalação anterior não foram integralmente recuperados.</p>
-<p>A documentação reúne procedimentos consolidados, resultados efetivamente registrados e recomendações técnicas para continuidade da investigação.</p>
-<h2 id="16-resultado-do-atendimento">16. Resultado do atendimento<a class="headerlink" href="#16-resultado-do-atendimento" title="Permanent link">&para;</a></h2>
-<p>A etapa de coleta, organização, classificação e análise preliminar dos registros foi concluída.</p>
-<p>Foram identificados três erros e dois alertas, com a geração de relatórios técnicos e a validação da igualdade de conteúdo entre o log de origem e a cópia da evidência.</p>
-<p>Foi levantada uma hipótese relacionada ao armazenamento e à falha do backup, sem confirmação da causa raiz.</p>
-<p>O atendimento demonstrou a aplicação de conhecimentos de administração Linux em um processo estruturado de investigação de incidentes.</p>
-<div class="admonition success">
-<p class="admonition-title">Resultado da investigação inicial</p>
-<p>Coleta, classificação e documentação dos eventos concluídas.</p>
-</div>
+<h3 id="55-fluxo-do-atendimento">5.5. Fluxo do atendimento<a class="headerlink" href="#55-fluxo-do-atendimento" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Recebimento do incidente"] --&gt; B["Identificação do ambiente"]
+    B --&gt; C["Localização dos logs"]
+    C --&gt; D["Coleta de evidências"]
+    D --&gt; E["Classificação dos eventos"]
+    E --&gt; F["Geração de relatórios"]
+    F --&gt; G["Validação dos resultados"]
+    G --&gt; H["Comparação de arquivos"]
+    H --&gt; I["Análise dos eventos"]
+    I --&gt; J["Diagnóstico preliminar"]
+    J --&gt; K{"Causa raiz confirmada?"}
+    K --&gt;|Não| L["Recomendar investigação adicional"]
+    K --&gt;|Sim| M["Planejar tratativa"]
+    L --&gt; N["Registrar atendimento"]
+    M --&gt; N</code></pre>
+<h2 id="6-validação">6. Validação<a class="headerlink" href="#6-validação" title="Permanent link">&para;</a></h2>
+<p>Contagem dos relatórios gerados:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>relatorios/*.txt
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Relatório</th>
+<th style="text-align: right;">Registros identificados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>informativos.txt</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>alertas.txt</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>erros.txt</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>eventos-criticos.txt</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p><em>(O total somado de 15 linhas inclui os 5 registros críticos consolidados em <code>eventos-criticos.txt</code>, já presentes em <code>alertas.txt</code> e <code>erros.txt</code>.)</em></p>
+<p>Validação da igualdade de conteúdo entre origem e evidência:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>diff<span class="w"> </span>~/lab_arquivos/logs/sistema.log<span class="w"> </span>~/lab_arquivos/chamado-008/evidencias/sistema-original.log
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</code></pre></div>
+<pre class="mermaid"><code>flowchart LR
+    A["Log de origem"] --&gt; C["diff"]
+    B["Cópia da evidência"] --&gt; C
+    C --&gt; D{"Código de saída"}
+    D --&gt;|0| E["Conteúdo idêntico"]
+    D --&gt;|1| F["Diferenças identificadas"]
+    D --&gt;|2| G["Erro na comparação"]</code></pre>
+<p>Resultado registrado no laboratório: código de saída <code>0</code> (nenhuma diferença de conteúdo no momento da verificação).</p>
 <div class="admonition warning">
-<p class="admonition-title">Situação do incidente</p>
-<p>Incidente em investigação, aguardando verificações complementares.</p>
+<p class="admonition-title">Limites da validação</p>
+<p>O <code>diff</code> confirma igualdade de conteúdo entre os arquivos comparados, mas não comprova isoladamente a preservação de todos os metadados nem a autenticidade histórica anterior à coleta.</p>
 </div>
-<h2 id="17-vínculo-com-a-aula">17. Vínculo com a aula<a class="headerlink" href="#17-vínculo-com-a-aula" title="Permanent link">&para;</a></h2>
-<p>Este chamado integra a Aula 03 — Arquivos e diretórios.</p>
-<p>Os conhecimentos aplicados envolvem manipulação de arquivos, pesquisa de conteúdo, expressões regulares, redirecionamentos, comparação de arquivos, preservação de evidências e diagnóstico preliminar.</p>
-<p><a href="../../aulas/aula-03-arquivos-e-diretorios/">Consultar Aula 03 — Arquivos e diretórios</a></p>
+<h2 id="7-informações-recuperadas">7. Informações recuperadas<a class="headerlink" href="#7-informações-recuperadas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Informação</th>
+<th>Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servidor e usuário</td>
+<td><code>LAB-LINUX-01</code> / <code>lab_user</code></td>
+</tr>
+<tr>
+<td>Origem do log</td>
+<td><code>./logs/sistema.log</code> (10 registros: <code>5 INFO</code>, <code>2 WARNING</code>, <code>3 ERROR</code>)</td>
+</tr>
+<tr>
+<td>Relatórios produzidos</td>
+<td>4 (<code>informativos.txt</code>, <code>alertas.txt</code>, <code>erros.txt</code>, <code>eventos-criticos.txt</code>)</td>
+</tr>
+<tr>
+<td>Padronização de nome</td>
+<td>Na execução inicial, o consolidado foi salvo como <code>eventos_criticos.txt</code>, sendo orientada padronização para <code>eventos-criticos.txt</code></td>
+</tr>
+<tr>
+<td>Igualdade de conteúdo (<code>diff</code> / <code>$?</code>)</td>
+<td>Confirmada (<code>0</code>)</td>
+</tr>
+<tr>
+<td>Causa raiz</td>
+<td>Não confirmada (hipótese principal: relação entre espaço reduzido em disco e falha do backup)</td>
+</tr>
+<tr>
+<td>Ações corretivas executadas</td>
+<td>Nenhuma (apenas recomendações técnicas de investigação complementar)</td>
+</tr>
+<tr>
+<td>Status final do incidente</td>
+<td><strong>Em investigação</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-troubleshooting">8. Troubleshooting<a class="headerlink" href="#8-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="81-relatórios-gerados-no-diretório-incorreto">8.1. Relatórios gerados no diretório incorreto<a class="headerlink" href="#81-relatórios-gerados-no-diretório-incorreto" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Arquivos de análise gravados dentro de <code>evidencias/</code> junto ao log original.</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ls<span class="w"> </span>-R<span class="w"> </span>~/lab_arquivos/chamado-008
+</code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab_arquivos/chamado-008/evidencias
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>mv<span class="w"> </span>alertas.txt<span class="w"> </span>erros.txt<span class="w"> </span>informativos.txt<span class="w"> </span>../relatorios/
+</code></pre></div>
+<p><strong>Aprendizado</strong></p>
+<p>Confirmar o diretório atual (<code>pwd</code>) e manter evidências estritamente separadas de relatórios derivados.</p>
+<h3 id="82-expressão-regular-interpretada-pelo-shell-grep--e-errorwarning">8.2. Expressão regular interpretada pelo shell (<code>grep -E {ERROR|WARNING}</code>)<a class="headerlink" href="#82-expressão-regular-interpretada-pelo-shell-grep--e-errorwarning" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Erro <code>command not found</code> porque o operador <code>|</code> fora de aspas foi interpretado como pipe pelo shell.</p>
+<p><strong>Solução / Orientação técnica</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log
+</code></pre></div>
+<p><strong>Aprendizado</strong></p>
+<p>Proteger sempre expressões regulares com aspas ao combinar alternativas com <code>|</code>.</p>
+<h3 id="83-redirecionamento-para-diretório-is-a-directory-e-relatório-vazio">8.3. Redirecionamento para diretório (<code>Is a directory</code>) e relatório vazio<a class="headerlink" href="#83-redirecionamento-para-diretório-is-a-directory-e-relatório-vazio" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Erro <code>Is a directory</code> ao redirecionar para <code>../relatorios/</code> sem nome de arquivo, ou arquivo vazio após padrão incorreto.</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>../relatorios/
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>wc<span class="w"> </span>-l<span class="w"> </span>../relatorios/eventos-criticos.txt
+</code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<p>Remover eventual relatório vazio incorreto, testar o <code>grep</code> sem redirecionamento e gravar informando o caminho completo do arquivo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log<span class="w"> </span>&gt;<span class="w"> </span>../relatorios/eventos-criticos.txt
+</code></pre></div>
+<p><strong>Aprendizado</strong></p>
+<p>Testar sempre o filtro no terminal antes de redirecionar para arquivo.</p>
+<h3 id="84-parâmetro-incorreto-na-contagem-de-linhas-wc--n-e-consulta-de-ajuda-ls---help">8.4. Parâmetro incorreto na contagem de linhas (<code>wc -n</code>) e consulta de ajuda (<code>ls --help</code>)<a class="headerlink" href="#84-parâmetro-incorreto-na-contagem-de-linhas-wc--n-e-consulta-de-ajuda-ls---help" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Opção inválida ao executar <code>wc -n eventos-criticos.txt</code> e dúvida sobre a opção de listagem recursiva no <code>ls</code>.</p>
+<p><strong>Solução / Orientação técnica</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>eventos-criticos.txt
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>ls<span class="w"> </span>--help
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>ls<span class="w"> </span>-R
+</code></pre></div>
+<p><strong>Aprendizado</strong></p>
+<p>Consultar <code>--help</code> ou <code>man</code> sempre que houver dúvida sobre parâmetros evita erros de sintaxe e acelera o atendimento.</p>
+<h2 id="9-critérios-de-validação-técnica">9. Critérios de validação técnica<a class="headerlink" href="#9-critérios-de-validação-técnica" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificação do ambiente</td>
+<td><code>LAB-LINUX-01</code> e <code>lab_user</code> confirmados</td>
+</tr>
+<tr>
+<td>Preservação de evidência</td>
+<td>Cópia <code>evidencias/sistema-original.log</code> separada dos relatórios</td>
+</tr>
+<tr>
+<td>Classificação completa</td>
+<td>5 <code>INFO</code>, 2 <code>WARNING</code>, 3 <code>ERROR</code> e 5 eventos críticos em ordem cronológica</td>
+</tr>
+<tr>
+<td>Igualdade de conteúdo</td>
+<td><code>diff</code> sem diferenças e <code>echo $?</code> retornando <code>0</code></td>
+</tr>
+<tr>
+<td>Diagnóstico rigoroso</td>
+<td>Separação clara entre evidências, hipóteses e causa raiz não confirmada</td>
+</tr>
+<tr>
+<td>Status adequado</td>
+<td>Incidente mantido como <code>Em investigação</code> com próximas ações documentadas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-conhecimentos-relacionados">10. Conhecimentos relacionados<a class="headerlink" href="#10-conhecimentos-relacionados" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Navegação e organização de arquivos e diretórios.</li>
+<li>Pesquisa de arquivos com <code>find</code>.</li>
+<li>Visualização, contagem e pesquisa textual com <code>head</code>, <code>tail</code>, <code>cat</code>, <code>wc</code> e <code>grep</code>.</li>
+<li>Expressões regulares estendidas (<code>grep -E</code>).</li>
+<li>Pipes, redirecionamentos e prevenção de sobrescrita/duplicação.</li>
+<li>Comparação de arquivos (<code>diff</code>) e interpretação de códigos de saída (<code>$?</code>).</li>
+<li>Preservação de evidências e elaboração de diagnóstico preliminar.</li>
+</ul>
+<h2 id="11-aprendizados-técnicos">11. Aprendizados técnicos<a class="headerlink" href="#11-aprendizados-técnicos" title="Permanent link">&para;</a></h2>
+<h3 id="111-evolução-do-conhecimento">11.1. Evolução do conhecimento<a class="headerlink" href="#111-evolução-do-conhecimento" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Conhecimento</th>
+<th>Aprendizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organização de evidências</td>
+<td>Separação rígida entre fonte original, cópia de evidência e relatórios</td>
+</tr>
+<tr>
+<td>Expressões regulares</td>
+<td>Uso de <code>grep -E "ERROR\|WARNING"</code> para preservar ordem cronológica</td>
+</tr>
+<tr>
+<td>Validação de integridade</td>
+<td>Uso imediato de <code>diff</code> seguido de <code>echo $?</code> e compreensão dos limites de metadados</td>
+</tr>
+<tr>
+<td>Investigação técnica</td>
+<td>Não confundir correlação temporal com causa raiz nem encerrar incidente sem validação</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-aplicação-em-ambientes-corporativos">11.2. Aplicação em ambientes corporativos<a class="headerlink" href="#112-aplicação-em-ambientes-corporativos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Triagem inicial de incidentes críticos (<code>P1</code>/<code>P2</code>) em servidores de aplicação.</li>
+<li>Coleta organizada de evidências para escalonamento a equipes N2/N3, banco de dados ou segurança.</li>
+<li>Elaboração de registros técnicos objetivos diferenciando fatos comprovados de hipóteses.</li>
+</ul>
+<h3 id="113-boas-práticas">11.3. Boas práticas<a class="headerlink" href="#113-boas-práticas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Preservar sempre o arquivo de origem e trabalhar sobre uma cópia em diretório dedicado.</li>
+<li>Testar comandos de filtro antes de redirecionar para arquivos de relatório.</li>
+<li>Não executar reprocessamento manual de backup ou ações corretivas sem diagnóstico, verificação de capacidade e autorização.</li>
+<li>Manter padronização rigorosa de nomes (<code>kebab-case</code>).</li>
+</ul>
+<h2 id="12-observação-documental">12. Observação documental<a class="headerlink" href="#12-observação-documental" title="Permanent link">&para;</a></h2>
+<p>Durante o desenvolvimento do laboratório da Aula 03, o ambiente virtual foi reconstruído em outro computador. A estrutura funcional, os arquivos e os registros simulados necessários para continuidade do atendimento foram restabelecidos, porém timestamps e identificadores históricos da instalação anterior não foram integralmente recuperados.</p>
+<p>A documentação reúne procedimentos consolidados, resultados efetivamente registrados (contagens e retorno <code>0</code> no <code>diff</code>) e recomendações técnicas para continuidade da investigação (não executadas como correções neste chamado).</p>
 <hr />
-<h2 id="navegação">Navegação<a class="headerlink" href="#navegação" title="Permanent link">&para;</a></h2>
+<h2 id="13-navegação">13. Navegação<a class="headerlink" href="#13-navegação" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../">Página inicial</a></li>
+<li><a href="../../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
 <li><a href="../">Catálogo de chamados</a></li>
 <li><a href="../chamado-007/">Chamado anterior — 007</a></li>
-<li><a href="../../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
+<li><a href="../chamado-009/">Próximo chamado — 009</a></li>
 <li><a href="../../comandos/catalogo-de-comandos/">Catálogo de comandos</a></li>
 <li><a href="../../troubleshooting/">Base de troubleshooting</a></li>
 </ul>
-<hr />
-<p><strong>Administração de Sistemas Linux — Da teoria à prática.</strong></p>
 
 
 
@@ -3542,7 +2281,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../chamado-007/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 007 - Investigação de permissões">
+          <a href="../chamado-007/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 007 — Validação de permissões e revogação de acessos">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3552,20 +2291,20 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Chamado 007 - Investigação de permissões
+                Chamado 007 — Validação de permissões e revogação de acessos
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../comandos/catalogo-de-comandos/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Catálogo de comandos">
+          <a href="../chamado-009/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Catálogo de comandos
+                Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
               </div>
             </div>
             <div class="md-footer__button md-icon">
