@@ -149,7 +149,7 @@ A conclusão da atividade prática não representa a resolução do incidente si
 ## 5. Aula 04 — Processos, serviços e pacotes
 
 !!! success "Aula concluída"
-    Os três módulos previstos foram concluídos no laboratório `LAB-LINUX-01`, incluindo a avaliação do Módulo 02 (nota `8,0/10`) com simulação de incidente no `ssh.service` ([Chamado 009](../chamados/chamado-009.md)) e o teste prático do ciclo de vida do pacote `tree`.
+    Os três módulos previstos foram concluídos no laboratório `LAB-LINUX-01`, incluindo a simulação de incidente no `ssh.service` ([Chamado 009](../chamados/chamado-009.md)) e o teste prático do ciclo de vida do pacote `tree`.
 
 **Documentação consolidada:** [Aula 04 — Processos, serviços e pacotes](aula-04-processos-servicos-pacotes.md) | [Chamado 009](../chamados/chamado-009.md)
 

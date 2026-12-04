@@ -319,7 +319,7 @@ flowchart TD
 | `journalctl -u servico -n 15 --no-pager` | Consultar os últimos registros da unidade sem paginador |
 | `journalctl -xeu servico --no-pager` | Consultar logs recentes detalhados com mensagens explicativas para troubleshooting |
 
-### 3.7. Evidências práticas observadas no `LAB-LINUX-01` e avaliação
+### 3.7. Evidências práticas observadas no `LAB-LINUX-01`
 
 Durante a prática do Módulo 02 no servidor `LAB-LINUX-01`, foi executado o comando:
 
@@ -335,7 +335,7 @@ Na saída real observada no laboratório, foram identificados três marcos opera
 | Marcador de boot do sistema no journal | Permite separar eventos da inicialização anterior dos eventos do boot atual durante análises de linha do tempo |
 | Registro de autenticação de `lab_user` a partir de `10.0.2.2` | Confirma acesso SSH bem-sucedido originado pelo gateway NAT do host VirtualBox após o restabelecimento do serviço |
 
-Na avaliação do Módulo 02, obteve-se a nota **`8,0/10`**, abrangendo teoria e a simulação de chamado de falha no `ssh.service` após alteração de configuração (documentada integralmente no [Chamado 009](../chamados/chamado-009.md)).
+Os conhecimentos do Módulo 02 foram aplicados na simulação de chamado de falha no `ssh.service` após alteração de configuração (documentada integralmente no [Chamado 009](../chamados/chamado-009.md)).
 
 ---
 
@@ -544,7 +544,7 @@ Entender o ciclo de vida no `apt` evita tanto configurações residuais indeseja
 
 ### 6.1. Chamado 009 — Falha no serviço `ssh.service` após manutenção de configuração
 
-Simulação integrante da avaliação do Módulo 02 no `LAB-LINUX-01` (nota `8,0/10`). O cenário trabalhou a investigação de indisponibilidade do serviço `ssh.service` após alteração de configuração, reforçando a disciplina de consultar `systemctl status` e `journalctl -xeu ssh --no-pager` antes de executar `sudo systemctl restart ssh`, além de validar estado atual (`is-active`), inicialização no boot (`is-enabled`) e critérios de decisão entre `reload` e `restart`.
+Simulação prática executada no Módulo 02 no `LAB-LINUX-01`. O cenário trabalhou a investigação de indisponibilidade do serviço `ssh.service` após alteração de configuração, reforçando a disciplina de consultar `systemctl status` e `journalctl -xeu ssh --no-pager` antes de executar `sudo systemctl restart ssh`, além de validar estado atual (`is-active`), inicialização no boot (`is-enabled`) e critérios de decisão entre `reload` e `restart`.
 
 Conhecimentos relacionados:
 
@@ -605,7 +605,7 @@ Antes desta aula, o gerenciamento de pacotes e serviços havia sido introduzido 
 
 - Prática direta no `LAB-LINUX-01` com comandos de inspeção de processos, controle de jobs e envio de sinais.
 - Leitura guiada de saída real do `journalctl -u ssh -n 15 --no-pager` correlacionando sinal `SIGTERM`, evento de boot e autenticação de `lab_user`.
-- Avaliação formal do Módulo 02 (nota `8,0/10`) com simulação de incidente no `ssh.service`.
+- Exercício prático e simulação de incidente no `ssh.service` consolidando o Módulo 02.
 - Teste prático de instalação e remoção do pacote `tree`, observando etapas do `apt`/`dpkg` e avisos de dependências.
 
 ### 8.4. Evolução observada
@@ -638,7 +638,7 @@ A conclusão dos três módulos da Aula 04 consolidou uma visão operacional int
 
 ## 10. Observação documental
 
-Este documento foi consolidado no fechamento da Aula 04 com base nas atividades reais executadas no laboratório `LAB-LINUX-01` (Ubuntu Server, usuário `lab_user`) e na avaliação do Módulo 02 (nota `8,0/10`).
+Este documento foi consolidado no fechamento da Aula 04 com base nas atividades reais executadas no laboratório `LAB-LINUX-01` (Ubuntu Server, usuário `lab_user`) e na simulação prática do Módulo 02.
 
 Em conformidade com as diretrizes de integridade documental do repositório:
 

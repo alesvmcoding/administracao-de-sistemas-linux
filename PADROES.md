@@ -24,8 +24,9 @@ Este documento define a estrutura canônica de todos os arquivos Markdown do rep
    - Comandos, parâmetros (`-aG`), nomes de arquivos/diretórios (`/opt/lab_suporte`), permissões citadas como código (`chmod 750`) e usuários/grupos em texto corrido devem usar crases (`` ` ``).
    - Blocos de código devem sempre especificar a linguagem (`bash`, `powershell`, `text`, `mermaid`).
    - Nós Mermaid que contenham espaços, barras (`/`) ou travessões/hífens (`-`, `—`) devem usar aspas duplas: `A["Ubuntu Server — LAB-LINUX-01"]`.
-6. **Integridade documental:**
+6. **Integridade documental e privacidade:**
    - Nunca fabricar ou simular saídas de terminal como se fossem evidências reais.
+   - Nunca publicar notas, pontuações ou resultados de avaliações pessoais na documentação pública do repositório ou do portal MkDocs (esses registros pertencem exclusivamente ao ambiente privado de estudos).
    - Diferenciar explicitamente **informações recuperadas/evidências reais** de **procedimentos técnicos de referência**.
    - Classificação única de `Status documental` para chamados:
      - `Em andamento` — atividade em execução.

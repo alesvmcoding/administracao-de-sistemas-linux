@@ -4,7 +4,7 @@
 
 - Servidor: `LAB-LINUX-01`.
 - Categoria: Administração Linux — Serviços e Systemd.
-- Tipo: Simulação de incidente e troubleshooting (avaliação prática do Módulo 02 — nota `8,0/10`).
+- Tipo: Simulação de incidente e troubleshooting.
 - Status documental: Parcialmente recuperado.
 
 ## 2. Vínculo com a aula
@@ -165,8 +165,8 @@ Os registros abaixo correspondem às informações reais validadas no encerramen
 | Informação | Registro observado |
 |---|---|
 | Ambiente de laboratório | `LAB-LINUX-01` (Ubuntu Server, usuário `lab_user`) |
-| Contexto avaliativo | Avaliação do Módulo 02 (Systemd, serviços e daemons) — nota `8,0/10` |
-| Serviço avaliado | `ssh.service` (OpenSSH) |
+| Contexto prático | Simulação de incidente do Módulo 02 (Systemd, serviços e daemons) |
+| Serviço analisado | `ssh.service` (OpenSSH) |
 | Execução real de `journalctl -u ssh -n 15 --no-pager` | Evidenciou encerramento gracioso do daemon com sinal `15` (`SIGTERM`), marcador de boot do sistema e autenticação de `lab_user` a partir de `10.0.2.2` |
 | Lição operacional validada | Inspecionar `systemctl status ssh` e `journalctl -xeu ssh --no-pager` antes de executar `sudo systemctl restart ssh`; validar `is-active` e `is-enabled`; diferenciar `reload` de `restart` |
 
@@ -289,7 +289,7 @@ Escolher `reload` em vez de `restart` reduz o impacto sobre usuários e conexõe
 
 ## 12. Observação documental
 
-Este chamado foi registrado como **Parcialmente recuperado** com base na simulação prática executada na avaliação do Módulo 02 da Aula 04 no laboratório `LAB-LINUX-01` (nota `8,0/10`) e nas observações reais obtidas com `journalctl -u ssh -n 15 --no-pager` (sinal `15`/`SIGTERM`, marcador de boot e autenticação de `lab_user` via `10.0.2.2`).
+Este chamado foi registrado como **Parcialmente recuperado** com base na simulação prática executada no Módulo 02 da Aula 04 no laboratório `LAB-LINUX-01` e nas observações reais obtidas com `journalctl -u ssh -n 15 --no-pager` (sinal `15`/`SIGTERM`, marcador de boot e autenticação de `lab_user` via `10.0.2.2`).
 
 As saídas brutas integrais de terminal não foram arquivadas textualmente; portanto, nenhum log foi fabricado ou simulado como saída real. Os blocos de comandos e o fluxo apresentados constituem procedimentos técnicos de referência alinhados integralmente ao cenário validado.
 
