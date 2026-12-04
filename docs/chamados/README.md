@@ -23,11 +23,11 @@ Quando o registro original não está integralmente disponível, o cenário é i
 
 <div class="grid cards" markdown>
 
-- :material-ticket-outline: **8 chamados técnicos**
+- :material-ticket-outline: **9 chamados técnicos**
 
     Cenários práticos documentados.
 
-- :material-book-open-variant: **3 aulas**
+- :material-book-open-variant: **4 aulas**
 
     Conteúdos aplicados em laboratório.
 
@@ -35,9 +35,9 @@ Quando o registro original não está integralmente disponível, o cenário é i
 
     Servidor LAB-LINUX-01.
 
-- :material-folder-multiple-outline: **3 áreas de conhecimento**
+- :material-folder-multiple-outline: **4 áreas de conhecimento**
 
-    Fundamentos, controle de acesso e gerenciamento de arquivos.
+    Fundamentos, controle de acesso, gerenciamento de arquivos e processos/serviços.
 
 </div>
 
@@ -53,6 +53,7 @@ Quando o registro original não está integralmente disponível, o cenário é i
 | [006](chamado-006.md) | Provisionamento e revogação de acesso técnico | 02 |
 | [007](chamado-007.md) | Investigação de permissões em arquivos e diretórios | 02 |
 | [008](chamado-008.md) | Coleta de evidências, análise de logs e diagnóstico de incidentes | 03 |
+| [009](chamado-009.md) | Diagnóstico de falha no serviço SSH após manutenção de configuração | 04 |
 
 ---
 
@@ -214,6 +215,32 @@ Chamados relacionados à localização de arquivos, manipulação de conteúdo, 
 
 [Consultar Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 
+### 5.4. Processos, serviços e pacotes
+
+Chamados relacionados ao gerenciamento de serviços no `systemd`, análise de logs por unidade com `journalctl` e diagnóstico seguro de falhas após manutenção de configuração.
+
+<div class="grid cards" markdown>
+
+- :material-cog-refresh-outline: **Chamado 009**
+
+    ---
+
+    Diagnóstico de falha no serviço `ssh.service` após manutenção de configuração.
+
+    **Competências aplicadas:**
+
+    - Inspeção de serviços com `systemctl`.
+    - Leitura prévia de logs com `journalctl -xeu`.
+    - Decisão técnica entre `reload` e `restart`.
+    - Validação de estado ativo (`is-active`) e boot (`is-enabled`).
+    - Prevenção de reinicialização às cegas.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-009.md)
+
+</div>
+
+[Consultar Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
+
 ---
 
 ## 6. Distribuição dos chamados
@@ -223,7 +250,8 @@ Chamados relacionados à localização de arquivos, manipulação de conteúdo, 
 | Fundamentos Linux e conectividade | 2 |
 | Usuários, grupos e permissões | 5 |
 | Arquivos, diretórios e investigação | 1 |
-| **Total** | **8** |
+| Processos, serviços e pacotes | 1 |
+| **Total** | **9** |
 
 ```mermaid
 pie showData
@@ -231,6 +259,7 @@ pie showData
     "Fundamentos Linux e conectividade" : 2
     "Usuários, grupos e permissões" : 5
     "Arquivos e investigação de incidentes" : 1
+    "Processos, serviços e pacotes" : 1
 ```
 
 ## 7. Destaque técnico — Chamado 008
@@ -273,14 +302,14 @@ A estrutura acima representa o padrão de organização e nomenclatura definido 
 
 ```mermaid
 flowchart TD
-    A[Localização dos logs] --> B[Coleta de evidências]
-    B --> C[Classificação dos eventos]
-    C --> D[Geração de relatórios]
-    D --> E[Validação do conteúdo]
-    E --> F[Análise dos eventos]
-    F --> G[Diagnóstico preliminar]
-    G --> H[Recomendações técnicas]
-    H --> I[Documentação do atendimento]
+    A["Localização dos logs"] --> B["Coleta de evidências"]
+    B --> C["Classificação dos eventos"]
+    C --> D["Geração de relatórios"]
+    D --> E["Validação do conteúdo"]
+    E --> F["Análise dos eventos"]
+    F --> G["Diagnóstico preliminar"]
+    G --> H["Recomendações técnicas"]
+    H --> I["Documentação do atendimento"]
 ```
 
 !!! warning "Situação do incidente"
@@ -298,18 +327,18 @@ Os chamados são desenvolvidos utilizando uma metodologia estruturada de atendim
 
 ```mermaid
 flowchart TD
-    A[Recebimento da solicitação] --> B[Identificação do ambiente]
-    B --> C[Levantamento de informações]
-    C --> D[Investigação técnica]
-    D --> E{Tratativa necessária e autorizada?}
-    E -->|Sim| F[Execução do procedimento]
-    E -->|Não| G[Registro do diagnóstico]
-    F --> H[Validação dos resultados]
-    H --> I{Resultado esperado confirmado?}
-    I -->|Sim| J[Documentação e encerramento]
-    I -->|Não| K[Continuidade da investigação]
+    A["Recebimento da solicitação"] --> B["Identificação do ambiente"]
+    B --> C["Levantamento de informações"]
+    C --> D["Investigação técnica"]
+    D --> E{"Tratativa necessária e autorizada?"}
+    E -->|Sim| F["Execução do procedimento"]
+    E -->|Não| G["Registro do diagnóstico"]
+    F --> H["Validação dos resultados"]
+    H --> I{"Resultado esperado confirmado?"}
+    I -->|Sim| J["Documentação e encerramento"]
+    I -->|Não| K["Continuidade da investigação"]
     G --> K
-    K --> L[Registro e encaminhamento]
+    K --> L["Registro e encaminhamento"]
 ```
 
 A conclusão de uma etapa de investigação não implica necessariamente a resolução do incidente.
@@ -318,20 +347,23 @@ O encerramento de um incidente depende da confirmação da normalização ou dos
 
 ## 9. Estrutura dos registros técnicos
 
-Os chamados são organizados, conforme a natureza do cenário, utilizando os seguintes elementos:
+Todos os chamados seguem o modelo canônico definido em `PADROES.md`, estruturado nas seguintes seções:
 
 | Seção | Finalidade |
 |---|---|
-| Identificação | Informações gerais do chamado |
-| Descrição | Contextualização da solicitação ou incidente |
-| Objetivos | Definição do resultado técnico esperado |
-| Procedimentos | Comandos e atividades realizadas |
-| Evidências | Registros e resultados disponíveis |
-| Diagnóstico | Interpretação das informações coletadas |
-| Troubleshooting | Problemas identificados e respectivas tratativas |
-| Próximas ações | Recomendações para continuidade |
-| Resultado | Situação identificada após as atividades |
-| Vínculo com a aula | Relação com os conhecimentos estudados |
+| 1. Identificação | Servidor, categoria, tipo e `Status documental` |
+| 2. Vínculo com a aula | Aula e módulos relacionados ao atendimento |
+| 3. Cenário | Contextualização da solicitação ou incidente |
+| 4. Requisitos | Definição do resultado técnico esperado |
+| 5. Procedimento técnico de referência | Comandos, finalidade e fluxo do atendimento |
+| 6. Validação | Comandos e resultados esperados para confirmar a entrega |
+| 7. Informações recuperadas / Evidências | Registros e resultados reais observados no laboratório |
+| 8. Troubleshooting | Problemas encontrados, diagnóstico, solução e aprendizado |
+| 9. Critérios de validação técnica | Matriz requisito × resultado esperado |
+| 10. Conhecimentos relacionados | Competências e conceitos aplicados |
+| 11. Aprendizados técnicos | Evolução, aplicação corporativa e boas práticas |
+| 12. Observação documental | Origem dos dados e integridade documental |
+| 13. Navegação | Links internos do portal |
 
 ## 10. Boas práticas de atendimento
 
@@ -352,9 +384,9 @@ Os chamados são organizados, conforme a natureza do cenário, utilizando os seg
 
 | Competência | Chamados relacionados |
 |---|---|
-| Identificação de servidores | 001, 002, 008 |
+| Identificação de servidores | 001, 002, 008, 009 |
 | Diagnóstico de conectividade | 002 |
-| Administração de serviços | 002 |
+| Administração de serviços (`systemd`) | 002, 009 |
 | Administração de usuários | 003, 005, 006, 007 |
 | Administração de grupos | 003, 004, 005, 006, 007 |
 | Gerenciamento de permissões | 004, 006, 007 |
@@ -363,9 +395,9 @@ Os chamados são organizados, conforme a natureza do cenário, utilizando os seg
 | Pesquisa de arquivos | 008 |
 | Pesquisa textual e expressões regulares | 008 |
 | Preservação de evidências | 008 |
-| Análise de logs | 008 |
-| Diagnóstico preliminar | 008 |
-| Documentação técnica | 001 a 008 |
+| Análise de logs e `journalctl` | 008, 009 |
+| Diagnóstico preliminar e troubleshooting de serviços | 008, 009 |
+| Documentação técnica | 001 a 009 |
 
 ## 12. Considerações sobre os registros
 
@@ -383,24 +415,19 @@ Novos chamados serão incorporados conforme o desenvolvimento das próximas aula
 
 Os próximos cenários serão direcionados aos seguintes conhecimentos:
 
-- Administração de processos.
-- Gerenciamento de serviços.
-- Gerenciamento de pacotes.
-- Análise de logs do sistema.
-- Diagnóstico de falhas em serviços.
-- Monitoramento de recursos.
+- Análise aprofundada de logs do sistema (`/var/log` e `journalctl`).
+- Correlação de eventos e construção de linha do tempo.
+- Diagnóstico integrado de incidentes em infraestrutura Linux.
+- Monitoramento contínuo de recursos e serviços.
 
 ---
 
-## Navegação
+## 14. Navegação
 
 - [Página inicial](../index.md)
 - [Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
 - [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+- [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)
 - [Base de troubleshooting](../troubleshooting/README.md)
-
----
-
-**Administração de Sistemas Linux — Da teoria à prática.**

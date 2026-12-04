@@ -136,9 +136,22 @@ Valor baixo no campo `free` ao executar `free -h`.
 
 Analisar principalmente o campo `available`, além da utilização de `swap` e dos processos em `top`.
 
+Caso `available` esteja realmente crítico e o uso de `swap` continue crescendo, continuar a investigação identificando os processos com maior consumo de memória:
+
+```bash
+free -h
+ps -eo pid,ppid,user,stat,%mem,cmd --sort=-%mem | head -n 10
+top
+```
+
+**Solução / Orientação técnica**
+
+- Se `available` estiver saudável e `swap` estável, nenhuma intervenção é necessária (memória em cache/buffers é liberada automaticamente pelo kernel).
+- Se um processo anômalo estiver esgotando a memória disponível, identificar o `PID` ou o serviço responsável (`systemctl status <servico>`), avaliar o impacto operacional e, quando autorizado, reiniciar o serviço de forma controlada ou enviar encerramento gracioso (`kill <PID>`, priorizando `SIGTERM` antes de `SIGKILL`), revalidando com `free -h`.
+
 **Aprendizado**
 
-Pouca memória `free` não indica necessariamente falta de memória disponível para novas aplicações.
+Pouca memória `free` não indica necessariamente falta de memória disponível para novas aplicações; quando há pressão real (`available` baixo), a tratativa parte da identificação do processo responsável antes de qualquer ação.
 
 ## 8. Critérios de validação técnica
 

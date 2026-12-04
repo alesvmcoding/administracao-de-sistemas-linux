@@ -396,13 +396,34 @@ pgrep -a -u analista01
 ps -u analista01 -o pid,user,stat,cmd
 ```
 
-**Orientação técnica**
+**Procedimento corretivo de referência**
 
-Identificar os processos e sessões, avaliar os impactos e aplicar os procedimentos de encerramento autorizados.
+Após identificar os `PID`s e confirmar que o encerramento é autorizado e não impacta rotinas ou serviços críticos:
+
+```bash
+# 1. Priorizar encerramento gracioso (SIGTERM - sinal 15) em cada PID identificado
+sudo kill <PID>
+
+# 2. Revalidar se ainda existem processos ativos do usuário
+pgrep -a -u analista01
+who | grep -w analista01
+
+# 3. Somente se o processo não responder ao SIGTERM (ou para encerrar todos os processos restantes do usuário após confirmação), recorrer a:
+sudo kill -9 <PID>
+# ou, em lote após conferir pgrep -a -u analista01:
+sudo pkill -u analista01
+```
+
+**Validação**
+
+```bash
+who | grep -w analista01
+pgrep -a -u analista01
+```
 
 **Aprendizado**
 
-A alteração do estado da conta não encerra automaticamente atividades anteriormente iniciadas.
+A alteração do estado da conta não encerra automaticamente atividades anteriormente iniciadas. O encerramento de sessões e processos remanescentes deve priorizar `SIGTERM` (`kill`) antes de `SIGKILL` (`kill -9`), sempre após avaliar o impacto operacional.
 
 ### 13.4. Falha na consulta do diretório pessoal
 

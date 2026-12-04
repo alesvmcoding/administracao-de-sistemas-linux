@@ -1,6 +1,6 @@
 # Catálogo de comandos
 
-Lista consolidada dos comandos estudados e referenciados nas Aulas 01 e 02 e nos Chamados 001 a 007. A presença no catálogo indica que o comando foi estudado ou utilizado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.
+Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos Chamados 001 a 009. A presença no catálogo indica que o comando foi estudado ou utilizado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.
 
 ## 1. Identificação e recursos do sistema
 
@@ -23,23 +23,43 @@ Lista consolidada dos comandos estudados e referenciados nas Aulas 01 e 02 e nos
 | `ip addr` / `ip -br addr` | Consultar interfaces e endereços IP |
 | `ip route` | Consultar tabela de roteamento e gateway padrão |
 | `ping -c 4 destino` | Testar conectividade local, gateway, IP externo ou DNS |
+| `cat /etc/resolv.conf` | Consultar o arquivo de resolução DNS configurado no sistema *(referência complementar)* |
+| `resolvectl status` | Consultar servidores DNS ativos por interface no Ubuntu Server (`systemd-resolved`) *(referência complementar)* |
+| `resolvectl query dominio` | Testar resolução de nomes diretamente pelo resolvedor DNS sem depender de ICMP *(referência complementar)* |
+| `getent hosts dominio` | Testar resolução de nomes pelo sistema (`/etc/hosts` e DNS) sem depender de ICMP *(referência complementar)* |
 | `sudo ss -tlnp` | Consultar portas TCP em escuta e processos associados |
 | `ssh -p 2222 usuario@127.0.0.1` | Conectar ao servidor Linux via porta redirecionada no host |
 
-## 3. Pacotes e serviços
+## 3. Processos, serviços e pacotes
 
 | Comando | Finalidade registrada |
 |---|---|
-| `sudo apt update` | Atualizar índices dos repositórios |
+| `ps aux` / `ps -ef` | Listar processos ativos, usuários, estados (`R`, `S`, `T`), consumo e relação `PID`/`PPID` |
+| `top` | Monitorar processos, carga média e consumo de CPU/memória em tempo real |
+| `htop` | Monitorar e gerenciar processos em interface interativa com visualização em árvore |
+| `jobs` | Listar tarefas suspensas ou em segundo plano controladas pela sessão atual do shell |
+| `bg [%n]` | Retomar uma tarefa suspensa em segundo plano |
+| `fg [%n]` | Retornar uma tarefa em segundo plano ou suspensa para o primeiro plano |
+| `kill [-15\|-9] PID` | Enviar sinais a um processo pelo `PID` (priorizando `SIGTERM`/15 antes de `SIGKILL`/9) |
+| `pkill [-sinal] padrao` | Enviar sinais a processos selecionados por nome ou critério |
+| `sudo apt update` | Atualizar índices dos repositórios sem instalar ou atualizar pacotes |
 | `apt list --upgradable` | Listar pacotes com atualizações disponíveis |
+| `apt policy pacote` | Consultar versão instalada, versão candidata e repositórios de origem do pacote |
 | `sudo apt upgrade [--simulate]` | Atualizar pacotes instalados (ou simular atualização) |
-| `sudo apt install pacote` | Instalar um pacote |
-| `systemctl status servico` | Consultar estado detalhado do serviço |
-| `systemctl is-active servico` | Verificar se o serviço está ativo |
-| `systemctl is-enabled servico` | Verificar se a inicialização automática está habilitada |
-| `sudo systemctl start\|stop\|restart servico` | Iniciar, parar ou reiniciar um serviço |
-| `sudo systemctl enable [--now] servico` | Habilitar inicialização automática (e opcionalmente iniciar) |
-| `sudo systemctl disable servico` | Desabilitar inicialização automática |
+| `sudo apt install pacote` | Instalar um pacote e suas dependências após conferência |
+| `sudo apt remove pacote` | Remover arquivos do pacote preservando arquivos de configuração |
+| `sudo apt purge pacote` | Remover o pacote e os arquivos de configuração gerenciados |
+| `sudo apt autoremove` | Remover explicitamente dependências órfãs não mais necessárias |
+| `systemctl status servico` | Consultar estado detalhado da unidade, `Main PID` e logs recentes |
+| `systemctl is-active servico` | Verificar se o serviço está ativo na execução atual |
+| `systemctl is-enabled servico` | Verificar se a inicialização automática no boot está habilitada |
+| `systemctl is-failed servico` | Verificar se a unidade encontra-se em estado de falha |
+| `sudo systemctl start\|stop\|reload\|restart servico` | Iniciar, parar, recarregar configuração ou reiniciar um serviço |
+| `sudo systemctl enable [--now] servico` | Habilitar inicialização automática no boot (e opcionalmente iniciar) |
+| `sudo systemctl disable servico` | Desabilitar inicialização automática no boot |
+| `journalctl -u servico -n 15 --no-pager` | Consultar os últimos registros de log de uma unidade específica sem paginador |
+| `journalctl -xeu servico --no-pager` | Consultar logs detalhados com mensagens explicativas para diagnóstico de falhas |
+| `sudo sshd -t` | Validar a sintaxe da configuração do OpenSSH (`/etc/ssh/sshd_config`) antes de `reload`/`restart` *(referência complementar)* |
 
 ## 4. Identidade, usuários, grupos e revogação
 
@@ -77,6 +97,7 @@ Lista consolidada dos comandos estudados e referenciados nas Aulas 01 e 02 e nos
 | `chgrp` | Alterar grupo proprietário |
 | `ls -l` / `ls -la` / `ls -ld` | Listar detalhes, arquivos ocultos e propriedades do diretório |
 | `cat` | Exibir conteúdo de arquivos |
+| `nano [arquivo]` / `sudo nano arquivo` | Editar arquivos de texto e configuração no terminal (`Ctrl+O` salvar, `Ctrl+X` sair) *(referência complementar)* |
 | `mv` | Mover ou renomear arquivos e diretórios |
 | `rm` | Excluir arquivos (conferir o alvo antes da execução) |
 
@@ -90,7 +111,7 @@ Lista consolidada dos comandos estudados e referenciados nas Aulas 01 e 02 e nos
 
 ---
 
-## Gerenciamento de arquivos e diretórios
+## 7. Gerenciamento de arquivos e diretórios
 
 ### Navegação
 
@@ -211,7 +232,7 @@ mv alertas.txt erros.txt informativos.txt relatorios/
 
 ---
 
-## Pesquisa de arquivos e diretórios
+## 8. Pesquisa de arquivos e diretórios
 
 ### find
 
@@ -331,7 +352,7 @@ locate status.txt
 
 ---
 
-## Visualização de conteúdo
+## 9. Visualização de conteúdo
 
 ### cat
 
@@ -418,7 +439,7 @@ wc -l sistema.log
 
 ---
 
-## Pesquisa textual
+## 10. Pesquisa textual
 
 ### grep
 
@@ -496,7 +517,7 @@ Esse exemplo complementar considera registros iniciados pelo horário, seguido d
 
 ---
 
-## Pipes e redirecionamentos
+## 11. Pipes e redirecionamentos
 
 ### Fluxos padrão
 
@@ -565,7 +586,7 @@ find /opt -type f > resultado.txt 2>&1
 
 ---
 
-## Escrita e manipulação de conteúdo
+## 12. Escrita e manipulação de conteúdo
 
 ### echo
 
@@ -611,7 +632,7 @@ echo "Conteudo" | sudo tee /caminho/protegido/arquivo.txt
 
 ---
 
-## Comparação de arquivos e validação
+## 13. Comparação de arquivos e validação
 
 ### diff
 
@@ -665,7 +686,7 @@ O stat permite consultar informações detalhadas sobre um arquivo, incluindo ta
 
 ---
 
-## Receitas práticas de administração Linux
+## 14. Receitas práticas de administração Linux
 
 ### Localizar arquivos de log
 
@@ -794,7 +815,82 @@ Resultado registrado no laboratório:
 
 ---
 
-## Consulta de documentação
+## 15. Processos, serviços e pacotes (Aula 04)
+
+### Monitoramento de processos (`ps`, `top`, `htop`)
+
+| Comando | Finalidade |
+|---|---|
+| `ps aux` | Exibir fotografia instantânea de todos os processos com usuário, CPU, memória e estado (`STAT`) |
+| `ps -ef` | Exibir todos os processos destacando `PID`, `PPID` e relação pai/filho |
+| `ps -eo pid,ppid,user,stat,%cpu,%mem,cmd --sort=-%cpu` | Consultar colunas específicas ordenadas por consumo de CPU |
+| `top` | Monitorar carga, CPU, memória e processos em tempo real |
+| `htop` | Monitorar processos interativamente com barras de recursos, filtro e visão em árvore |
+
+Exemplos:
+
+```bash
+ps aux
+ps -ef | grep -i sshd
+top
+htop
+```
+
+### Sinais e controle de jobs (`kill`, `pkill`, `jobs`, `bg`, `fg`)
+
+| Comando | Finalidade |
+|---|---|
+| `kill PID` / `kill -15 PID` | Solicitar encerramento gracioso (`SIGTERM`) permitindo limpeza segura pelo processo |
+| `kill -9 PID` | Forçar encerramento imediato (`SIGKILL`) apenas como último recurso quando `SIGTERM` não responde |
+| `pkill padrao` | Enviar sinal (`SIGTERM` por padrão) a processos correspondentes ao nome/critério (conferir antes com `pgrep -a`) |
+| `jobs` | Listar tarefas suspensas ou em segundo plano na sessão atual do terminal |
+| `bg %1` | Retomar em segundo plano uma tarefa suspensa com `Ctrl+Z` (estado `T`) |
+| `fg %1` | Trazer uma tarefa de volta ao primeiro plano no terminal |
+
+!!! warning "Encerramento seguro de processos"
+    Priorize sempre `kill PID` (`SIGTERM`, sinal `15`) antes de recorrer a `kill -9 PID` (`SIGKILL`, sinal `9`). Antes de utilizar `pkill`, confirme os alvos com `pgrep -a`.
+
+### Serviços e logs no `systemd` (`systemctl`, `journalctl`)
+
+| Comando | Finalidade |
+|---|---|
+| `systemctl status ssh` | Consultar estado detalhado da unit `ssh.service`, `Main PID`, habilitação e resumo de logs |
+| `systemctl is-active ssh` | Confirmar se o serviço está ativo no momento (`active`, `inactive` ou `failed`) |
+| `systemctl is-enabled ssh` | Confirmar se o serviço inicia automaticamente no boot (`enabled` ou `disabled`) |
+| `systemctl is-failed ssh` | Verificar se a unidade encontra-se marcada em falha (`failed`) |
+| `sudo systemctl reload ssh` | Recarregar configuração em serviço ativo sem derrubar o processo principal |
+| `sudo systemctl restart ssh` | Parar e iniciar novamente o serviço após correção de falha ou mudança estrutural |
+| `journalctl -u ssh -n 15 --no-pager` | Consultar os 15 últimos registros da unidade `ssh` sem paginação |
+| `journalctl -xeu ssh --no-pager` | Investigar detalhes completos de falhas da unidade com explicações adicionais |
+| `sudo sshd -t` | Validar a sintaxe do OpenSSH antes de aplicar `reload` ou `restart` *(referência complementar)* |
+
+!!! danger "Diagnóstico antes de reiniciar"
+    Após falha de um serviço por alteração de configuração, leia `systemctl status` e `journalctl -xeu <unidade> --no-pager` antes de executar `sudo systemctl restart`. Em serviços ativos que suportam recarga, prefira `reload`.
+
+### Gerenciamento de pacotes (`apt`, `apt policy`)
+
+| Comando | Finalidade |
+|---|---|
+| `sudo apt update` | Atualizar somente o índice de pacotes dos repositórios |
+| `apt policy pacote` | Verificar versão instalada, versão candidata e origem nos repositórios |
+| `sudo apt install pacote` | Instalar pacote e dependências após revisar o resumo exibido |
+| `sudo apt upgrade` | Atualizar pacotes instalados conforme índices atualizados |
+| `sudo apt remove pacote` | Remover o pacote mantendo arquivos de configuração (não executa `autoremove` automaticamente) |
+| `sudo apt purge pacote` | Remover o pacote e os arquivos de configuração gerenciados |
+| `sudo apt autoremove` | Remover explicitamente dependências órfãs após conferência da lista |
+
+Exemplos práticos do laboratório (`LAB-LINUX-01`):
+
+```bash
+sudo apt update
+apt policy tree
+sudo apt install tree
+sudo apt remove tree
+```
+
+---
+
+## 16. Consulta de documentação
 
 | Comando | Finalidade |
 |---|---|
@@ -817,11 +913,12 @@ help cd
 
 ---
 
-## Atalhos úteis do terminal
+## 17. Atalhos úteis do terminal
 
 | Atalho | Finalidade |
 |---|---|
-| Ctrl+C | Interromper o comando em primeiro plano |
+| Ctrl+C | Interromper o comando em primeiro plano (`SIGINT`) |
+| Ctrl+Z | Suspender o comando em primeiro plano para o estado `T` (`SIGTSTP`) |
 | Ctrl+D | Indicar fim da entrada ou encerrar o shell, conforme o contexto |
 | Ctrl+L | Limpar a visualização do terminal |
 | Ctrl+A | Mover o cursor para o início da linha |
@@ -833,9 +930,9 @@ help cd
 
 ---
 
-## Boas práticas na utilização de comandos
+## 18. Boas práticas na utilização de comandos
 
-- Confirmar o diretório atual com pwd.
+- Confirmar o diretório atual com `pwd`.
 - Validar arquivos e caminhos antes de realizar alterações.
 - Utilizar aspas em padrões de pesquisa.
 - Consultar a documentação quando necessário.
@@ -847,18 +944,22 @@ help cd
 - Preservar evidências durante investigações.
 - Documentar procedimentos e resultados.
 
-## Referências práticas
+## 19. Referências práticas
 
 - [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+- [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
 - [Chamado 008 — Análise de incidentes](../chamados/chamado-008.md)
+- [Chamado 009 — Falha no serviço SSH](../chamados/chamado-009.md)
 - [Base de troubleshooting](../troubleshooting/README.md)
 
 ---
 
-## 7. Navegação
+## 20. Navegação
 
 - [Página inicial](../index.md)
 - [Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
+- [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+- [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
 - [Catálogo de chamados](../chamados/README.md)
 - [Troubleshooting](../troubleshooting/README.md)

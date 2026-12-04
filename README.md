@@ -143,9 +143,21 @@ Essa abordagem permite desenvolver tanto competências técnicas quanto habilida
 
 [Consultar documentação da Aula 03](docs/aulas/aula-03-arquivos-e-diretorios.md)
 
+### Aula 04 — Processos, serviços e pacotes
+
+- Identificação e hierarquia de processos (`PID`, `PPID` e relação pai/filho).
+- Monitoramento de estados (`R`, `S`, `T`) e consumo de CPU/memória (`ps`, `top`, `htop`).
+- Envio de sinais com `kill` e `pkill`, priorizando encerramento gracioso (`SIGTERM`) antes de `SIGKILL`.
+- Controle de tarefas na sessão do terminal (`Ctrl+C`, `Ctrl+Z`, `jobs`, `bg`, `fg`).
+- Arquitetura do `systemd` (`PID 1`) e diferença entre `daemon` e `unit`.
+- Inspeção e controle de serviços (`systemctl status`, `is-active`, `is-enabled`, `is-failed`, `reload`, `restart`, `enable`, `disable`).
+- Diagnóstico de falhas de serviços por unidade com `journalctl -u` e `journalctl -xeu --no-pager`.
+- Gerenciamento de pacotes com `apt` (`update`, `upgrade`, `policy`, `install`, `remove`, `purge` e `autoremove`).
+
+[Consultar documentação da Aula 04](docs/aulas/aula-04-processos-servicos-pacotes.md)
+
 ### Próximos conteúdos
 
-- Aula 04 — Processos, serviços e pacotes.
 - Aula 05 — Logs e diagnóstico.
 
 ## Progresso dos estudos
@@ -155,7 +167,7 @@ Essa abordagem permite desenvolver tanto competências técnicas quanto habilida
 | 01 | Fundamentos Linux | Concluída |
 | 02 | Usuários, grupos e permissões | Concluída |
 | 03 | Arquivos e diretórios | Concluída |
-| 04 | Processos, serviços e pacotes | Planejada |
+| 04 | Processos, serviços e pacotes | Concluída |
 | 05 | Logs e diagnóstico | Planejada |
 
 ## Simulações de chamados técnicos
@@ -174,6 +186,7 @@ Cada registro apresenta o contexto do atendimento, os procedimentos realizados, 
 | [006](docs/chamados/chamado-006.md) | Provisionamento e revogação de acesso técnico |
 | [007](docs/chamados/chamado-007.md) | Investigação de permissões em arquivos e diretórios |
 | [008](docs/chamados/chamado-008.md) | Coleta de evidências, análise de logs e diagnóstico de incidentes |
+| [009](docs/chamados/chamado-009.md) | Diagnóstico de falha no serviço SSH após manutenção de configuração |
 
 [Consultar catálogo completo de chamados](docs/chamados/README.md)
 
@@ -238,17 +251,18 @@ O atendimento foi documentado mantendo o incidente em investigação.
 | Categoria | Comandos |
 |---|---|
 | Identificação do sistema | `hostname`, `whoami`, `id`, `uptime` |
-| Recursos computacionais | `free`, `df`, `top` |
-| Rede | `ip`, `ping`, `ss` |
-| Gerenciamento de pacotes | `apt` |
-| Serviços | `systemctl` |
+| Recursos computacionais | `free`, `df`, `top`, `htop` |
+| Processos, sinais e jobs | `ps`, `top`, `htop`, `pgrep`, `kill`, `pkill`, `jobs`, `bg`, `fg` |
+| Rede e DNS | `ip`, `ping`, `ss`, `resolvectl`, `getent hosts` |
+| Gerenciamento de pacotes | `apt`, `apt policy` |
+| Serviços e logs de unidade | `systemctl`, `journalctl`, `sshd -t` |
 | Usuários | `adduser`, `usermod`, `userdel`, `passwd`, `chage` |
 | Grupos | `groupadd`, `groups`, `gpasswd`, `getent` |
 | Permissões | `chmod`, `chown`, `chgrp` |
 | Navegação | `pwd`, `cd`, `ls` |
 | Arquivos e diretórios | `mkdir`, `touch`, `cp`, `mv`, `rm`, `rmdir` |
 | Pesquisa de arquivos | `find`, `locate`, `updatedb` |
-| Visualização de conteúdo | `cat`, `less`, `head`, `tail` |
+| Visualização e edição de conteúdo | `cat`, `less`, `head`, `tail`, `nano` |
 | Pesquisa textual | `grep` |
 | Contagem de registros | `wc` |
 | Comparação de arquivos | `diff` |
@@ -275,6 +289,9 @@ Entre os cenários abordados nas atividades estão:
 - Redirecionamento incorreto de conteúdo.
 - Geração de relatórios vazios.
 - Interpretação de códigos de saída.
+- Falhas na inicialização de serviços no `systemd` após alteração de configuração.
+- Processos suspensos (`T`) e encerramento seguro com sinais.
+- Diferença entre `apt remove`, `apt purge` e limpeza explícita com `apt autoremove`.
 
 [Consultar base de troubleshooting](docs/troubleshooting/README.md)
 
@@ -300,6 +317,7 @@ administracao-de-sistemas-linux/
 │   │   ├── aula-01-fundamentos-linux.md
 │   │   ├── aula-02-usuarios-grupos-permissoes.md
 │   │   ├── aula-03-arquivos-e-diretorios.md
+│   │   ├── aula-04-processos-servicos-pacotes.md
 │   │   └── planejamento-aulas-03-a-05.md
 │   ├── chamados/
 │   │   ├── README.md
@@ -310,7 +328,8 @@ administracao-de-sistemas-linux/
 │   │   ├── chamado-005.md
 │   │   ├── chamado-006.md
 │   │   ├── chamado-007.md
-│   │   └── chamado-008.md
+│   │   ├── chamado-008.md
+│   │   └── chamado-009.md
 │   ├── comandos/
 │   │   └── catalogo-de-comandos.md
 │   ├── troubleshooting/

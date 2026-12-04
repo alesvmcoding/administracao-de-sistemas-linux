@@ -28,20 +28,18 @@
 
 ## 1. Objetivo
 
-Desenvolver conhecimentos fundamentais de administração
-de servidores Linux, utilizando um ambiente de laboratório
-para simular situações encontradas no cotidiano de
-profissionais de suporte técnico e infraestrutura.
+Desenvolver conhecimentos fundamentais de administração de servidores Linux, utilizando um ambiente de laboratório para simular situações encontradas no cotidiano de profissionais de suporte técnico e infraestrutura.
+
+Na prática corporativa, a primeira responsabilidade de um administrador ao conectar-se a um servidor — seja para uma manutenção planejada ou para atender um incidente crítico — é **reconhecer o terreno antes de agir**: confirmar em qual máquina está, com qual usuário, como estão memória, disco e CPU, se a rede e o DNS respondem e se o acesso remoto (SSH) está íntegro. Sem esse levantamento disciplinado, aumenta o risco de executar alterações no servidor errado ou atacar um sintoma sem entender a causa.
 
 Esta etapa contempla:
 
-- Identificação de ambientes Linux.
-- Análise de recursos computacionais.
-- Diagnóstico de conectividade.
-- Gerenciamento de pacotes.
-- Administração de serviços.
-- Configuração de acesso remoto.
-- Resolução de problemas técnicos.
+- Identificação de ambientes Linux e leitura de informações do sistema operacional.
+- Análise prática de recursos computacionais (RAM, swap, disco, carga média e processos).
+- Diagnóstico progressivo de conectividade em camadas e resolução de nomes (DNS).
+- Gerenciamento básico de pacotes com `apt`.
+- Administração de serviços com `systemctl` e configuração de acesso remoto via OpenSSH.
+- Compreensão da estrutura de diretórios Linux e raciocínio de troubleshooting.
 
 ## 2. Ambiente de laboratório
 
@@ -91,9 +89,16 @@ id
 cat /etc/os-release
 ```
 
-Esses comandos permitem realizar o levantamento inicial
-das características do ambiente antes de iniciar uma
-atividade administrativa ou investigação técnica.
+Esses comandos permitem realizar o levantamento inicial das características do ambiente antes de iniciar qualquer atividade administrativa ou investigação técnica.
+
+**Como interpretar o que observar em cada saída:**
+
+| Comando | O que observar na saída | Por que isso importa antes de agir |
+|---|---|---|
+| `hostname` | Nome lógico do servidor (ex.: `LAB-LINUX-01`) | Evita o erro grave de aplicar comandos no servidor errado quando há múltiplas abas SSH abertas |
+| `whoami` | Nome do usuário da sessão atual (ex.: `lab_user`) | Confirma se você está como usuário comum ou como `root` antes de rodar operações sensíveis |
+| `id` | `uid`, `gid` e lista `groups` (incluindo `sudo`, quando houver) | Mostra exatamente quais permissões de grupo e delegações administrativas a conta possui |
+| `cat /etc/os-release` | Campos `NAME`, `VERSION_ID` e `PRETTY_NAME` | Identifica a distribuição e a versão (ex.: Ubuntu Server), definindo o gerenciador de pacotes (`apt`) e o comportamento padrão dos serviços |
 
 ### 3.3. Análise de recursos
 
@@ -103,6 +108,15 @@ df -h /
 uptime
 top
 ```
+
+**Para que serve cada comando e como ler seus indicadores:**
+
+| Comando | O que analisa | O que observar na saída | Sinal de alerta operacional |
+|---|---|---|---|
+| `free -h` | Memória RAM e `swap` em formato legível (`-h`) | Principalmente `available` (disponível real) e `swap used` | `available` muito baixo acompanhado de crescimento contínuo na `swap` |
+| `df -h /` | Ocupação do sistema de arquivos raiz (`/`) | Colunas `Size`, `Used`, `Avail`, `Use%` e `Mounted on` | `Use%` próximo de `90%–100%` (disco cheio impede gravação de logs, travando serviços e logins) |
+| `uptime` | Tempo ligado, usuários logados e `load average` (últimos 1, 5 e 15 minutos) | Comparar os três números do `load average` com a quantidade de vCPUs (no `LAB-LINUX-01`, `2` vCPUs) | Carga sustentada acima do número de núcleos indica fila de processos aguardando CPU ou E/S |
+| `top` | Processos e consumo em tempo real | Cabeçalho de CPU/memória e processos no topo da lista (`%CPU`, `%MEM`, `COMMAND`) | Um único processo consumindo CPU ou memória de forma anormal e contínua |
 
 ### 3.4. Interpretação da memória RAM
 
@@ -130,6 +144,8 @@ a utilização de swap e o comportamento dos processos.
 | `ip -br addr` | Consultar interfaces de forma resumida |
 | `ip route` | Consultar tabela de roteamento |
 | `ping` | Realizar testes de conectividade |
+| `resolvectl status` / `resolvectl query` | Consultar servidores DNS ativos e testar resolução de nomes *(referência complementar no Ubuntu)* |
+| `getent hosts` | Testar resolução de nomes pelo sistema (`/etc/hosts` e DNS) sem depender de ICMP *(referência complementar)* |
 
 ### 4.2. Identificação das configurações de rede
 
@@ -137,6 +153,11 @@ a utilização de swap e o comportamento dos processos.
 ip -br addr
 ip route
 ```
+
+**Como interpretar as saídas:**
+
+- Em `ip -br addr`, observar três colunas: **nome da interface** (`lo` para loopback, `enp0s3` para rede), **estado operacional** (`UP` indica interface ativa; `DOWN` indica desativada) e **endereço IP/máscara** (ex.: `10.0.2.15/24`). Se a interface estiver `DOWN` ou sem endereço IPv4, nenhum teste externo funcionará.
+- Em `ip route`, procurar a linha iniciada por `default via <IP> dev <interface>` (no laboratório, `default via 10.0.2.2 dev enp0s3`). Ela informa qual é o **gateway padrão** — a porta de saída do servidor para alcançar redes externas. Sem rota padrão, o servidor só fala com a própria rede local.
 
 ### 4.3. Testes de conectividade
 
@@ -147,31 +168,64 @@ ping -c 4 8.8.8.8
 ping -c 4 google.com
 ```
 
-| Destino | Objetivo |
+*(A opção `-c 4` limita o teste a 4 pacotes; sem ela, o `ping` no Linux executa indefinidamente até ser interrompido com `Ctrl+C`.)*
+
+| Destino | Camada testada | O que significa se **falhar** |
+|---|---|---|
+| `127.0.0.1` | Comunicação local (loopback) | Falha na pilha de rede local do próprio sistema operacional |
+| `10.0.2.2` | Comunicação com o gateway | Problema na interface local, cabo/rede virtual, IP/máscara incorretos ou bloqueio local |
+| `8.8.8.8` | Conectividade externa por IP | Falha de rota padrão, saída NAT/roteador, link de internet ou bloqueio de ICMP |
+| `google.com` | Resolução de nomes (DNS) + saída | Se o IP externo respondeu mas o domínio falhou, o foco imediato é o **DNS** |
+
+### 4.4. Como pensar a sequência de diagnóstico de rede
+
+A lógica do troubleshooting de rede é **partir sempre de dentro para fora** (do próprio servidor até a internet), eliminando uma camada por vez para não perder tempo investigando o ponto errado:
+
+1. Identificar a interface de rede e confirmar estado `UP` (`ip -br addr`).
+2. Confirmar se há endereço IP atribuído.
+3. Confirmar a existência da rota padrão / gateway (`ip route`).
+4. Testar o loopback (`127.0.0.1`) — valida a pilha TCP/IP local.
+5. Testar o gateway (`10.0.2.2`) — valida a saída para a rede local/NAT.
+6. Testar um endereço IP externo (`8.8.8.8`) — valida roteamento e acesso externo sem depender de DNS.
+7. Testar um nome de domínio (`google.com` e `resolvectl query` / `getent hosts`) — valida resolução de nomes (DNS).
+
+### 4.5. Diagnóstico e tratativa de possíveis problemas de DNS
+
+Quando a comunicação com um endereço IP externo funciona (`ping -c 4 8.8.8.8`), mas a resolução de nomes apresenta falha (`ping -c 4 google.com`), o DNS deve ser investigado de forma estruturada.
+
+A ausência de resposta ao `ping`, isoladamente, não comprova indisponibilidade, pois o protocolo ICMP pode estar bloqueado. Por isso, a continuidade da análise verifica os servidores DNS configurados, o serviço resolvedor local e a resolução direta de nomes sem depender de ICMP *(procedimento técnico de referência complementar)*:
+
+```bash
+# 1. Conferir a configuração de resolução apontada pelo sistema
+cat /etc/resolv.conf
+
+# 2. Consultar os servidores DNS ativos por interface no Ubuntu Server
+resolvectl status
+
+# 3. Testar a resolução de nomes diretamente, sem depender de ICMP
+resolvectl query google.com
+getent hosts google.com
+
+# 4. Verificar o estado e os logs do serviço resolvedor local
+systemctl status systemd-resolved
+journalctl -u systemd-resolved -n 15 --no-pager
+```
+
+**Como interpretar e agir conforme a causa identificada:**
+
+| Achado no diagnóstico | Ação corretiva de referência |
 |---|---|
-| 127.0.0.1 | Testar a comunicação local |
-| 10.0.2.2 | Testar a comunicação com o gateway |
-| 8.8.8.8 | Avaliar a conectividade externa |
-| google.com | Avaliar resolução de nomes e conectividade |
+| `systemd-resolved` parado (`inactive`) ou em falha (`failed`) | Ler os logs com `journalctl -u systemd-resolved -n 15 --no-pager`, corrigir eventual erro apontado e restabelecer com `sudo systemctl restart systemd-resolved` |
+| `resolvectl status` não exibe nenhum servidor DNS na interface (`enp0s3`) | Conferir a conectividade/configuração de rede do ambiente (no laboratório, a interface NAT do VirtualBox e a rede do host) e inspecionar em leitura os arquivos em `/etc/netplan/` com `ls -l /etc/netplan/` e `cat` antes de planejar ajuste de rede |
+| `resolvectl query google.com` resolve o IP, mas `ping google.com` falha | O DNS está funcional; o bloqueio é no tráfego ICMP (firewall ou política de rede), não na resolução de nomes |
 
-### 4.4. Sequência de diagnóstico
+**Validação pós-tratativa:**
 
-1. Identificar a interface de rede.
-2. Verificar o endereço IP.
-3. Verificar a rota padrão.
-4. Testar o loopback.
-5. Testar o gateway.
-6. Testar um endereço IP externo.
-7. Testar um nome de domínio.
-
-### 4.5. Identificação de possíveis problemas de DNS
-
-Quando a comunicação com um endereço IP externo funciona,
-mas a resolução de nomes apresenta falha, o DNS deve ser
-considerado durante a investigação.
-
-A ausência de resposta ao ping, isoladamente, não comprova
-indisponibilidade, pois o protocolo ICMP pode estar bloqueado.
+```bash
+resolvectl status
+getent hosts google.com
+ping -c 4 google.com
+```
 
 ## 5. Gerenciamento de pacotes
 
@@ -271,8 +325,16 @@ systemctl is-enabled ssh
 sudo ss -tlnp
 ```
 
-Durante o laboratório, o serviço SSH foi instalado,
-iniciado e habilitado para inicialização automática.
+**Como interpretar `sudo ss -tlnp`:**
+
+- `-t`: mostra somente conexões/portas TCP.
+- `-l`: lista apenas portas em estado de escuta (`LISTEN`), ou seja, serviços aguardando conexões.
+- `-n`: exibe números de porta (`22`) em vez de traduzir para nomes, agilizando a leitura.
+- `-p`: mostra o processo e o `PID` dono da porta (exige `sudo` para exibir processos de outros usuários, como o `sshd`).
+
+Ao ver o endereço `0.0.0.0:22` (ou `[::]:22`) em estado `LISTEN` associado ao `sshd`, confirma-se que o servidor está efetivamente pronto para aceitar conexões SSH na rede.
+
+Durante o laboratório, o serviço SSH foi instalado, iniciado e habilitado para inicialização automática.
 
 ## 7. Gerenciamento de serviços
 
@@ -368,9 +430,16 @@ diretórios do sistema de arquivos Linux.
 | `/usr` | Programas e recursos do sistema |
 | `/opt` | Aplicações e recursos adicionais |
 
-O conhecimento dessa estrutura auxilia na localização
-de configurações, aplicações, registros e arquivos
-durante atividades de administração e troubleshooting.
+O conhecimento dessa estrutura acelera drasticamente a resposta a incidentes: quando um serviço apresenta erro de comportamento, o administrador vai direto a `/etc` (configurações) e `/var/log` (registros); quando uma aplicação de terceiros precisa de manutenção, verifica `/opt`; quando há suspeita de disco cheio por arquivos temporários ou logs, avalia `/tmp` e `/var/log`.
+
+### 9.1. Como pensar como administrador Linux na Aula 01
+
+Ao encerrar esta etapa, o modelo mental consolidado para qualquer atendimento inicial segue quatro perguntas em ordem:
+
+1. **Onde estou e quem sou?** (`hostname`, `whoami`, `id`, `cat /etc/os-release`) — garante contexto antes de mexer no sistema.
+2. **O servidor tem recursos saudáveis?** (`free -h`, `df -h /`, `uptime`, `top`) — verifica se falta RAM (`available`), disco (`Use%`) ou CPU antes de culpar a aplicação.
+3. **A comunicação de rede e DNS está íntegra?** (`ip -br addr`, `ip route`, `ping` progressivo, `resolvectl status`/`query`, `getent hosts`) — isola exatamente em qual camada a comunicação para.
+4. **O serviço está ativo, habilitado e escutando na porta certa?** (`systemctl status`/`is-active`/`is-enabled`, `sudo ss -tlnp`) — separa falhas internas do serviço de falhas de rede/NAT.
 
 ## 10. Troubleshooting
 
@@ -444,13 +513,51 @@ com o servidor virtualizado.
 
 **Solução**
 
-Configuração do serviço SSH e do redirecionamento
-de portas no VirtualBox.
+Aplicar a ação correspondente à causa identificada no diagnóstico:
+
+| Causa identificada | Ação corretiva de referência |
+|---|---|
+| Pacote `openssh-server` ausente (`apt policy openssh-server`) | `sudo apt update` e `sudo apt install openssh-server -y` |
+| Serviço inativo ou desabilitado no boot | `sudo systemctl enable --now ssh` |
+| Serviço em falha (`failed`) | Ler `journalctl -xeu ssh --no-pager` antes de reiniciar; validar sintaxe com `sudo sshd -t` e reiniciar com `sudo systemctl restart ssh` |
+| Porta TCP `22` ausente em `sudo ss -tlnp` | Verificar status e logs do `ssh.service` para confirmar se o daemon `sshd` subiu corretamente |
+| Serviço ativo no Linux, mas conexão recusada no host | Conferir a regra NAT no VirtualBox (`127.0.0.1:2222` → porta convidado `22`) e a opção `-p 2222` no comando `ssh` |
+
+**Validação:** confirmar `systemctl is-active ssh` (`active`), `systemctl is-enabled ssh` (`enabled`), `sudo ss -tlnp` (TCP `22`) e nova conexão remota via `ssh -p 2222 lab_user@127.0.0.1`.
 
 **Aprendizado**
 
 Compreensão da relação entre serviços, portas de rede,
 virtualização e acesso remoto.
+
+### 10.4. Falha na resolução de nomes (DNS)
+
+**Sintoma**
+
+O servidor alcança endereços IP externos (`ping -c 4 8.8.8.8`), mas falha ao acessar destinos por nome de domínio (`ping -c 4 google.com`).
+
+**Diagnóstico**
+
+```bash
+cat /etc/resolv.conf
+resolvectl status
+resolvectl query google.com
+getent hosts google.com
+systemctl status systemd-resolved
+journalctl -u systemd-resolved -n 15 --no-pager
+```
+
+**Solução / Orientação técnica**
+
+- Se o serviço `systemd-resolved` estiver inativo ou com falha, verificar os logs e restabelecer com `sudo systemctl restart systemd-resolved` (e `sudo systemctl enable systemd-resolved` se desabilitado).
+- Se não houver servidor DNS listado para a interface (`enp0s3`), verificar a entrega de rede/NAT no VirtualBox e no host e consultar a configuração de rede em `/etc/netplan/` antes de aplicar correções autorizadas.
+- Validar a recuperação com `resolvectl query google.com`, `getent hosts google.com` e `ping -c 4 google.com`.
+
+**Aprendizado**
+
+Identificar que a falha é de DNS é apenas a primeira etapa: é necessário verificar o serviço resolvedor (`systemd-resolved`), os servidores DNS ativos na interface (`resolvectl status`) e validar a resolução de nomes sem depender apenas do protocolo ICMP.
+
+**Referência:** [Chamado 002](../chamados/chamado-002.md#103-falha-na-resolução-de-nomes-dns).
 
 ## 11. Atividades práticas
 

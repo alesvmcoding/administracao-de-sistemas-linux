@@ -64,7 +64,7 @@ Este projeto tem como objetivo desenvolver conhecimentos em administração de s
 | 01 | [Fundamentos Linux](aulas/aula-01-fundamentos-linux.md) | Concluída |
 | 02 | [Usuários, grupos e permissões](aulas/aula-02-usuarios-grupos-permissoes.md) | Concluída |
 | 03 | [Arquivos e diretórios](aulas/aula-03-arquivos-e-diretorios.md) | Concluída |
-| 04 | Processos, serviços e pacotes | Planejada |
+| 04 | [Processos, serviços e pacotes](aulas/aula-04-processos-servicos-pacotes.md) | Concluída |
 | 05 | Logs e diagnóstico | Planejada |
 
 ### Aula 01 — Fundamentos Linux
@@ -85,6 +85,12 @@ Manipulação de arquivos, pesquisa de conteúdo, expressões regulares, redirec
 
 [Consultar Aula 03 :material-arrow-right:](aulas/aula-03-arquivos-e-diretorios.md)
 
+### Aula 04 — Processos, serviços e pacotes
+
+Monitoramento de processos, sinais e controle de jobs, gerenciamento de serviços com `systemd` e `journalctl`, e administração de pacotes com `apt`.
+
+[Consultar Aula 04 :material-arrow-right:](aulas/aula-04-processos-servicos-pacotes.md)
+
 ## Ambiente de laboratório
 
 | Recurso | Configuração |
@@ -103,15 +109,15 @@ Manipulação de arquivos, pesquisa de conteúdo, expressões regulares, redirec
 
 ```mermaid
 flowchart TD
-    A[Computador Host] --> B[Oracle VirtualBox]
-    B --> C[Ubuntu Server]
-    A -->|SSH - Porta 2222| C
-    C --> D[Administração de sistemas]
-    C --> E[Simulações de incidentes]
-    D --> F[Documentação técnica]
+    A["Computador Host"] --> B["Oracle VirtualBox"]
+    B --> C["Ubuntu Server"]
+    A -->|"SSH - Porta 2222"| C
+    C --> D["Administração de sistemas"]
+    C --> E["Simulações de incidentes"]
+    D --> F["Documentação técnica"]
     E --> F
-    F --> G[GitHub]
-    G --> H[Portal MkDocs]
+    F --> G["GitHub"]
+    G --> H["Portal MkDocs"]
 ```
 
 ## Metodologia de aprendizagem
@@ -120,13 +126,13 @@ O projeto utiliza uma metodologia orientada à prática, na qual os conhecimento
 
 ```mermaid
 flowchart TD
-    A[Fundamentos teóricos] --> B[Comandos e conceitos]
-    B --> C[Atividades práticas]
-    C --> D[Simulação de chamados]
-    D --> E[Investigação e diagnóstico]
-    E --> F[Validação técnica]
-    F --> G[Documentação]
-    G --> H[Versionamento e publicação]
+    A["Fundamentos teóricos"] --> B["Comandos e conceitos"]
+    B --> C["Atividades práticas"]
+    C --> D["Simulação de chamados"]
+    D --> E["Investigação e diagnóstico"]
+    E --> F["Validação técnica"]
+    F --> G["Documentação"]
+    G --> H["Versionamento e publicação"]
 ```
 
 ## Chamados técnicos
@@ -143,6 +149,7 @@ Os chamados documentam situações práticas relacionadas à administração de 
 | [006](chamados/chamado-006.md) | Provisionamento e revogação de acesso técnico |
 | [007](chamados/chamado-007.md) | Investigação de permissões |
 | [008](chamados/chamado-008.md) | Coleta de evidências e análise de incidentes |
+| [009](chamados/chamado-009.md) | Diagnóstico de falha no serviço SSH após manutenção de configuração |
 
 ## Destaque — Chamado 008
 

@@ -334,9 +334,38 @@ ls -ld /opt
 ls -ld /opt/lab_monitoramento
 ```
 
-**Orientação técnica**
+**Procedimento corretivo de referência**
 
-Validar a identidade do usuário, os grupos atribuídos e as permissões do diretório antes de realizar alterações.
+Aplicar a correção conforme a causa confirmada no diagnóstico:
+
+- **Usuário não associado ao grupo `monitoramento`:**
+
+```bash
+sudo usermod -aG monitoramento analista01
+```
+
+  *(Encerrar a sessão ativa do usuário e iniciar nova sessão para que o grupo seja reconhecido.)*
+
+- **Grupo proprietário do diretório incorreto:**
+
+```bash
+sudo chgrp monitoramento /opt/lab_monitoramento
+```
+
+- **Ausência de permissão de leitura ou travessia (`r-x`) para o grupo:**
+
+```bash
+sudo chmod 750 /opt/lab_monitoramento
+```
+
+**Validação**
+
+```bash
+id analista01
+ls -ld /opt/lab_monitoramento
+```
+
+Repetir o teste de acesso como `analista01` (`su - analista01`, `cd /opt/lab_monitoramento`, `ls`).
 
 ### 10.2. Usuário acessa o diretório, mas não consegue ler o arquivo
 
@@ -402,6 +431,31 @@ ls -l /opt/lab_monitoramento/relatorio.txt
 - Grupos atribuídos ao usuário.
 - Existência de privilégios adicionais.
 - Existência de ACLs ou outras configurações de acesso.
+
+**Procedimento corretivo de referência**
+
+Remover permissões excessivas e restaurar propriedade e modos conforme o princípio do menor privilégio:
+
+```bash
+# Restaurar proprietário e grupo proprietário esperados
+sudo chown lab_user:monitoramento /opt/lab_monitoramento
+sudo chown lab_user:monitoramento /opt/lab_monitoramento/relatorio.txt
+
+# Remover escrita do grupo no diretório (impedindo criar, renomear e excluir) e no arquivo
+sudo chmod 750 /opt/lab_monitoramento
+sudo chmod 640 /opt/lab_monitoramento/relatorio.txt
+```
+
+Se `sudo -l -U analista01` revelar privilégio administrativo indevido, revogar a associação ao grupo `sudo` (`sudo gpasswd -d analista01 sudo`).
+
+**Validação**
+
+```bash
+ls -ld /opt/lab_monitoramento
+ls -l /opt/lab_monitoramento/relatorio.txt
+```
+
+Retestar as operações de escrita, criação, renomeação e exclusão como `analista01` para confirmar que estão negadas.
 
 **Aprendizado**
 

@@ -6,17 +6,62 @@ Esta seção centraliza os cenários de diagnóstico documentados nos laboratór
 
 Nenhum incidente histórico completo (com transcrição integral de terminal do início ao fim) foi recuperado dos primeiros laboratórios. Os cenários abaixo representam problemas e correções documentados como referência técnica a partir das aulas e chamados reconstruídos ou parcialmente recuperados.
 
-## 2. Casos documentados por tema
+## 2. Como pensar um troubleshooting Linux (Aulas 01 a 04)
 
-### 2.1. Fundamentos, rede e serviços (Aula 01)
+Administrar servidores Linux com segurança significa **investigar antes de alterar**. Em qualquer incidente real, o administrador pensa por camadas — partindo do contexto do servidor e das evidências objetivas até chegar à causa raiz, sem reiniciar serviços às cegas ou aplicar permissões inseguras para "fazer funcionar".
+
+### 2.1. Fluxo mental de investigação
+
+```mermaid
+flowchart TD
+    A["Sintoma relatado"] --> B["1. Confirmar servidor e usuário (hostname, whoami, id)"]
+    B --> C["2. Conferir saúde básica (free -h, df -h /, uptime)"]
+    C --> D["3. Isolar a camada afetada"]
+    D --> E["Rede / DNS"]
+    D --> F["Permissões / Acessos"]
+    D --> G["Arquivos / Logs"]
+    D --> H["Processos / Serviços / Pacotes"]
+    E --> I["Coletar evidência e ler logs antes de alterar"]
+    F --> I
+    G --> I
+    H --> I
+    I --> J["Aplicar menor correção segura"]
+    J --> K["Validar resultado e persistência"]
+    K --> L["Documentar causa, evidências e aprendizado"]
+```
+
+### 2.2. Matriz de decisão rápida por sintoma
+
+| Sintoma observado | Pergunta-chave do administrador | Primeiros comandos | O que NÃO fazer |
+|---|---|---|---|
+| **Servidor lento ou travando** | Falta RAM (`available`), disco (`Use%`) ou há processo saturando CPU? | `uptime`, `free -h`, `df -h /`, `top`, `ps -eo pid,ppid,user,stat,%cpu,%mem,cmd --sort=-%cpu` | Não reiniciar o servidor às cegas nem usar `kill -9` sem tentar `SIGTERM` (`kill PID`) antes |
+| **Sem internet ou domínio não resolve** | Em qual camada a comunicação para: loopback, gateway, IP externo ou DNS? | `ip -br addr`, `ip route`, `ping -c 4` progressivo, `cat /etc/resolv.conf`, `resolvectl status`, `resolvectl query`, `getent hosts`, `systemctl status systemd-resolved` | Não assumir falha de DNS sem testar `resolvectl query`/`getent hosts`, pois o `ping` pode ter ICMP bloqueado |
+| **SSH recusado ou serviço caiu após manutenção** | O que o log do serviço diz sobre o motivo da falha? A porta está em escuta? | `systemctl status ssh`, `journalctl -xeu ssh --no-pager`, `sudo sshd -t`, `sudo ss -tlnp`, conferir NAT (`2222→22`) | Não repetir `sudo systemctl restart` às cegas sem ler `journalctl -xeu`, nem esquecer de validar `is-enabled` |
+| **`Permission denied` em arquivo ou diretório** | Quais grupos estão ativos na sessão? Falta `x` no diretório pai ou dono/grupo está errado? | `whoami`, `id`, `pwd`, `ls -ld`, `ls -l`, testar sem `sudo` | Não aplicar `chmod 777` nem usar `sudo` apenas para contornar erro de caminho ou proprietário |
+| **Desligamento / revogação de usuário** | As 5 camadas (senha, expiração, grupos, sessões/processos e retenção) foram tratadas? | `sudo passwd -l`/`-S`, `sudo usermod --expiredate 1`, `sudo chage -l`, `sudo gpasswd -d`, `who \| grep -w`, `pgrep -a -u`, `ls -ld /home/...` | Não parar apenas no `passwd -l` nem executar `userdel -r` quando há política de retenção |
+| **Análise de incidentes em arquivos de log** | A evidência original está preservada? O filtro foi testado antes de gravar? | `find`, `cp -p`, `wc -l`, `head`/`tail`, `less`, `grep -E "ERROR\|WARNING"`, `diff` + `echo $?` | Não redirecionar (`>`) sobre o arquivo de origem, não deixar `\|` sem aspas e não declarar causa raiz sem prova |
+| **Instalação, atualização ou remoção de software** | O índice está atualizado? Quais dependências serão afetadas? Preciso manter configs? | `sudo apt update`, `apt policy pacote`, revisar resumo antes de `install`/`upgrade`/`remove`/`purge` | Não confirmar `upgrade` ou `autoremove` sem ler a lista de pacotes que serão alterados ou removidos |
+
+### 2.3. Checklist mental antes de encerrar qualquer chamado
+
+1. **Validei a correção na prática?** (ex.: `systemctl is-active` + `is-enabled`, `getent hosts`, reteste como usuário real sem `sudo`, `diff` + `echo $?`).
+2. **A solução sobrevive a uma reinicialização do servidor?** (serviço `enabled`, não apenas `active`).
+3. **Preservei os dados e evidências originais?** (sem alterações destrutivas desnecessárias).
+4. **Diferenciei fatos comprovados de hipóteses?** (se a causa raiz não foi confirmada, manter o chamado em investigação).
+5. **Registrei comandos, resultados e aprendizados?** (para resposta mais rápida em incidentes futuros).
+
+## 3. Casos documentados por tema
+
+### 3.1. Fundamentos, rede e serviços (Aula 01)
 
 | Problema | Causa principal | Referência |
 |---|---|---|
 | Comando `cat` aparentemente travado | Executado sem argumento, aguardando entrada padrão (`Ctrl+C`/`Ctrl+D`) | [Aula 01](../aulas/aula-01-fundamentos-linux.md#101-comando-cat-aparentemente-travado) |
 | Sintaxe incorreta do `systemctl` | Ordem invertida (`systemctl ssh status` vs `systemctl status ssh`) | [Aula 01](../aulas/aula-01-fundamentos-linux.md#102-sintaxe-incorreta-do-systemctl) |
-| Falha de acesso remoto via SSH | Serviço, porta TCP 22, rede NAT ou redirecionamento 2222→22 | [Chamado 002](../chamados/chamado-002.md#102-falha-de-conexão-ssh) |
+| Falha de acesso remoto via SSH | Pacote ausente, serviço inativo/em falha, porta TCP `22` ou redirecionamento NAT `2222→22` | [Chamado 002](../chamados/chamado-002.md#102-falha-de-conexão-ssh) |
+| Falha na resolução de nomes (DNS) | `systemd-resolved` parado/em falha, interface sem servidor DNS (`resolvectl status`) ou bloqueio ICMP | [Chamado 002](../chamados/chamado-002.md#103-falha-na-resolução-de-nomes-dns) |
 
-### 2.2. Usuários, grupos e permissões (Aula 02)
+### 3.2. Usuários, grupos e permissões (Aula 02)
 
 | Problema | Causa principal | Referência |
 |---|---|---|
@@ -28,7 +73,17 @@ Nenhum incidente histórico completo (com transcrição integral de terminal do 
 | Parâmetro de expiração incorreto | Uso de `passwd --expiredate` no lugar de `usermod --expiredate` | [Chamado 007](../chamados/chamado-007.md#74-parâmetro-de-expiração-incorreto) |
 | Consulta incorreta de sessões | Uso de `who usuario` no lugar de `who \| grep -w usuario` | [Chamado 007](../chamados/chamado-007.md#75-consulta-incorreta-de-sessões) |
 
-## 3. Modelo padrão para novos registros
+### 3.3. Processos, serviços e pacotes (Aula 04)
+
+| Problema | Causa principal | Referência |
+|---|---|---|
+| Falha no `ssh.service` após manutenção de configuração | Reinicialização às cegas sem leitura prévia de `systemctl status` e `journalctl -xeu ssh --no-pager` | [Chamado 009](../chamados/chamado-009.md#81-reinicialização-às-cegas-repetindo-a-falha) |
+| Serviço ativo mas indisponível após reboot | Execução atual (`start`/`restart`) não habilita inicialização no boot (`enable`) | [Chamado 009](../chamados/chamado-009.md#82-serviço-ativo-no-momento-mas-desabilitado-no-boot) |
+| Processo suspenso em estado `T` no terminal | Uso de `Ctrl+Z` (`SIGTSTP`) no lugar de `Ctrl+C` (`SIGINT`) | [Aula 04](../aulas/aula-04-processos-servicos-pacotes.md#52-processo-suspenso-em-estado-t-após-ctrlz) |
+| Encerramento abrupto com `SIGKILL` (`-9`) | Forçar parada sem tentar encerramento gracioso com `SIGTERM` (`-15`) | [Aula 04](../aulas/aula-04-processos-servicos-pacotes.md#53-uso-prematuro-de-kill--9-sigkill) |
+| Confusão entre `apt remove`, `apt purge` e `apt autoremove` | `remove` mantém configurações e não executa `autoremove` automaticamente | [Aula 04](../aulas/aula-04-processos-servicos-pacotes.md#54-confusão-entre-remoção-de-pacote-remoção-de-configurações-e-limpeza-de-órfãos) |
+
+## 4. Modelo padrão para novos registros
 
 A partir do Chamado 008, todo novo caso de troubleshooting deve registrar:
 
@@ -42,7 +97,7 @@ A partir do Chamado 008, todo novo caso de troubleshooting deve registrar:
 
 ---
 
-## Troubleshooting — Arquivos, diretórios e análise de logs
+## 5. Troubleshooting — Arquivos, diretórios e análise de logs
 
 Esta seção reúne problemas identificados durante as atividades da Aula 03 e do Chamado 008, relacionados à manipulação de arquivos, pesquisa de informações, expressões regulares, redirecionamentos e organização de evidências técnicas.
 
@@ -457,7 +512,15 @@ locate teste_indexacao.txt
 
 #### Solução
 
-Quando a causa estiver relacionada à desatualização da base:
+Quando `command -v locate` não retornar resultado (pacote indisponível):
+
+```bash
+sudo apt update
+sudo apt install plocate
+sudo updatedb
+```
+
+Quando o comando estiver instalado e a causa estiver relacionada à desatualização da base:
 
 ```bash
 sudo updatedb
@@ -477,15 +540,15 @@ Confirmar se o caminho apresentado corresponde a um arquivo existente.
 
 ```mermaid
 flowchart TD
-    A[Arquivo não localizado pelo locate] --> B[Pesquisar utilizando find]
-    B --> C{Arquivo encontrado?}
-    C -->|Não| D[Verificar nome, caminho e permissões]
-    C -->|Sim| E[Verificar base de indexação]
-    E --> F[Executar updatedb quando autorizado]
-    F --> G[Repetir pesquisa]
-    G --> H{Arquivo localizado?}
-    H -->|Sim| I[Validar caminho]
-    H -->|Não| J[Investigar exclusões e permissões]
+    A["Arquivo não localizado pelo locate"] --> B["Pesquisar utilizando find"]
+    B --> C{"Arquivo encontrado?"}
+    C -->|Não| D["Verificar nome, caminho e permissões"]
+    C -->|Sim| E["Verificar base de indexação"]
+    E --> F["Executar updatedb quando autorizado"]
+    F --> G["Repetir pesquisa"]
+    G --> H{"Arquivo localizado?"}
+    H -->|Sim| I["Validar caminho"]
+    H -->|Não| J["Investigar exclusões e permissões"]
 ```
 
 #### Prevenção
@@ -1149,7 +1212,7 @@ Consultar a documentação do comando sempre que houver dúvida sobre seus parâ
 
 ---
 
-## Procedimento de investigação — Integridade de evidências
+## 6. Procedimento de investigação — Integridade de evidências
 
 ### Objetivo
 
@@ -1174,15 +1237,15 @@ echo $?
 
 ```mermaid
 flowchart TD
-    A[Comparar origem e evidência] --> B[Executar diff]
-    B --> C{Código de saída}
-    C -->|0| D[Conteúdo idêntico]
-    C -->|1| E[Investigar diferenças]
-    C -->|2| F[Verificar caminhos e permissões]
-    E --> G[Preservar arquivos existentes]
-    F --> H[Corrigir condições da comparação]
+    A["Comparar origem e evidência"] --> B["Executar diff"]
+    B --> C{"Código de saída"}
+    C -->|0| D["Conteúdo idêntico"]
+    C -->|1| E["Investigar diferenças"]
+    C -->|2| F["Verificar caminhos e permissões"]
+    E --> G["Preservar arquivos existentes"]
+    F --> H["Corrigir condições da comparação"]
     H --> B
-    D --> I[Documentar resultado]
+    D --> I["Documentar resultado"]
     G --> I
 ```
 
@@ -1193,7 +1256,7 @@ flowchart TD
 
 ---
 
-## Procedimento de investigação — Correlação de eventos
+## 7. Procedimento de investigação — Correlação de eventos
 
 ### Cenário
 
@@ -1230,17 +1293,17 @@ Também devem ser identificados:
 
 ```mermaid
 flowchart TD
-    A[Falha na execução do backup] --> B[Consultar eventos anteriores]
-    B --> C[Identificar alerta de armazenamento]
-    C --> D[Levantar hipótese]
-    D --> E[Identificar destino do backup]
-    E --> F[Verificar capacidade e disponibilidade]
-    F --> G[Consultar logs específicos]
-    G --> H{Causa confirmada?}
-    H -->|Sim| I[Planejar tratativa autorizada]
-    H -->|Não| J[Investigar outras hipóteses]
-    I --> K[Validar resultado após tratativa]
-    J --> L[Documentar investigação]
+    A["Falha na execução do backup"] --> B["Consultar eventos anteriores"]
+    B --> C["Identificar alerta de armazenamento"]
+    C --> D["Levantar hipótese"]
+    D --> E["Identificar destino do backup"]
+    E --> F["Verificar capacidade e disponibilidade"]
+    F --> G["Consultar logs específicos"]
+    G --> H{"Causa confirmada?"}
+    H -->|Sim| I["Planejar tratativa autorizada"]
+    H -->|Não| J["Investigar outras hipóteses"]
+    I --> K["Validar resultado após tratativa"]
+    J --> L["Documentar investigação"]
     K --> L
 ```
 
@@ -1263,7 +1326,7 @@ A resolução deve ser confirmada mediante evidências adequadas, como:
 
 ---
 
-## Checklist de troubleshooting — Arquivos e logs
+## 8. Checklist de troubleshooting — Arquivos e logs
 
 ### Identificação
 
@@ -1306,18 +1369,22 @@ A resolução deve ser confirmada mediante evidências adequadas, como:
 
 ---
 
-## Referências relacionadas
+## 9. Referências relacionadas
 
 - [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+- [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
 - [Chamado 008 — Falhas recorrentes em servidor de aplicação](../chamados/chamado-008.md)
+- [Chamado 009 — Falha no serviço SSH](../chamados/chamado-009.md)
 - [Catálogo de comandos Linux](../comandos/catalogo-de-comandos.md)
 
 ---
 
-## 4. Navegação
+## 10. Navegação
 
 - [Página inicial](../index.md)
 - [Aula 01 — Fundamentos Linux](../aulas/aula-01-fundamentos-linux.md)
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
+- [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+- [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
 - [Catálogo de chamados](../chamados/README.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)

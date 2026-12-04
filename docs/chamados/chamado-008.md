@@ -1,322 +1,59 @@
 # Chamado 008 — Falhas recorrentes em servidor de aplicação
 
-## 1. Identificação do chamado
+## 1. Identificação
 
-| Campo | Informação |
-|---|---|
-| Chamado | 008 |
-| Classificação | Incidente |
-| Prioridade | P2 — Alta |
-| Solicitante | Equipe de Operações |
-| Responsável | Analista de Suporte Técnico |
-| Servidor | LAB-LINUX-01 |
-| Sistema operacional | Ubuntu Server |
-| Ambiente | Laboratório |
-| Status | Em investigação |
+- Servidor: `LAB-LINUX-01` (Ubuntu Server — ambiente de laboratório).
+- Categoria: Administração Linux — Arquivos, logs e investigação de incidentes.
+- Tipo: Incidente simulado (Prioridade `P2 — Alta`, Solicitante: Equipe de Operações).
+- Status do incidente: Em investigação.
+- Status documental: Parcialmente recuperado.
 
-## 2. Descrição do incidente
+## 2. Vínculo com a aula
 
-A equipe de Operações solicitou uma investigação sobre falhas recorrentes registradas em um servidor de aplicação.
+[Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 
-Entre 08h00 e 08h45, foram registrados eventos relacionados à conexão com banco de dados, autenticação e execução de backup, além de alertas de utilização elevada de memória e espaço reduzido em disco.
+**Módulos relacionados:**
 
-O atendimento teve como objetivo localizar os registros, preservar as evidências, classificar os eventos e elaborar um diagnóstico preliminar.
+- Módulo 01 — Navegação e manipulação de arquivos.
+- Módulo 02 — Pesquisa de arquivos.
+- Módulo 03 — Visualização e manipulação de conteúdo.
+
+## 3. Cenário
+
+A Equipe de Operações solicitou uma investigação sobre falhas recorrentes registradas em um servidor de aplicação (`LAB-LINUX-01`). Entre 08h00 e 08h45, foram registrados eventos relacionados à conexão com banco de dados, autenticação e execução de backup, além de alertas de utilização elevada de memória e espaço reduzido em disco.
+
+O atendimento teve como objetivo localizar os registros, preservar uma cópia íntegra da evidência, classificar os eventos em relatórios padronizados, elaborar um diagnóstico preliminar separando fatos de hipóteses e documentar as próximas ações recomendadas sem encerrar o incidente sem comprovação da normalização.
 
 !!! info "Cenário simulado"
-    Este chamado representa uma situação simulada de suporte técnico em ambiente de laboratório.
+    Este chamado representa uma situação simulada de suporte técnico em ambiente de laboratório para desenvolver competências em análise de logs, organização de evidências e investigação estruturada de incidentes.
 
-    Os eventos foram produzidos para desenvolver competências relacionadas à administração Linux, análise de logs, organização de evidências e investigação de incidentes.
+## 4. Requisitos
 
-## 3. Objetivos técnicos
+- Identificar o servidor e o usuário conectados (`hostname`, `whoami`).
+- Localizar arquivos de log em `~/lab_arquivos` com `find`.
+- Criar estrutura separada para evidências e relatórios (`evidencias/` e `relatorios/`).
+- Preservar cópia do log original (`sistema-original.log`) sem alterar a origem.
+- Classificar todos os eventos (`INFO`, `WARNING`, `ERROR`) e gerar relatório consolidado de eventos críticos preservando a ordem cronológica.
+- Validar a quantidade de registros (`wc -l`) e a igualdade de conteúdo da evidência (`diff` e `echo $?`).
+- Elaborar linha do tempo, diagnóstico preliminar e recomendações técnicas para continuidade da investigação.
 
-- Identificar o servidor e o ambiente de trabalho.
-- Localizar arquivos de log.
-- Preservar uma cópia da evidência.
-- Organizar arquivos e diretórios.
-- Classificar os eventos registrados.
-- Gerar relatórios individuais e consolidados.
-- Validar a integridade do conteúdo.
-- Identificar possíveis relações entre eventos.
-- Elaborar um diagnóstico preliminar.
-- Documentar as próximas ações recomendadas.
+## 5. Procedimento técnico de referência
 
-## 4. Fluxo de atendimento
-
-```mermaid
-flowchart TD
-    A[Recebimento do incidente] --> B[Identificação do ambiente]
-    B --> C[Localização dos logs]
-    C --> D[Coleta de evidências]
-    D --> E[Classificação dos eventos]
-    E --> F[Geração de relatórios]
-    F --> G[Validação dos resultados]
-    G --> H[Comparação de arquivos]
-    H --> I[Análise dos eventos]
-    I --> J[Diagnóstico preliminar]
-    J --> K{Causa raiz confirmada?}
-    K -->|Não| L[Recomendar investigação adicional]
-    K -->|Sim| M[Planejar tratativa]
-    L --> N[Registrar atendimento]
-    M --> N
-```
-
----
-
-## 5. Etapa 01 — Identificação e coleta de evidências
-
-### 5.1. Identificação do ambiente
-
-Comandos utilizados:
+### 5.1. Etapa 01 — Identificação e coleta de evidências
 
 ```bash
 hostname
 whoami
-```
-
-Resultados:
-
-```text
-LAB-LINUX-01
-lab_user
-```
-
-O ambiente identificado corresponde ao servidor virtual utilizado nas atividades práticas.
-
-### 5.2. Localização do arquivo de log
-
-A pesquisa foi realizada a partir do diretório de trabalho do laboratório.
-
-```bash
 cd ~/lab_arquivos
 find . -type f -name "*.log"
-```
-
-Resultado obtido:
-
-```text
-./logs/sistema.log
-```
-
-O arquivo sistema.log foi identificado como a fonte dos registros utilizados na investigação.
-
-### 5.3. Preparação do diretório do chamado
-
-Foi criada uma estrutura específica para separar as evidências dos relatórios produzidos.
-
-Procedimento consolidado:
-
-```bash
 mkdir -p chamado-008/evidencias chamado-008/relatorios
-```
-
-Estrutura:
-
-```text
-chamado-008/
-├── evidencias/
-└── relatorios/
-```
-
-| Diretório | Finalidade |
-|---|---|
-| evidencias | Armazenar a cópia do log utilizado na investigação |
-| relatorios | Armazenar os resultados das análises |
-
-### 5.4. Preservação da evidência
-
-A partir do diretório do chamado, foi realizada a cópia do arquivo de log.
-
-```bash
 cd ~/lab_arquivos/chamado-008
 cp -p ../logs/sistema.log evidencias/
-```
-
-Posteriormente, o arquivo foi renomeado:
-
-```bash
 mv evidencias/sistema.log evidencias/sistema-original.log
-```
-
-A opção -p solicita a preservação de atributos como permissões, propriedade e timestamps, quando permitido.
-
-!!! note "Preservação de evidências"
-    O arquivo de origem foi mantido separado dos relatórios.
-
-    A análise foi realizada sobre uma cópia do log, evitando alterações desnecessárias na fonte dos registros.
-
-### 5.5. Validação da estrutura
-
-```bash
 ls -R ~/lab_arquivos/chamado-008
 ```
 
-Estrutura inicial:
-
-```text
-chamado-008/
-├── evidencias/
-│   └── sistema-original.log
-└── relatorios/
-```
-
----
-
-## 6. Etapa 02 — Classificação dos eventos
-
-### 6.1. Conteúdo da evidência
-
-O arquivo de log simulado utilizado no atendimento contém os seguintes registros:
-
-```text
-08:00 INFO Servidor iniciado
-08:05 INFO Servico SSH iniciado
-08:10 WARNING Uso de memoria elevado
-08:15 ERROR Falha na conexao com banco de dados
-08:20 INFO Usuario autenticado
-08:25 ERROR Falha na autenticacao
-08:30 WARNING Espaco em disco reduzido
-08:35 INFO Backup iniciado
-08:40 ERROR Falha na execucao do backup
-08:45 INFO Servidor operacional
-```
-
-### 6.2. Verificação da quantidade de registros
-
-```bash
-cd ~/lab_arquivos/chamado-008
-wc -l evidencias/sistema-original.log
-```
-
-Quantidade identificada:
-
-```text
-10
-```
-
-### 6.3. Inspeção inicial do conteúdo
-
-Foram utilizados os comandos head e tail para consultar os registros iniciais e finais.
-
-```bash
-head -n 5 evidencias/sistema-original.log
-tail -n 5 evidencias/sistema-original.log
-```
-
-Esses comandos permitem realizar uma inspeção inicial sem a necessidade de visualizar integralmente arquivos extensos.
-
-### 6.4. Geração dos relatórios
-
-Os comandos abaixo representam o procedimento consolidado para geração dos relatórios nos diretórios apropriados.
-
-#### Relatório de erros
-
-```bash
-grep "ERROR" evidencias/sistema-original.log > relatorios/erros.txt
-```
-
-Conteúdo:
-
-```text
-08:15 ERROR Falha na conexao com banco de dados
-08:25 ERROR Falha na autenticacao
-08:40 ERROR Falha na execucao do backup
-```
-
-#### Relatório de alertas
-
-```bash
-grep "WARNING" evidencias/sistema-original.log > relatorios/alertas.txt
-```
-
-Conteúdo:
-
-```text
-08:10 WARNING Uso de memoria elevado
-08:30 WARNING Espaco em disco reduzido
-```
-
-#### Relatório de eventos informativos
-
-```bash
-grep "INFO" evidencias/sistema-original.log > relatorios/informativos.txt
-```
-
-Conteúdo:
-
-```text
-08:00 INFO Servidor iniciado
-08:05 INFO Servico SSH iniciado
-08:20 INFO Usuario autenticado
-08:35 INFO Backup iniciado
-08:45 INFO Servidor operacional
-```
-
-### 6.5. Organização dos relatórios
-
-Durante a execução inicial, os relatórios foram gerados no diretório de evidências.
-
-A organização foi ajustada mediante a movimentação dos três arquivos para o diretório destinado aos resultados da investigação.
-
-Comando executado a partir de evidencias:
-
-```bash
-mv alertas.txt erros.txt informativos.txt ../relatorios/
-```
-
-Validação:
-
-```bash
-ls
-ls ../relatorios/
-```
-
-O diretório de evidências passou a manter somente o log após a remoção dos arquivos de relatório incorretos.
-
-### 6.6. Consolidação dos eventos críticos
-
-Para reunir os eventos ERROR e WARNING em um único relatório, foi utilizada uma expressão regular estendida.
-
-```bash
-grep -E "ERROR|WARNING" sistema-original.log
-```
-
-Resultado obtido:
-
-```text
-08:10 WARNING Uso de memoria elevado
-08:15 ERROR Falha na conexao com banco de dados
-08:25 ERROR Falha na autenticacao
-08:30 WARNING Espaco em disco reduzido
-08:40 ERROR Falha na execucao do backup
-```
-
-Após validar a saída, o resultado foi redirecionado para o diretório de relatórios.
-
-Procedimento padronizado:
-
-```bash
-grep -E "ERROR|WARNING" sistema-original.log > ../relatorios/eventos-criticos.txt
-```
-
-!!! tip "Preservação da ordem cronológica"
-    A utilização de uma única pesquisa com múltiplos padrões permite preservar a ordem dos registros no arquivo de origem.
-
-    Pesquisas separadas, adicionadas sucessivamente ao mesmo arquivo, podem agrupar os eventos por classificação e alterar sua sequência original.
-
-### 6.7. Validação dos relatórios
-
-| Relatório | Registros identificados |
-|---|---:|
-| informativos.txt | 5 |
-| alertas.txt | 2 |
-| erros.txt | 3 |
-| eventos-criticos.txt | 5 |
-
-O relatório consolidado reúne os dois alertas e os três erros.
-
-Portanto, os cinco eventos críticos não representam registros adicionais ao total de dez eventos do log original.
-
-### 6.8. Estrutura final de referência
+Estrutura de organização definida para o atendimento:
 
 ```text
 chamado-008/
@@ -329,494 +66,305 @@ chamado-008/
     └── informativos.txt
 ```
 
-!!! note "Padronização da nomenclatura"
-    Na execução registrada, o relatório consolidado foi gerado com o nome eventos_criticos.txt.
+!!! note "Preservação de evidências"
+    A opção `-p` do `cp` solicita a preservação de permissões, propriedade e timestamps, quando permitido. Toda a análise foi realizada sobre a cópia em `evidencias/`, mantendo o arquivo original intacto.
 
-    A nomenclatura definida para a documentação é eventos-criticos.txt.
+### 5.2. Etapa 02 — Inspeção e classificação dos eventos
 
-    A renomeação foi orientada, mas sua execução não consta nas evidências disponíveis.
-
----
-
-## 7. Etapa 03 — Validação da integridade
-
-### 7.1. Objetivo
-
-Confirmar se o conteúdo da cópia utilizada como evidência corresponde ao conteúdo do arquivo de origem.
-
-### 7.2. Comparação dos arquivos
-
-Comando executado:
-
-```bash
-diff ~/lab_arquivos/logs/sistema.log ~/lab_arquivos/chamado-008/evidencias/sistema-original.log
-```
-
-Nenhuma diferença foi apresentada.
-
-### 7.3. Validação do código de saída
-
-Imediatamente após a comparação, foi executado:
-
-```bash
-echo $?
-```
-
-Resultado:
+Conteúdo do log simulado analisado (`evidencias/sistema-original.log`):
 
 ```text
-0
+08:00 INFO Servidor iniciado
+08:05 INFO Servico SSH iniciado
+08:10 WARNING Uso de memoria elevado
+08:15 ERROR Falha na conexao com banco de dados
+08:20 INFO Usuario autenticado
+08:25 ERROR Falha na autenticacao
+08:30 WARNING Espaco em disco reduzido
+08:35 INFO Backup iniciado
+08:40 ERROR Falha na execucao do backup
+08:45 INFO Servidor operacional
 ```
 
-### 7.4. Interpretação
+Procedimento consolidado de contagem, inspeção inicial e geração dos relatórios:
 
-| Código de saída | Significado |
-|---|---|
-| 0 | Nenhuma diferença encontrada |
-| 1 | Diferenças encontradas |
-| 2 | Erro durante a comparação |
+```bash
+cd ~/lab_arquivos/chamado-008
+wc -l evidencias/sistema-original.log
+head -n 5 evidencias/sistema-original.log
+tail -n 5 evidencias/sistema-original.log
 
-O resultado confirmou que os conteúdos dos arquivos comparados eram idênticos no momento da verificação.
-
-```mermaid
-flowchart LR
-    A[Log de origem] --> C[diff]
-    B[Cópia da evidência] --> C
-    C --> D{Código de saída}
-    D -->|0| E[Conteúdo idêntico]
-    D -->|1| F[Diferenças identificadas]
-    D -->|2| G[Erro na comparação]
+grep "ERROR" evidencias/sistema-original.log > relatorios/erros.txt
+grep "WARNING" evidencias/sistema-original.log > relatorios/alertas.txt
+grep "INFO" evidencias/sistema-original.log > relatorios/informativos.txt
+grep -E "ERROR|WARNING" evidencias/sistema-original.log > relatorios/eventos-criticos.txt
 ```
 
-!!! warning "Limites da validação"
-    O comando diff permite confirmar a igualdade do conteúdo.
+!!! tip "Preservação da ordem cronológica"
+    Utilizar uma única pesquisa com múltiplos padrões (`grep -E "ERROR|WARNING"`) preserva a ordem original dos registros do arquivo de origem, evitando agrupamentos artificiais por tipo de evento.
 
-    Essa comparação não comprova, isoladamente, a igualdade de todos os metadados, a autenticidade histórica dos arquivos ou a ausência de alterações anteriores à coleta.
-
----
-
-## 8. Etapa 04 — Análise dos eventos
-
-### 8.1. Distribuição dos registros
+### 5.3. Etapa 03 — Análise dos eventos e diagnóstico preliminar
 
 | Classificação | Quantidade | Percentual |
 |---|---:|---:|
-| INFO | 5 | 50% |
-| WARNING | 2 | 20% |
-| ERROR | 3 | 30% |
-| Total | 10 | 100% |
+| `INFO` | 5 | 50% |
+| `WARNING` | 2 | 20% |
+| `ERROR` | 3 | 30% |
+| **Total** | **10** | **100%** |
 
-Os eventos classificados como WARNING e ERROR representam metade dos registros analisados.
-
-### 8.2. Linha do tempo
-
-| Horário | Classificação | Evento |
-|---|---|---|
-| 08:00 | INFO | Servidor iniciado |
-| 08:05 | INFO | Serviço SSH iniciado |
-| 08:10 | WARNING | Uso de memória elevado |
-| 08:15 | ERROR | Falha na conexão com banco de dados |
-| 08:20 | INFO | Usuário autenticado |
-| 08:25 | ERROR | Falha na autenticação |
-| 08:30 | WARNING | Espaço em disco reduzido |
-| 08:35 | INFO | Backup iniciado |
-| 08:40 | ERROR | Falha na execução do backup |
-| 08:45 | INFO | Servidor operacional |
-
-### 8.3. Linha do tempo dos eventos críticos
+Linha do tempo dos eventos críticos:
 
 ```mermaid
 flowchart TD
-    A["08:10 — WARNING<br>Uso elevado de memória"]
-    B["08:15 — ERROR<br>Falha na conexão com banco de dados"]
-    C["08:25 — ERROR<br>Falha na autenticação"]
-    D["08:30 — WARNING<br>Espaço reduzido em disco"]
-    E["08:40 — ERROR<br>Falha na execução do backup"]
-
-    A --> B --> C --> D --> E
+    A["08:10 — WARNING<br>Uso elevado de memória"] --> B["08:15 — ERROR<br>Falha na conexão com banco de dados"]
+    B --> C["08:25 — ERROR<br>Falha na autenticação"]
+    C --> D["08:30 — WARNING<br>Espaço reduzido em disco"]
+    D --> E["08:40 — ERROR<br>Falha na execução do backup"]
 ```
 
-### 8.4. Falhas identificadas
+Correlação identificada e matriz de investigação:
 
-| Falha | Possível impacto | Impacto confirmado? |
+| Evidência | Hipótese técnica | Verificação recomendada (próximas ações) |
 |---|---|---|
-| Conexão com banco de dados | Indisponibilidade de funcionalidades dependentes do banco | Não |
-| Autenticação | Dificuldade de acesso a sistemas ou serviços | Não |
-| Execução de backup | Comprometimento da rotina de proteção de dados | Não |
-
-Os impactos apresentados são possibilidades técnicas. O log não contém informações suficientes para determinar a extensão dos impactos.
-
-### 8.5. Alertas identificados
-
-| Recurso | Condição registrada |
-|---|---|
-| Memória | Utilização elevada |
-| Armazenamento | Espaço disponível reduzido |
-
-Os registros não apresentam valores quantitativos de utilização de memória ou armazenamento.
-
-Portanto, não foi possível determinar a gravidade exata dessas condições.
-
----
-
-## 9. Diagnóstico preliminar
-
-### 9.1. Correlação entre armazenamento e backup
-
-Durante a análise, foi identificada uma sequência de eventos que pode indicar uma relação entre o espaço reduzido em disco e a falha na execução do backup.
-
-```mermaid
-flowchart TD
-    A["08:30 — Espaço reduzido em disco"]
-    B["08:35 — Backup iniciado"]
-    C["08:40 — Falha na execução do backup"]
-    D["Hipótese: armazenamento insuficiente"]
-    E{Causa confirmada?}
-    F[Verificar destino do backup]
-    G[Verificar capacidade disponível]
-    H[Analisar logs específicos]
-
-    A --> B --> C --> D --> E
-    E -->|Não| F
-    F --> G --> H
-```
-
-A sequência cronológica demonstra que o alerta de armazenamento ocorreu antes do início e da falha do backup.
-
-Entretanto, não foi confirmado:
-
-- Se o backup utilizava o armazenamento afetado.
-- Se o espaço disponível era insuficiente para concluir a operação.
-- Se existiam problemas de permissões.
-- Se o destino do backup estava disponível.
-- Se a falha estava relacionada a outro componente.
+| Uso elevado de memória (`08:10`) | Consumo excessivo por processos | Analisar utilização de memória e processos (`free -h`, `top`) |
+| Falha de conexão com banco (`08:15`) | Indisponibilidade ou problema de conectividade | Validar serviço, rede e logs específicos da aplicação e do banco |
+| Falha de autenticação (`08:25`) | Problema de credenciais, permissões ou serviço | Analisar registros específicos de autenticação e acesso |
+| Espaço reduzido em disco (`08:30`) | Capacidade de armazenamento comprometida | Verificar sistemas de arquivos e pontos de montagem (`df -h`) |
+| Falha na execução do backup (`08:40`) | Armazenamento insuficiente, permissão ou destino indisponível | Identificar destino do backup, capacidade disponível e logs específicos |
 
 !!! warning "Correlação não comprova causalidade"
-    A proximidade temporal entre dois eventos permite levantar hipóteses, mas não é suficiente para confirmar a causa raiz de um incidente.
+    A proximidade temporal entre o alerta de espaço reduzido (`08:30`), o início (`08:35`) e a falha do backup (`08:40`) permite levantar uma hipótese técnica, mas não comprova causa raiz. O registro final (`08:45 INFO Servidor operacional`) tampouco comprova a normalização de banco, autenticação e backup; portanto, o incidente permanece **Em investigação**.
 
-### 9.2. Matriz de investigação
+### 5.4. Finalidade dos comandos
 
-| Evidência | Hipótese técnica | Verificação recomendada |
-|---|---|---|
-| Uso elevado de memória | Consumo excessivo por processos | Analisar utilização de memória e processos |
-| Falha de conexão com banco | Indisponibilidade ou problema de conectividade | Validar serviço, rede e logs da aplicação |
-| Falha de autenticação | Problema de credenciais, permissões ou serviço de autenticação | Analisar registros específicos de acesso |
-| Espaço reduzido em disco | Capacidade de armazenamento comprometida | Verificar sistemas de arquivos e pontos de montagem |
-| Falha na execução do backup | Problema de armazenamento, acesso ou execução | Analisar destino e logs específicos do backup |
-
-As hipóteses apresentadas são possibilidades de investigação, não causas confirmadas.
-
-### 9.3. Resultado do diagnóstico
-
-| Item | Resultado |
+| Comando | Finalidade |
 |---|---|
-| Falhas identificadas | Sim |
-| Alertas identificados | Sim |
-| Conteúdo da evidência validado | Sim |
-| Hipóteses levantadas | Sim |
-| Causa raiz confirmada | Não |
-| Ações corretivas executadas | Não |
-| Normalização dos serviços confirmada | Não |
+| `hostname` / `whoami` | Identificar o servidor (`LAB-LINUX-01`) e o usuário (`lab_user`) |
+| `find . -type f -name "*.log"` | Localizar o arquivo de log na estrutura do laboratório |
+| `mkdir -p` | Criar os diretórios `evidencias/` e `relatorios/` |
+| `cp -p` | Copiar a evidência solicitando preservação de atributos |
+| `mv` | Renomear a evidência e organizar relatórios no diretório correto |
+| `head` / `tail` | Inspecionar rapidamente registros iniciais e finais |
+| `grep` / `grep -E` | Classificar eventos e consolidar alertas e erros mantendo a ordem cronológica |
+| `wc -l` | Validar a quantidade de registros nos relatórios gerados |
+| `diff` / `echo $?` | Confirmar igualdade de conteúdo entre o log de origem e a cópia da evidência |
+| `ls -R` / `ls --help` | Validar recursivamente a estrutura final e consultar opções do comando |
 
----
+### 5.5. Fluxo do atendimento
 
-## 10. Próximas ações recomendadas
-
-### 10.1. Verificação de memória
-
-Comandos recomendados:
-
-```bash
-free -h
-top
+```mermaid
+flowchart TD
+    A["Recebimento do incidente"] --> B["Identificação do ambiente"]
+    B --> C["Localização dos logs"]
+    C --> D["Coleta de evidências"]
+    D --> E["Classificação dos eventos"]
+    E --> F["Geração de relatórios"]
+    F --> G["Validação dos resultados"]
+    G --> H["Comparação de arquivos"]
+    H --> I["Análise dos eventos"]
+    I --> J["Diagnóstico preliminar"]
+    J --> K{"Causa raiz confirmada?"}
+    K -->|Não| L["Recomendar investigação adicional"]
+    K -->|Sim| M["Planejar tratativa"]
+    L --> N["Registrar atendimento"]
+    M --> N
 ```
 
-Objetivos:
+## 6. Validação
 
-- Identificar a utilização atual de memória.
-- Verificar a memória disponível.
-- Identificar processos com consumo elevado.
-- Consultar registros históricos, quando disponíveis.
-
-### 10.2. Verificação de armazenamento
-
-Comandos recomendados:
+Contagem dos relatórios gerados:
 
 ```bash
-df -h
-df -h /
+wc -l relatorios/*.txt
 ```
 
-Objetivos:
+| Relatório | Registros identificados |
+|---|---:|
+| `informativos.txt` | 5 |
+| `alertas.txt` | 2 |
+| `erros.txt` | 3 |
+| `eventos-criticos.txt` | 5 |
 
-- Identificar sistemas de arquivos com utilização elevada.
-- Verificar a capacidade disponível.
-- Identificar o ponto de montagem utilizado pelo backup.
-- Comparar a capacidade disponível com o volume necessário para a operação.
+*(O total somado de 15 linhas inclui os 5 registros críticos consolidados em `eventos-criticos.txt`, já presentes em `alertas.txt` e `erros.txt`.)*
 
-### 10.3. Investigação do backup
-
-- Identificar a ferramenta responsável pelo backup.
-- Consultar os logs específicos da execução.
-- Verificar o diretório ou armazenamento de destino.
-- Validar as permissões necessárias.
-- Verificar a disponibilidade do destino.
-- Identificar o motivo registrado para a falha.
-- Avaliar a possibilidade de reprocessamento.
-
-!!! danger "Reprocessamento em ambiente corporativo"
-    A execução manual de um backup deve ser realizada somente após a validação da capacidade disponível, das condições operacionais, dos possíveis impactos e da autorização necessária.
-
-### 10.4. Investigação do banco de dados
-
-- Identificar o serviço de banco de dados utilizado.
-- Validar a disponibilidade do serviço.
-- Verificar a conectividade entre a aplicação e o banco.
-- Consultar os registros específicos da aplicação e do banco.
-- Investigar possíveis falhas de configuração ou autenticação.
-
-### 10.5. Investigação da autenticação
-
-- Identificar o serviço responsável pela autenticação.
-- Consultar os registros de acesso.
-- Verificar a disponibilidade do serviço.
-- Investigar possíveis problemas de credenciais ou permissões.
-- Validar se ocorreram novas falhas após o evento registrado.
-
-!!! info "Escopo do atendimento"
-    As verificações desta seção representam recomendações para continuidade da investigação.
-
-    Não foram executadas como parte da análise do Chamado 008.
-
----
-
-## 11. Registro técnico do atendimento
-
-### Descrição do incidente
-
-Entre 08h00 e 08h45, foram registrados eventos de falha no servidor LAB-LINUX-01, relacionados à conexão com banco de dados, autenticação e execução de backup, além de alertas de utilização elevada de memória e espaço reduzido em disco.
-
-### Atividades realizadas
-
-Realizada a localização e coleta do arquivo de log, preservando uma cópia para análise.
-
-Os registros foram classificados em eventos informativos, alertas e erros, com a geração de relatórios individuais e um relatório consolidado de eventos críticos.
-
-Foi realizada a comparação entre o arquivo de origem e a cópia da evidência, confirmando a igualdade de seus conteúdos no momento da verificação.
-
-### Evidências encontradas
-
-- Cinco eventos informativos.
-- Dois alertas relacionados à memória e ao armazenamento.
-- Três erros relacionados ao banco de dados, autenticação e backup.
-
-### Diagnóstico preliminar
-
-Identificada uma possível relação entre o alerta de espaço reduzido em disco e a falha na execução do backup.
-
-Entretanto, são necessárias verificações adicionais para confirmar a causa raiz.
-
-### Próximas ações recomendadas
-
-- Verificar a utilização de memória e armazenamento.
-- Identificar o destino do backup e sua capacidade disponível.
-- Analisar os logs específicos do processo de backup.
-- Validar a conectividade com o banco de dados.
-- Investigar as falhas de autenticação.
-- Avaliar a possibilidade de reprocessamento após as verificações necessárias e mediante autorização.
-
-### Status do incidente
-
-**Em investigação.**
-
-O último registro informa que o servidor estava operacional às 08h45.
-
-Entretanto, não foram identificadas evidências suficientes para confirmar a resolução das falhas registradas.
-
----
-
-## 12. Troubleshooting durante o atendimento
-
-### 12.1. Relatórios gerados no diretório incorreto
-
-**Problema:** arquivos de análise armazenados junto à evidência.
-
-**Tratativa executada:**
+Validação da igualdade de conteúdo entre origem e evidência:
 
 ```bash
+diff ~/lab_arquivos/logs/sistema.log ~/lab_arquivos/chamado-008/evidencias/sistema-original.log
+echo $?
+```
+
+```mermaid
+flowchart LR
+    A["Log de origem"] --> C["diff"]
+    B["Cópia da evidência"] --> C
+    C --> D{"Código de saída"}
+    D -->|0| E["Conteúdo idêntico"]
+    D -->|1| F["Diferenças identificadas"]
+    D -->|2| G["Erro na comparação"]
+```
+
+Resultado registrado no laboratório: código de saída `0` (nenhuma diferença de conteúdo no momento da verificação).
+
+!!! warning "Limites da validação"
+    O `diff` confirma igualdade de conteúdo entre os arquivos comparados, mas não comprova isoladamente a preservação de todos os metadados nem a autenticidade histórica anterior à coleta.
+
+## 7. Informações recuperadas
+
+| Informação | Registro |
+|---|---|
+| Servidor e usuário | `LAB-LINUX-01` / `lab_user` |
+| Origem do log | `./logs/sistema.log` (10 registros: `5 INFO`, `2 WARNING`, `3 ERROR`) |
+| Relatórios produzidos | 4 (`informativos.txt`, `alertas.txt`, `erros.txt`, `eventos-criticos.txt`) |
+| Padronização de nome | Na execução inicial, o consolidado foi salvo como `eventos_criticos.txt`, sendo orientada padronização para `eventos-criticos.txt` |
+| Igualdade de conteúdo (`diff` / `$?`) | Confirmada (`0`) |
+| Causa raiz | Não confirmada (hipótese principal: relação entre espaço reduzido em disco e falha do backup) |
+| Ações corretivas executadas | Nenhuma (apenas recomendações técnicas de investigação complementar) |
+| Status final do incidente | **Em investigação** |
+
+## 8. Troubleshooting
+
+### 8.1. Relatórios gerados no diretório incorreto
+
+**Sintoma**
+
+Arquivos de análise gravados dentro de `evidencias/` junto ao log original.
+
+**Diagnóstico**
+
+```bash
+ls -R ~/lab_arquivos/chamado-008
+```
+
+**Solução / Orientação técnica**
+
+```bash
+cd ~/lab_arquivos/chamado-008/evidencias
 mv alertas.txt erros.txt informativos.txt ../relatorios/
 ```
 
-**Resultado:** separação entre a evidência e os relatórios produzidos.
+**Aprendizado**
 
-### 12.2. Expressão regular incorreta
+Confirmar o diretório atual (`pwd`) e manter evidências estritamente separadas de relatórios derivados.
 
-**Problema:** interpretação do operador | pelo shell.
+### 8.2. Expressão regular interpretada pelo shell (`grep -E {ERROR|WARNING}`)
 
-Comando incorreto:
+**Sintoma**
 
-```bash
-grep -E {ERROR|WARNING} sistema-original.log
-```
+Erro `command not found` porque o operador `|` fora de aspas foi interpretado como pipe pelo shell.
 
-Comando correto:
+**Solução / Orientação técnica**
 
 ```bash
 grep -E "ERROR|WARNING" sistema-original.log
 ```
 
-**Resultado:** identificação dos cinco eventos críticos.
+**Aprendizado**
 
-### 12.3. Redirecionamento para diretório
+Proteger sempre expressões regulares com aspas ao combinar alternativas com `|`.
 
-**Problema:**
+### 8.3. Redirecionamento para diretório (`Is a directory`) e relatório vazio
 
-```text
-Is a directory
+**Sintoma**
+
+Erro `Is a directory` ao redirecionar para `../relatorios/` sem nome de arquivo, ou arquivo vazio após padrão incorreto.
+
+**Diagnóstico**
+
+```bash
+ls -l ../relatorios/
+wc -l ../relatorios/eventos-criticos.txt
 ```
 
-O redirecionamento foi realizado inicialmente para um diretório, sem informar o nome do arquivo de destino.
+**Solução / Orientação técnica**
 
-Procedimento correto:
+Remover eventual relatório vazio incorreto, testar o `grep` sem redirecionamento e gravar informando o caminho completo do arquivo:
 
 ```bash
 grep -E "ERROR|WARNING" sistema-original.log > ../relatorios/eventos-criticos.txt
 ```
 
-### 12.4. Relatório vazio
+**Aprendizado**
 
-**Problema:** criação de um arquivo sem conteúdo após uma pesquisa incorreta.
+Testar sempre o filtro no terminal antes de redirecionar para arquivo.
 
-**Tratativa:**
+### 8.4. Parâmetro incorreto na contagem de linhas (`wc -n`) e consulta de ajuda (`ls --help`)
 
-- Identificação do arquivo vazio.
-- Remoção do relatório incorreto.
-- Validação da pesquisa sem redirecionamento.
-- Geração do relatório com a expressão regular adequada.
+**Sintoma**
 
-### 12.5. Parâmetro incorreto na contagem de linhas
+Opção inválida ao executar `wc -n eventos-criticos.txt` e dúvida sobre a opção de listagem recursiva no `ls`.
 
-Comando incorreto:
-
-```bash
-wc -n eventos-criticos.txt
-```
-
-Comando correto:
+**Solução / Orientação técnica**
 
 ```bash
 wc -l eventos-criticos.txt
-```
-
-**Resultado:** identificação dos cinco registros esperados.
-
-### 12.6. Listagem recursiva
-
-A documentação do comando foi consultada para identificar o parâmetro adequado.
-
-```bash
 ls --help
-```
-
-Posteriormente, foi realizada a validação recursiva:
-
-```bash
 ls -R
 ```
 
-**Resultado:** confirmação da organização dos arquivos e diretórios do chamado.
+**Aprendizado**
 
-[Consultar base de troubleshooting](../troubleshooting/README.md)
+Consultar `--help` ou `man` sempre que houver dúvida sobre parâmetros evita erros de sintaxe e acelera o atendimento.
 
----
+## 9. Critérios de validação técnica
 
-## 13. Comandos utilizados
-
-| Comando | Aplicação no atendimento |
+| Requisito | Resultado esperado |
 |---|---|
-| hostname | Identificação do servidor |
-| whoami | Identificação do usuário |
-| cd | Navegação entre diretórios |
-| ls | Listagem e validação da estrutura |
-| find | Localização do arquivo de log |
-| mkdir | Criação dos diretórios |
-| cp -p | Cópia da evidência com solicitação de preservação de atributos |
-| mv | Movimentação e renomeação de arquivos |
-| rm | Exclusão de relatórios incorretos |
-| head | Inspeção dos registros iniciais |
-| tail | Inspeção dos registros finais |
-| cat | Visualização dos relatórios |
-| grep | Classificação e pesquisa de eventos |
-| grep -E | Pesquisa com múltiplos padrões |
-| wc -l | Contagem de linhas |
-| diff | Comparação do conteúdo dos arquivos |
-| echo $? | Consulta do código de saída |
-| ls --help | Consulta à documentação do comando |
+| Identificação do ambiente | `LAB-LINUX-01` e `lab_user` confirmados |
+| Preservação de evidência | Cópia `evidencias/sistema-original.log` separada dos relatórios |
+| Classificação completa | 5 `INFO`, 2 `WARNING`, 3 `ERROR` e 5 eventos críticos em ordem cronológica |
+| Igualdade de conteúdo | `diff` sem diferenças e `echo $?` retornando `0` |
+| Diagnóstico rigoroso | Separação clara entre evidências, hipóteses e causa raiz não confirmada |
+| Status adequado | Incidente mantido como `Em investigação` com próximas ações documentadas |
 
-[Consultar catálogo completo de comandos](../comandos/catalogo-de-comandos.md)
+## 10. Conhecimentos relacionados
 
-## 14. Boas práticas aplicadas
+- Navegação e organização de arquivos e diretórios.
+- Pesquisa de arquivos com `find`.
+- Visualização, contagem e pesquisa textual com `head`, `tail`, `cat`, `wc` e `grep`.
+- Expressões regulares estendidas (`grep -E`).
+- Pipes, redirecionamentos e prevenção de sobrescrita/duplicação.
+- Comparação de arquivos (`diff`) e interpretação de códigos de saída (`$?`).
+- Preservação de evidências e elaboração de diagnóstico preliminar.
 
-- Separação entre evidências e relatórios.
-- Preservação do arquivo de origem.
-- Utilização de privilégios mínimos.
-- Validação de arquivos antes de operações de exclusão.
-- Pesquisa textual antes do redirecionamento.
-- Preservação da sequência original dos eventos.
-- Padronização de nomes de arquivos.
-- Validação da estrutura de diretórios.
-- Comparação do conteúdo das evidências.
-- Consulta à documentação dos comandos.
-- Separação entre fatos e hipóteses.
-- Registro das limitações da investigação.
-- Não execução de ações corretivas sem diagnóstico e autorização.
-- Não encerramento do incidente sem confirmação da resolução.
+## 11. Aprendizados técnicos
 
-## 15. Considerações sobre as evidências
+### 11.1. Evolução do conhecimento
 
-Durante o desenvolvimento do laboratório, o ambiente virtual foi reconstruído em outro computador.
+| Conhecimento | Aprendizado |
+|---|---|
+| Organização de evidências | Separação rígida entre fonte original, cópia de evidência e relatórios |
+| Expressões regulares | Uso de `grep -E "ERROR\|WARNING"` para preservar ordem cronológica |
+| Validação de integridade | Uso imediato de `diff` seguido de `echo $?` e compreensão dos limites de metadados |
+| Investigação técnica | Não confundir correlação temporal com causa raiz nem encerrar incidente sem validação |
 
-A estrutura funcional, os arquivos e os registros simulados necessários para continuidade do atendimento foram restabelecidos.
+### 11.2. Aplicação em ambientes corporativos
 
-Os timestamps, identificadores e demais registros históricos da instalação anterior não foram integralmente recuperados.
+- Triagem inicial de incidentes críticos (`P1`/`P2`) em servidores de aplicação.
+- Coleta organizada de evidências para escalonamento a equipes N2/N3, banco de dados ou segurança.
+- Elaboração de registros técnicos objetivos diferenciando fatos comprovados de hipóteses.
 
-A documentação reúne procedimentos consolidados, resultados efetivamente registrados e recomendações técnicas para continuidade da investigação.
+### 11.3. Boas práticas
 
-## 16. Resultado do atendimento
+- Preservar sempre o arquivo de origem e trabalhar sobre uma cópia em diretório dedicado.
+- Testar comandos de filtro antes de redirecionar para arquivos de relatório.
+- Não executar reprocessamento manual de backup ou ações corretivas sem diagnóstico, verificação de capacidade e autorização.
+- Manter padronização rigorosa de nomes (`kebab-case`).
 
-A etapa de coleta, organização, classificação e análise preliminar dos registros foi concluída.
+## 12. Observação documental
 
-Foram identificados três erros e dois alertas, com a geração de relatórios técnicos e a validação da igualdade de conteúdo entre o log de origem e a cópia da evidência.
+Durante o desenvolvimento do laboratório da Aula 03, o ambiente virtual foi reconstruído em outro computador. A estrutura funcional, os arquivos e os registros simulados necessários para continuidade do atendimento foram restabelecidos, porém timestamps e identificadores históricos da instalação anterior não foram integralmente recuperados.
 
-Foi levantada uma hipótese relacionada ao armazenamento e à falha do backup, sem confirmação da causa raiz.
-
-O atendimento demonstrou a aplicação de conhecimentos de administração Linux em um processo estruturado de investigação de incidentes.
-
-!!! success "Resultado da investigação inicial"
-    Coleta, classificação e documentação dos eventos concluídas.
-
-!!! warning "Situação do incidente"
-    Incidente em investigação, aguardando verificações complementares.
-
-## 17. Vínculo com a aula
-
-Este chamado integra a Aula 03 — Arquivos e diretórios.
-
-Os conhecimentos aplicados envolvem manipulação de arquivos, pesquisa de conteúdo, expressões regulares, redirecionamentos, comparação de arquivos, preservação de evidências e diagnóstico preliminar.
-
-[Consultar Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+A documentação reúne procedimentos consolidados, resultados efetivamente registrados (contagens e retorno `0` no `diff`) e recomendações técnicas para continuidade da investigação (não executadas como correções neste chamado).
 
 ---
 
-## Navegação
+## 13. Navegação
 
 - [Página inicial](../index.md)
+- [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 - [Catálogo de chamados](README.md)
 - [Chamado anterior — 007](chamado-007.md)
-- [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
+- [Próximo chamado — 009](chamado-009.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)
 - [Base de troubleshooting](../troubleshooting/README.md)
-
----
-
-**Administração de Sistemas Linux — Da teoria à prática.**

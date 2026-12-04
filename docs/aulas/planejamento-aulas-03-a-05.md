@@ -13,10 +13,10 @@ As atividades são desenvolvidas em ambiente de laboratório, combinando fundame
 | 01 | Fundamentos Linux | Concluída |
 | 02 | Usuários, grupos e permissões | Concluída |
 | 03 | Arquivos e diretórios | Concluída |
-| 04 | Processos, serviços e pacotes | Próxima aula |
-| 05 | Logs e diagnóstico de incidentes | Planejada |
+| 04 | Processos, serviços e pacotes | Concluída |
+| 05 | Logs e diagnóstico de incidentes | Próxima aula |
 
-**Progresso desta etapa: 3 de 5 aulas concluídas (60%).**
+**Progresso desta etapa: 4 de 5 aulas concluídas (80%).**
 
 ## 3. Metodologia de estudos
 
@@ -30,15 +30,15 @@ Cada aula é desenvolvida considerando as seguintes etapas:
 6. Revisão dos conhecimentos.
 7. Atualização da documentação.
 
-```{.mermaid #plan01}
+```mermaid
 flowchart TD
-    A[Fundamentos teóricos] --> B[Demonstração prática]
-    B --> C[Exercícios]
-    C --> D[Validação]
-    D --> E[Simulação de chamados]
-    E --> F[Revisão]
-    F --> G[Documentação técnica]
-    G --> H[Próxima aula]
+    A["Fundamentos teóricos"] --> B["Demonstração prática"]
+    B --> C["Exercícios"]
+    C --> D["Validação"]
+    D --> E["Simulação de chamados"]
+    E --> F["Revisão"]
+    F --> G["Documentação técnica"]
+    G --> H["Próxima aula"]
 ```
 
 ## 4. Aula 03 — Arquivos e diretórios
@@ -148,8 +148,10 @@ A conclusão da atividade prática não representa a resolução do incidente si
 
 ## 5. Aula 04 — Processos, serviços e pacotes
 
-!!! info "Próxima aula"
-    Esta aula será direcionada à administração de processos, gerenciamento de serviços e manutenção de pacotes em sistemas Linux.
+!!! success "Aula concluída"
+    Os três módulos previstos foram concluídos no laboratório `LAB-LINUX-01`, incluindo a avaliação do Módulo 02 (nota `8,0/10`) com simulação de incidente no `ssh.service` ([Chamado 009](../chamados/chamado-009.md)) e o teste prático do ciclo de vida do pacote `tree`.
+
+**Documentação consolidada:** [Aula 04 — Processos, serviços e pacotes](aula-04-processos-servicos-pacotes.md) | [Chamado 009](../chamados/chamado-009.md)
 
 ### 5.1. Objetivos
 
@@ -163,90 +165,87 @@ A conclusão da atividade prática não representa a resolução do incidente si
 
 ### 5.2. Módulo 01 — Administração de processos
 
-Conteúdos previstos:
+Conteúdos concluídos:
 
-- [ ] Conceito de processo.
-- [ ] PID e PPID.
-- [ ] Identificação de processos.
-- [ ] Monitoramento de CPU e memória.
-- [ ] Pesquisa de processos.
-- [ ] Processos em primeiro e segundo plano.
-- [ ] Sinais e encerramento de processos.
-- [ ] Validação após intervenções.
+- [x] Conceito de processo.
+- [x] PID e PPID.
+- [x] Identificação de processos.
+- [x] Monitoramento de CPU e memória.
+- [x] Pesquisa de processos.
+- [x] Processos em primeiro e segundo plano.
+- [x] Sinais e encerramento de processos.
+- [x] Validação após intervenções.
 
-**Comandos previstos:**
+**Comandos estudados:**
 
 | Comando | Aplicação |
 |---|---|
-| ps | Consultar processos |
-| top | Monitorar processos e recursos |
-| htop | Monitorar processos de forma interativa |
-| pgrep | Localizar processos |
-| kill | Enviar sinais a processos |
-| pkill | Enviar sinais a processos selecionados por critérios |
-| jobs | Consultar tarefas do shell |
-| bg | Continuar tarefas em segundo plano |
-| fg | Retornar tarefas ao primeiro plano |
+| `ps` | Consultar processos |
+| `top` | Monitorar processos e recursos |
+| `htop` | Monitorar processos de forma interativa |
+| `pgrep` | Localizar processos |
+| `kill` | Enviar sinais a processos |
+| `pkill` | Enviar sinais a processos selecionados por critérios |
+| `jobs` | Consultar tarefas do shell |
+| `bg` | Continuar tarefas em segundo plano |
+| `fg` | Retornar tarefas ao primeiro plano |
 
 ### 5.3. Módulo 02 — Gerenciamento de serviços
 
-Conteúdos previstos:
+Conteúdos concluídos:
 
-- [ ] Conceito de serviço.
-- [ ] Introdução ao systemd.
-- [ ] Identificação de serviços.
-- [ ] Consulta de status.
-- [ ] Inicialização de serviços.
-- [ ] Interrupção de serviços.
-- [ ] Reinicialização de serviços.
-- [ ] Inicialização automática.
-- [ ] Identificação de serviços com falha.
-- [ ] Validação do funcionamento.
+- [x] Conceito de serviço (`daemon` vs. `unit`).
+- [x] Introdução ao `systemd` (`PID 1`).
+- [x] Identificação de serviços.
+- [x] Consulta de status.
+- [x] Inicialização de serviços.
+- [x] Interrupção de serviços.
+- [x] Recarga (`reload`) e reinicialização (`restart`) de serviços.
+- [x] Inicialização automática (`enable` / `disable`).
+- [x] Identificação de serviços com falha (`is-failed`) e leitura de logs (`journalctl`).
+- [x] Validação do funcionamento.
 
-**Comandos previstos:**
+**Comandos estudados:**
 
 | Comando | Aplicação |
 |---|---|
-| systemctl status | Consultar o estado de um serviço |
-| systemctl start | Iniciar um serviço |
-| systemctl stop | Interromper um serviço |
-| systemctl restart | Reiniciar um serviço |
-| systemctl enable | Habilitar a inicialização automática |
-| systemctl disable | Desabilitar a inicialização automática |
-| systemctl is-active | Verificar se o serviço está ativo |
-| systemctl is-enabled | Verificar a configuração de inicialização |
-| systemctl list-units | Listar unidades carregadas |
-| systemctl --failed | Identificar unidades com falha |
+| `systemctl status` | Consultar o estado de um serviço |
+| `systemctl start` | Iniciar um serviço |
+| `systemctl stop` | Interromper um serviço |
+| `systemctl reload` | Recarregar configurações de um serviço ativo |
+| `systemctl restart` | Reiniciar um serviço |
+| `systemctl enable` | Habilitar a inicialização automática |
+| `systemctl disable` | Desabilitar a inicialização automática |
+| `systemctl is-active` | Verificar se o serviço está ativo |
+| `systemctl is-enabled` | Verificar a configuração de inicialização |
+| `systemctl is-failed` | Identificar se a unidade está em estado de falha |
+| `journalctl -u` / `journalctl -xeu` | Consultar logs detalhados por unidade |
 
 ### 5.4. Módulo 03 — Gerenciamento de pacotes
 
-Conteúdos previstos:
+Conteúdos concluídos:
 
-- [ ] Conceito de pacote.
-- [ ] Repositórios de software.
-- [ ] Atualização da lista de pacotes.
-- [ ] Pesquisa de pacotes.
-- [ ] Instalação de software.
-- [ ] Consulta de pacotes instalados.
-- [ ] Atualização de software.
-- [ ] Remoção de pacotes.
-- [ ] Dependências.
-- [ ] Validação após instalação.
+- [x] Conceito de pacote.
+- [x] Repositórios de software.
+- [x] Atualização da lista de pacotes (`apt update`).
+- [x] Consulta de versões e origem (`apt policy`).
+- [x] Instalação de software (`apt install`).
+- [x] Atualização de software (`apt upgrade`).
+- [x] Remoção de pacotes (`apt remove` vs. `apt purge`).
+- [x] Dependências e limpeza explícita (`apt autoremove`).
+- [x] Validação após instalação e remoção (teste prático com `tree`).
 
-**Comandos previstos:**
+**Comandos estudados:**
 
 | Comando | Aplicação |
 |---|---|
-| apt update | Atualizar os índices dos repositórios |
-| apt upgrade | Atualizar pacotes instalados |
-| apt install | Instalar pacotes |
-| apt remove | Remover pacotes |
-| apt purge | Remover pacotes e arquivos de configuração gerenciados |
-| apt search | Pesquisar pacotes |
-| apt show | Consultar informações de pacotes |
-| apt list --installed | Listar pacotes instalados |
-| apt list --upgradable | Listar pacotes com atualizações disponíveis |
-| dpkg -l | Consultar pacotes registrados pelo dpkg |
+| `apt update` | Atualizar os índices dos repositórios |
+| `apt upgrade` | Atualizar pacotes instalados |
+| `apt policy` | Consultar versão instalada, candidata e origem do pacote |
+| `apt install` | Instalar pacotes |
+| `apt remove` | Remover pacotes preservando arquivos de configuração |
+| `apt purge` | Remover pacotes e arquivos de configuração gerenciados |
+| `apt autoremove` | Remover explicitamente dependências órfãs após conferência |
 
 ### 5.5. Aplicação prática prevista
 
@@ -269,20 +268,20 @@ Competências esperadas:
 
 ### 5.6. Entregáveis previstos
 
-- [ ] Exercícios práticos dos módulos.
-- [ ] Simulação de chamado técnico.
-- [ ] Validação dos procedimentos.
-- [ ] Documentação da Aula 04.
-- [ ] Atualização do catálogo de comandos.
-- [ ] Atualização da base de troubleshooting.
-- [ ] Atualização do portal.
+- [x] Exercícios práticos dos módulos.
+- [x] Simulação de chamado técnico ([Chamado 009](../chamados/chamado-009.md)).
+- [x] Validação dos procedimentos.
+- [x] Documentação da Aula 04 ([Aula 04](aula-04-processos-servicos-pacotes.md)).
+- [x] Atualização do catálogo de comandos.
+- [x] Atualização da base de troubleshooting.
+- [x] Atualização do portal.
 
 ---
 
 ## 6. Aula 05 — Logs e diagnóstico de incidentes
 
-!!! note "Aula planejada"
-    Esta aula será iniciada após a conclusão dos conteúdos da Aula 04.
+!!! info "Próxima aula"
+    Esta aula dará continuidade à trilha após a conclusão da Aula 04, aprofundando a análise de logs do sistema e o diagnóstico integrado de incidentes.
 
 ### 6.1. Objetivos
 
@@ -356,18 +355,18 @@ Conteúdos previstos:
 
 A atividade prática será direcionada à investigação de um incidente envolvendo conhecimentos das cinco primeiras aulas.
 
-```{.mermaid #plan02}
+```mermaid
 flowchart TD
-    A[Incidente identificado] --> B[Identificar ambiente]
-    B --> C[Verificar recursos]
-    C --> D[Verificar conectividade]
-    D --> E[Verificar acessos e permissões]
-    E --> F[Analisar arquivos]
-    F --> G[Verificar processos e serviços]
-    G --> H[Consultar logs]
-    H --> I[Correlacionar evidências]
-    I --> J[Elaborar diagnóstico]
-    J --> K[Documentar resultados]
+    A["Incidente identificado"] --> B["Identificar ambiente"]
+    B --> C["Verificar recursos"]
+    C --> D["Verificar conectividade"]
+    D --> E["Verificar acessos e permissões"]
+    E --> F["Analisar arquivos"]
+    F --> G["Verificar processos e serviços"]
+    G --> H["Consultar logs"]
+    H --> I["Correlacionar evidências"]
+    I --> J["Elaborar diagnóstico"]
+    J --> K["Documentar resultados"]
 ```
 
 ### 6.6. Entregáveis previstos
@@ -401,20 +400,20 @@ flowchart TD
 | Manipulação de conteúdo | 03 | Desenvolvida em laboratório |
 | Preservação de evidências | 03 | Desenvolvida em laboratório |
 | Diagnóstico preliminar de incidentes | 03 | Desenvolvida em laboratório |
-| Administração de processos | 04 | Planejada |
-| Administração de serviços | 04 | Aprofundamento planejado |
-| Gerenciamento de pacotes | 04 | Aprofundamento planejado |
-| Análise de logs do sistema | 05 | Planejada |
-| Diagnóstico integrado | 05 | Planejada |
+| Administração de processos | 04 | Desenvolvida em laboratório |
+| Administração de serviços | 04 | Desenvolvida em laboratório |
+| Gerenciamento de pacotes | 04 | Desenvolvida em laboratório |
+| Análise de logs do sistema | 05 | Próxima aula |
+| Diagnóstico integrado | 05 | Próxima aula |
 
 ## 8. Evolução do projeto
 
-```{.mermaid #plan03}
+```mermaid
 flowchart LR
     A["Aula 01<br>Concluída"] --> B["Aula 02<br>Concluída"]
     B --> C["Aula 03<br>Concluída"]
-    C --> D["Aula 04<br>Próxima aula"]
-    D --> E["Aula 05<br>Planejada"]
+    C --> D["Aula 04<br>Concluída"]
+    D --> E["Aula 05<br>Próxima aula"]
 ```
 
 ## 9. Continuidade dos estudos
@@ -425,16 +424,13 @@ A continuidade será definida conforme o planejamento de estudos vigente, respei
 
 ---
 
-## Navegação
+## 10. Navegação
 
 - [Página inicial](../index.md)
 - [Aula 01 — Fundamentos Linux](aula-01-fundamentos-linux.md)
 - [Aula 02 — Usuários, grupos e permissões](aula-02-usuarios-grupos-permissoes.md)
 - [Aula 03 — Arquivos e diretórios](aula-03-arquivos-e-diretorios.md)
+- [Aula 04 — Processos, serviços e pacotes](aula-04-processos-servicos-pacotes.md)
 - [Catálogo de chamados](../chamados/README.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)
 - [Base de troubleshooting](../troubleshooting/README.md)
-
----
-
-**Administração de Sistemas Linux — Da teoria à prática.**

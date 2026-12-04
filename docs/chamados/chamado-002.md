@@ -80,6 +80,10 @@ ping -c 4 google.com
 | `ping -c 4 10.0.2.2` | Testar a comunicação com o gateway |
 | `ping -c 4 8.8.8.8` | Avaliar a conectividade com um IP externo |
 | `ping -c 4 google.com` | Avaliar a resolução de nomes e a conectividade |
+| `cat /etc/resolv.conf` | Consultar o arquivo de resolução DNS utilizado pelo sistema *(referência complementar)* |
+| `resolvectl status` | Consultar servidores DNS ativos por interface no Ubuntu Server *(referência complementar)* |
+| `resolvectl query google.com` | Testar resolução DNS diretamente pelo resolvedor local *(referência complementar)* |
+| `getent hosts google.com` | Testar resolução de nomes pelo sistema sem depender de ICMP *(referência complementar)* |
 
 ## 6. Interpretação dos testes
 
@@ -263,9 +267,62 @@ ip route
 - Confirmar o endereço e a porta utilizados pelo cliente SSH.
 - Verificar possíveis restrições de firewall.
 
+**Solução / Ação corretiva conforme a causa identificada**
+
+| Achado no diagnóstico | Ação corretiva de referência |
+|---|---|
+| `openssh-server` não instalado (`apt policy openssh-server`) | `sudo apt update` e `sudo apt install openssh-server -y` |
+| Serviço SSH inativo ou desabilitado | `sudo systemctl enable --now ssh` |
+| Serviço SSH em estado `failed` | Ler `journalctl -xeu ssh --no-pager` antes de reiniciar; corrigir erro de configuração, validar com `sudo sshd -t` e executar `sudo systemctl restart ssh` |
+| Porta TCP `22` não aparece em `sudo ss -tlnp` | Inspecionar `systemctl status ssh` e `journalctl -xeu ssh --no-pager` para confirmar se o daemon `sshd` iniciou corretamente |
+| Tudo ativo no servidor, mas o cliente não conecta | Ajustar o redirecionamento NAT no VirtualBox (`127.0.0.1:2222` → `22`) e testar novamente com `ssh -p 2222 lab_user@127.0.0.1` |
+
 **Aprendizado**
 
 O funcionamento do acesso remoto depende tanto da configuração do serviço no servidor quanto da comunicação entre o cliente e o ambiente virtualizado.
+
+### 10.3. Falha na resolução de nomes (DNS)
+
+**Sintoma**
+
+A conectividade com um endereço IP externo funciona (`ping -c 4 8.8.8.8`), mas a comunicação por nome de domínio falha (`ping -c 4 google.com`).
+
+**Possíveis causas**
+
+- Serviço resolvedor local (`systemd-resolved`) parado ou em falha.
+- Interface de rede sem servidor DNS atribuído pelo ambiente NAT/DHCP.
+- Arquivo `/etc/resolv.conf` inconsistente ou sem `nameserver` válido.
+- Bloqueio de ICMP confundido com falha de DNS (quando o nome resolve, mas o `ping` não responde).
+
+**Procedimento de diagnóstico (referência complementar)**
+
+```bash
+cat /etc/resolv.conf
+resolvectl status
+resolvectl query google.com
+getent hosts google.com
+systemctl status systemd-resolved
+journalctl -u systemd-resolved -n 15 --no-pager
+```
+
+**Solução / Orientação técnica**
+
+1. **Se `systemd-resolved` estiver parado ou em falha:** ler os logs com `journalctl -u systemd-resolved -n 15 --no-pager`, corrigir eventual inconsistência apontada e restabelecer o serviço com `sudo systemctl restart systemd-resolved` (garantindo `sudo systemctl enable systemd-resolved`).
+2. **Se `resolvectl status` não listar servidores DNS para a interface (`enp0s3`):** verificar a conectividade e a configuração NAT/rede do VirtualBox e do computador host; consultar em modo leitura os arquivos de rede em `/etc/netplan/` (`ls -l /etc/netplan/` e `cat`) antes de qualquer alteração autorizada.
+3. **Se `resolvectl query google.com` e `getent hosts google.com` retornarem endereços IP mesmo com falha no `ping`:** o DNS está operacional e a ausência de resposta no `ping` decorre de filtragem ICMP, não de falha de DNS.
+
+**Validação pós-tratativa**
+
+```bash
+resolvectl status
+resolvectl query google.com
+getent hosts google.com
+ping -c 4 google.com
+```
+
+**Aprendizado**
+
+Detectar falha de DNS pelo `ping` é apenas o ponto de partida. A resolução prática exige verificar `/etc/resolv.conf`, os servidores DNS ativos por interface (`resolvectl status`), o estado do serviço `systemd-resolved` e confirmar a tradução de nomes por comandos dedicados (`resolvectl query` / `getent hosts`).
 
 ## 11. Critérios de validação técnica
 

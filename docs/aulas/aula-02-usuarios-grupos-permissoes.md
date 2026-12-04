@@ -63,14 +63,14 @@ e segurança de acessos.
 | `su - usuario` | Iniciar sessão como outro usuário |
 | `exit` | Encerrar sessão atual |
 
-### 2.3. Conceito consolidado
+### 2.3. Conceito consolidado e por que o `sudo` existe
 
-Pertencer ao grupo sudo não significa que todos os
-comandos executados pelo usuário possuem privilégios
-administrativos.
+Em servidores Linux, cada ação é avaliada pelo kernel a partir do `UID` e dos `GID`s da conta que executou o comando:
 
-O sudo permite executar comandos com privilégios
-delegados, conforme as políticas configuradas no sistema.
+- O usuário **`root` (`UID 0`)** possui poder irrestrito sobre todo o sistema operacional; trabalhar permanentemente logado como `root` aumenta o risco de erros destrutivos acidentais e dificulta a auditoria de quem executou cada comando em equipes compartilhadas.
+- Contas comuns (no Ubuntu, geralmente criadas a partir do `UID 1000`) operam com privilégios limitados por padrão, seguindo o **princípio do menor privilégio**.
+- Pertencer ao grupo `sudo` **não** faz com que todos os comandos sejam executados como administrador automaticamente: o privilégio só é elevado nos comandos explicitamente precedidos por `sudo`, conforme as políticas definidas em `/etc/sudoers`, deixando registro de auditoria.
+- Ao alternar de usuário para testes, utilize **`su - usuario`** (com hífen) para carregar o ambiente completo de login do usuário de destino (incluindo diretório pessoal e variáveis de ambiente), em vez de herdar o ambiente da sessão anterior.
 
 ## 3. Módulo 02 — Usuários e grupos
 
@@ -141,14 +141,16 @@ Sintaxe:
 sudo gpasswd -d USUARIO GRUPO
 ```
 
-### 3.9. Arquivos importantes
+### 3.9. Arquivos importantes e como ler seus registros
 
-| Arquivo | Finalidade |
-|---|---|
-| `/etc/passwd` | Informações das contas |
-| `/etc/group` | Informações dos grupos |
-| `/etc/shadow` | Informações protegidas de autenticação |
-| `/etc/sudoers` | Configuração de privilégios sudo |
+| Arquivo | Finalidade | Estrutura de leitura (campos separados por `:`) |
+|---|---|---|
+| `/etc/passwd` | Informações cadastrais das contas | `usuario:x:UID:GID:comentario:home:shell` (ex.: indica o diretório pessoal e o shell de login) |
+| `/etc/group` | Informações dos grupos | `grupo:x:GID:membros` (lista os usuários que têm o grupo como suplementar) |
+| `/etc/shadow` | Informações protegidas de autenticação | Hashes de senha, bloqueio e políticas de expiração (acesso restrito ao `root`/grupo autorizado) |
+| `/etc/sudoers` | Configuração de privilégios `sudo` | Regras de delegação administrativa (consultar privilégios via `sudo -l`, nunca editar diretamente sem cuidado específico) |
+
+Em ambientes corporativos, administrar permissões por **grupos** (como `monitoramento` ou `equipe_suporte`) em vez de por usuário individual permite adicionar ou desligar colaboradores sem reconfigurar permissões de centenas de arquivos.
 
 ## 4. Módulo 03 — Permissões Linux
 
@@ -206,14 +208,14 @@ Proprietário  Grupo   Outros
 | 770 | `rwx` | `rwx` | `---` |
 | 777 | `rwx` | `rwx` | `rwx` |
 
-### 4.5. Boas práticas
+### 4.5. Como pensar e escolher permissões (boas práticas)
 
-- Aplicar o princípio do menor privilégio.
-- Conceder somente os acessos necessários.
-- Utilizar grupos para facilitar a administração.
-- Evitar a utilização indiscriminada de 777.
-- Validar as permissões após alterações.
-- Considerar os impactos sobre aplicações e serviços.
+- **Como calcular qualquer permissão de cabeça:** some os valores de cada dígito (`r=4`, `w=2`, `x=1`) para **Proprietário**, **Grupo** e **Outros**. Por exemplo, em um diretório compartilhado onde o dono administra tudo (`4+2+1 = 7`), a equipe apenas consulta (`4+0+1 = 5`) e terceiros não entram (`0`), o resultado natural é **`750`**. Para os arquivos internos que a equipe só deve ler (`4+0+0 = 4`) e o dono editar (`4+2+0 = 6`), o resultado é **`640`** (arquivos comuns de texto/relatório não precisam de `x`).
+- **Por que `chmod 777` é um erro grave:** libera leitura, escrita e execução para **qualquer usuário ou conta de serviço** no servidor, anulando o isolamento do sistema e criando risco direto de adulteração, vazamento ou execução indevida.
+- Aplicar sempre o princípio do menor privilégio e conceder somente os acessos necessários.
+- Utilizar grupos para organizar acessos por equipe.
+- Validar as permissões após alterações usando a identidade real do usuário afetado (sem `sudo`).
+- Considerar os impactos sobre aplicações e serviços antes de alterar permissões existentes.
 
 ## 5. Módulo 03 (continuação) — Diferença entre arquivos e diretórios
 
@@ -371,6 +373,18 @@ Para acrescentar conteúdo sem substituir o existente:
 echo "Texto" | sudo tee -a arquivo.txt
 ```
 
+**Por que `sudo echo "Texto" > /caminho/protegido` falha?** Porque o operador de redirecionamento (`>`) é aberto pelo shell do usuário atual **antes** de o `sudo` executar o `echo`. Ao enviar o texto por pipe (`|`) para `sudo tee`, quem abre e grava no arquivo protegido é o processo `tee`, que está rodando com privilégios elevados.
+
+### 6.8. Como pensar ao diagnosticar `Permission denied`
+
+Quando um usuário relata erro de acesso a um arquivo ou diretório, siga sempre esta ordem de verificação (a mesma ordem em que o kernel Linux avalia o acesso):
+
+1. **Quem é o usuário e quais são seus grupos ativos na sessão?** (`whoami`, `id` dentro da sessão afetada — lembrando que novos grupos exigem nova sessão).
+2. **O usuário consegue atravessar todos os diretórios pai até chegar ao arquivo?** (`ls -ld` nos diretórios do caminho — sem `x` no diretório, não há acesso ao conteúdo).
+3. **Quem é o proprietário e qual é o grupo proprietário do recurso?** (`ls -ld` no diretório e `ls -l` no arquivo).
+4. **Qual categoria de permissão se aplica?** O kernel aplica **a primeira categoria correspondente**: se o usuário é o proprietário, valem os 3 primeiros bits; senão, se pertence ao grupo proprietário, valem os 3 bits do meio; caso contrário, valem os 3 últimos bits (*outros*).
+5. **A operação depende do arquivo ou do diretório?** Ler/modificar conteúdo depende de `r`/`w` no **arquivo**; criar, renomear ou excluir depende de `w+x` no **diretório**.
+
 ## 7. Módulo 05 — Revogação de acessos
 
 A revogação de acessos deve considerar não apenas o
@@ -507,20 +521,21 @@ flowchart TD
     H --> I["Documentar procedimento"]
 ```
 
-### 7.13. Cuidados de segurança
+### 7.13. Cuidados de segurança e modelo das 5 camadas da revogação
 
-Bloquear uma senha não garante a revogação de todos
-os mecanismos de autenticação.
+Um erro comum em suporte técnico é achar que rodar apenas `passwd -l` conclui um desligamento. No Linux, uma revogação segura atua em **cinco camadas complementares**:
+
+1. **Credencial de senha (`sudo passwd -l` + `sudo passwd -S`):** impede autenticação por senha local (estado `L`).
+2. **Validade da conta (`sudo usermod --expiredate 1` + `sudo chage -l`):** bloqueia novos acessos por mecanismos que validam expiração da conta.
+3. **Autorizações e grupos (`sudo gpasswd -d` + `id` / `groups`):** remove acesso a diretórios de equipe e privilégios delegados (como `sudo`).
+4. **Atividade em andamento (`who | grep -w`, `pgrep -a -u`, `ps -u`):** identifica sessões ou processos já abertos que não são encerrados automaticamente ao bloquear a conta (e que podem ser finalizados de forma controlada após avaliação de impacto, priorizando `SIGTERM`).
+5. **Retenção de dados (`ls -ld /home/usuario`, sem `userdel -r`):** preserva o diretório pessoal quando houver necessidade de auditoria ou continuidade operacional.
 
 Em ambientes corporativos, avaliar também:
 
-- Chaves SSH.
-- Sessões existentes.
-- Processos ativos.
-- Grupos de acesso.
-- Credenciais externas.
-- Integrações e aplicações.
-- Políticas de retenção de dados.
+- Chaves SSH (`authorized_keys`).
+- Credenciais externas, tokens e integrações de aplicações.
+- Políticas de retenção de dados e autenticação centralizada.
 
 ## 8. Troubleshooting
 
@@ -543,10 +558,20 @@ sudo -k
 sudo -v
 ```
 
-**Orientação**
+**Orientação e solução conforme a causa identificada**
 
-Verificar a identidade do usuário, os privilégios
-atribuídos e a autenticação.
+Verificar a identidade do usuário, os privilégios atribuídos e o estado da conta/autenticação:
+
+```bash
+# A partir de uma conta administrativa, validar privilégios e estado da conta
+sudo -l -U usuario
+sudo passwd -S usuario
+sudo chage -l usuario
+```
+
+- **Se o usuário não possuir privilégios delegados** e a elevação for formalmente autorizada, adicioná-lo ao grupo `sudo` preservando os grupos existentes (`sudo usermod -aG sudo usuario`) e iniciar uma nova sessão para que o novo grupo passe a valer.
+- **Se a senha estiver bloqueada (`L`) ou a conta expirada**, validar se a restrição foi intencional (revogação de acesso) antes de qualquer desbloqueio autorizado.
+- **Se a conta possuir permissão e estiver ativa**, confirmar a senha digitada e limpar o cache de credenciais com `sudo -k` antes de revalidar com `sudo -v`.
 
 **Aprendizado**
 
@@ -1083,7 +1108,7 @@ base para atividades de manipulação de arquivos,
 localização de informações e administração de
 sistemas Linux.
 
-**Próxima aula:** [Planejamento — Aulas 03 a 05](planejamento-aulas-03-a-05.md)
+**Próxima aula:** [Aula 03 — Arquivos e diretórios](aula-03-arquivos-e-diretorios.md)
 
 ---
 
@@ -1096,4 +1121,4 @@ sistemas Linux.
 - [Chamado 005](../chamados/chamado-005.md)
 - [Chamado 006](../chamados/chamado-006.md)
 - [Chamado 007](../chamados/chamado-007.md)
-- [Próxima aula — Planejamento (03 a 05)](planejamento-aulas-03-a-05.md)
+- [Próxima aula — Arquivos e diretórios](aula-03-arquivos-e-diretorios.md)

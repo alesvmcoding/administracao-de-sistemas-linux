@@ -153,6 +153,20 @@ sudo -k
 sudo -v
 ```
 
+**Solução / Orientação técnica**
+
+A partir de uma conta administrativa, confirmar privilégios delegados e estado da conta:
+
+```bash
+sudo -l -U usuario
+sudo passwd -S usuario
+sudo chage -l usuario
+```
+
+- Se o usuário não tiver privilégio `sudo` e a delegação for autorizada, adicioná-lo com `sudo usermod -aG sudo usuario` e iniciar nova sessão.
+- Se a senha estiver bloqueada (`L`) ou a conta expirada, confirmar se houve revogação intencional antes de qualquer ajuste autorizado.
+- Caso tenha privilégio e conta ativa, conferir a senha e revalidar com `sudo -v`.
+
 **Aprendizado:** diferenciar problemas de autenticação de ausência de privilégios administrativos.
 
 ### 7.2. `Permission denied` durante redirecionamento
@@ -277,4 +291,4 @@ Entretanto, as saídas brutas de terminal não constam no material recuperado, r
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
 - [Catálogo de chamados](README.md)
 - [Chamado anterior — 006](chamado-006.md)
-- [Continuidade — Planejamento das aulas 03 a 05](../aulas/planejamento-aulas-03-a-05.md)
+- [Próximo chamado — 008](chamado-008.md)
