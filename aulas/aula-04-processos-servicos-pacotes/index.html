@@ -852,10 +852,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#37-evidências-práticas-observadas-no-lab-linux-01-e-avaliação" class="md-nav__link">
+  <a href="#37-evidências-práticas-observadas-no-lab-linux-01" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.7. Evidências práticas observadas no LAB-LINUX-01 e avaliação
+        3.7. Evidências práticas observadas no LAB-LINUX-01
       
     </span>
   </a>
@@ -1975,10 +1975,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#37-evidências-práticas-observadas-no-lab-linux-01-e-avaliação" class="md-nav__link">
+  <a href="#37-evidências-práticas-observadas-no-lab-linux-01" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.7. Evidências práticas observadas no LAB-LINUX-01 e avaliação
+        3.7. Evidências práticas observadas no LAB-LINUX-01
       
     </span>
   </a>
@@ -3074,7 +3074,7 @@ Status: Concluída</p>
 </tr>
 </tbody>
 </table>
-<h3 id="37-evidências-práticas-observadas-no-lab-linux-01-e-avaliação">3.7. Evidências práticas observadas no <code>LAB-LINUX-01</code> e avaliação<a class="headerlink" href="#37-evidências-práticas-observadas-no-lab-linux-01-e-avaliação" title="Permanent link">&para;</a></h3>
+<h3 id="37-evidências-práticas-observadas-no-lab-linux-01">3.7. Evidências práticas observadas no <code>LAB-LINUX-01</code><a class="headerlink" href="#37-evidências-práticas-observadas-no-lab-linux-01" title="Permanent link">&para;</a></h3>
 <p>Durante a prática do Módulo 02 no servidor <code>LAB-LINUX-01</code>, foi executado o comando:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span><span class="w"> </span>--no-pager
 </code></pre></div>
@@ -3101,7 +3101,7 @@ Status: Concluída</p>
 </tr>
 </tbody>
 </table>
-<p>Na avaliação do Módulo 02, obteve-se a nota <strong><code>8,0/10</code></strong>, abrangendo teoria e a simulação de chamado de falha no <code>ssh.service</code> após alteração de configuração (documentada integralmente no <a href="../../chamados/chamado-009/">Chamado 009</a>).</p>
+<p>Os conhecimentos do Módulo 02 foram aplicados na simulação de chamado de falha no <code>ssh.service</code> após alteração de configuração (documentada integralmente no <a href="../../chamados/chamado-009/">Chamado 009</a>).</p>
 <hr />
 <h2 id="4-módulo-03--gerenciamento-de-pacotes-com-apt">4. Módulo 03 — Gerenciamento de pacotes com <code>apt</code><a class="headerlink" href="#4-módulo-03--gerenciamento-de-pacotes-com-apt" title="Permanent link">&para;</a></h2>
 <h3 id="41-atualização-de-índices-vs-instalação-e-atualização-de-pacotes">4.1. Atualização de índices vs. instalação e atualização de pacotes<a class="headerlink" href="#41-atualização-de-índices-vs-instalação-e-atualização-de-pacotes" title="Permanent link">&para;</a></h3>
@@ -3366,7 +3366,7 @@ Status: Concluída</p>
 </tbody>
 </table>
 <h3 id="61-chamado-009--falha-no-serviço-sshservice-após-manutenção-de-configuração">6.1. Chamado 009 — Falha no serviço <code>ssh.service</code> após manutenção de configuração<a class="headerlink" href="#61-chamado-009--falha-no-serviço-sshservice-após-manutenção-de-configuração" title="Permanent link">&para;</a></h3>
-<p>Simulação integrante da avaliação do Módulo 02 no <code>LAB-LINUX-01</code> (nota <code>8,0/10</code>). O cenário trabalhou a investigação de indisponibilidade do serviço <code>ssh.service</code> após alteração de configuração, reforçando a disciplina de consultar <code>systemctl status</code> e <code>journalctl -xeu ssh --no-pager</code> antes de executar <code>sudo systemctl restart ssh</code>, além de validar estado atual (<code>is-active</code>), inicialização no boot (<code>is-enabled</code>) e critérios de decisão entre <code>reload</code> e <code>restart</code>.</p>
+<p>Simulação prática executada no Módulo 02 no <code>LAB-LINUX-01</code>. O cenário trabalhou a investigação de indisponibilidade do serviço <code>ssh.service</code> após alteração de configuração, reforçando a disciplina de consultar <code>systemctl status</code> e <code>journalctl -xeu ssh --no-pager</code> antes de executar <code>sudo systemctl restart ssh</code>, além de validar estado atual (<code>is-active</code>), inicialização no boot (<code>is-enabled</code>) e critérios de decisão entre <code>reload</code> e <code>restart</code>.</p>
 <p>Conhecimentos relacionados:</p>
 <ul>
 <li>Arquitetura do <code>systemd</code> (<code>PID 1</code>), <code>daemon</code> e <code>unit</code>.</li>
@@ -3419,7 +3419,7 @@ Status: Concluída</p>
 <ul>
 <li>Prática direta no <code>LAB-LINUX-01</code> com comandos de inspeção de processos, controle de jobs e envio de sinais.</li>
 <li>Leitura guiada de saída real do <code>journalctl -u ssh -n 15 --no-pager</code> correlacionando sinal <code>SIGTERM</code>, evento de boot e autenticação de <code>lab_user</code>.</li>
-<li>Avaliação formal do Módulo 02 (nota <code>8,0/10</code>) com simulação de incidente no <code>ssh.service</code>.</li>
+<li>Exercício prático e simulação de incidente no <code>ssh.service</code> consolidando o Módulo 02.</li>
 <li>Teste prático de instalação e remoção do pacote <code>tree</code>, observando etapas do <code>apt</code>/<code>dpkg</code> e avisos de dependências.</li>
 </ul>
 <h3 id="84-evolução-observada">8.4. Evolução observada<a class="headerlink" href="#84-evolução-observada" title="Permanent link">&para;</a></h3>
@@ -3469,7 +3469,7 @@ Status: Concluída</p>
 </ul>
 <hr />
 <h2 id="10-observação-documental">10. Observação documental<a class="headerlink" href="#10-observação-documental" title="Permanent link">&para;</a></h2>
-<p>Este documento foi consolidado no fechamento da Aula 04 com base nas atividades reais executadas no laboratório <code>LAB-LINUX-01</code> (Ubuntu Server, usuário <code>lab_user</code>) e na avaliação do Módulo 02 (nota <code>8,0/10</code>).</p>
+<p>Este documento foi consolidado no fechamento da Aula 04 com base nas atividades reais executadas no laboratório <code>LAB-LINUX-01</code> (Ubuntu Server, usuário <code>lab_user</code>) e na simulação prática do Módulo 02.</p>
 <p>Em conformidade com as diretrizes de integridade documental do repositório:</p>
 <ul>
 <li>Os eventos citados nas seções 3.7 e 4.5 (saída observada de <code>journalctl -u ssh -n 15 --no-pager</code> com sinal <code>15</code>/<code>SIGTERM</code>, marcador de boot e autenticação de <code>lab_user</code> via <code>10.0.2.2</code>, bem como o ciclo prático com o pacote <code>tree</code>) correspondem a evidências reais observadas no laboratório, descritas de forma factual sem transcrição bruta fabricada.</li>
