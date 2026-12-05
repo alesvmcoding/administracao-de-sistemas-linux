@@ -16,26 +16,32 @@ site_dir: site
 
 theme:
   name: material
+  custom_dir: overrides
   language: pt-BR
+  favicon: assets/images/favicon.svg
+
+  font:
+    text: IBM Plex Sans
+    code: JetBrains Mono
 
   icon:
     logo: material/linux
     repo: fontawesome/brands/github
 
   palette:
-    - scheme: default
-      primary: blue grey
-      accent: orange
-      toggle:
-        icon: material/weather-night
-        name: Ativar tema escuro
-
     - scheme: slate
-      primary: blue grey
-      accent: orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Ativar tema claro
+
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Ativar tema escuro
 
   features:
     - navigation.tabs
@@ -69,6 +75,7 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.highlight:
       anchor_linenums: true
+      pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.snippets
   - pymdownx.tasklist:
@@ -83,6 +90,9 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - assets/stylesheets/linux-theme.css
 
 nav:
   - Início: index.md
