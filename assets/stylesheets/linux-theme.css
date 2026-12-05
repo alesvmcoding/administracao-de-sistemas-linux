@@ -1,0 +1,1082 @@
+/* ==========================================================================
+   Linux Terminal Tech Theme — Administração de Sistemas Linux
+   ========================================================================== */
+
+:root {
+  --linux-radius-sm: 4px;
+  --linux-radius-md: 8px;
+  --linux-radius-lg: 12px;
+  --linux-font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --linux-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Palette Tokens — Dark Mode ("Carbon Shell", default)
+   -------------------------------------------------------------------------- */
+body[data-md-color-scheme="slate"] {
+  --linux-bg: #0b0f14;
+  --linux-surface: #10161e;
+  --linux-surface-elevated: #151e29;
+  --linux-border: #212c3a;
+  --linux-border-accent: rgba(63, 185, 80, 0.42);
+  --linux-green: #3fb950;
+  --linux-green-bright: #56d364;
+  --linux-green-soft: rgba(63, 185, 80, 0.12);
+  --linux-cyan: #58a6ff;
+  --linux-cyan-soft: rgba(88, 166, 255, 0.12);
+  --linux-amber: #f0883e;
+  --linux-amber-soft: rgba(240, 136, 62, 0.12);
+  --linux-red: #f85149;
+  --linux-red-soft: rgba(248, 81, 73, 0.12);
+  --linux-purple: #bc8cff;
+  --linux-purple-soft: rgba(188, 140, 255, 0.12);
+  --linux-grid-dot: rgba(148, 163, 184, 0.08);
+  --linux-hero-glow: rgba(63, 185, 80, 0.1);
+
+  --md-default-bg-color: #0b0f14;
+  --md-default-bg-color--light: rgba(11, 15, 20, 0.72);
+  --md-default-bg-color--lighter: rgba(11, 15, 20, 0.4);
+  --md-default-bg-color--lightest: rgba(11, 15, 20, 0.15);
+
+  --md-default-fg-color: #e6edf3;
+  --md-default-fg-color--light: #9aa7b4;
+  --md-default-fg-color--lighter: #6e7b88;
+  --md-default-fg-color--lightest: rgba(230, 237, 243, 0.08);
+
+  --md-primary-fg-color: #0a0f14;
+  --md-primary-fg-color--light: #141d28;
+  --md-primary-fg-color--dark: #070a0e;
+  --md-primary-bg-color: #e6edf3;
+  --md-primary-bg-color--light: #8b949e;
+
+  --md-accent-fg-color: #3fb950;
+  --md-accent-fg-color--transparent: rgba(63, 185, 80, 0.12);
+  --md-accent-bg-color: #0b0f14;
+
+  --md-typeset-color: #dce4ec;
+  --md-typeset-a-color: #58a6ff;
+  --md-typeset-mark-color: rgba(63, 185, 80, 0.25);
+
+  --md-code-bg-color: #131c26;
+  --md-code-fg-color: #7ee787;
+  --md-code-hl-color: rgba(63, 185, 80, 0.25);
+  --md-code-hl-color--light: rgba(63, 185, 80, 0.1);
+
+  --md-typeset-table-color: #212c3a;
+  --md-typeset-table-color--light: rgba(63, 185, 80, 0.04);
+
+  --md-admonition-fg-color: #dce4ec;
+  --md-admonition-bg-color: #10161e;
+
+  --md-footer-bg-color: #080c10;
+  --md-footer-bg-color--dark: #05080b;
+  --md-footer-fg-color: #e6edf3;
+  --md-footer-fg-color--light: #9aa7b4;
+  --md-footer-fg-color--lighter: #6e7b88;
+
+  --md-mermaid-font-family: var(--linux-font-sans);
+  --md-mermaid-node-bg-color: #11221a;
+  --md-mermaid-node-fg-color: #3fb950;
+  --md-mermaid-label-bg-color: #0d131a;
+  --md-mermaid-label-fg-color: #e6edf3;
+  --md-mermaid-edge-color: #58a6ff;
+}
+
+/* --------------------------------------------------------------------------
+   Palette Tokens — Light Mode ("Linux Manual / Technical Paper")
+   -------------------------------------------------------------------------- */
+body[data-md-color-scheme="default"] {
+  --linux-bg: #f4f7fa;
+  --linux-surface: #ffffff;
+  --linux-surface-elevated: #eef3f8;
+  --linux-border: #d0dae5;
+  --linux-border-accent: rgba(26, 127, 55, 0.45);
+  --linux-green: #1a7f37;
+  --linux-green-bright: #16a34a;
+  --linux-green-soft: rgba(26, 127, 55, 0.09);
+  --linux-cyan: #0969da;
+  --linux-cyan-soft: rgba(9, 105, 218, 0.09);
+  --linux-amber: #bc4c00;
+  --linux-amber-soft: rgba(188, 76, 0, 0.09);
+  --linux-red: #cf222e;
+  --linux-red-soft: rgba(207, 34, 46, 0.09);
+  --linux-purple: #8250df;
+  --linux-purple-soft: rgba(130, 80, 223, 0.09);
+  --linux-grid-dot: rgba(15, 23, 42, 0.055);
+  --linux-hero-glow: rgba(26, 127, 55, 0.06);
+
+  --md-default-bg-color: #f4f7fa;
+  --md-default-bg-color--light: rgba(244, 247, 250, 0.8);
+  --md-default-bg-color--lighter: rgba(244, 247, 250, 0.5);
+  --md-default-bg-color--lightest: rgba(15, 23, 42, 0.06);
+
+  --md-default-fg-color: #161e29;
+  --md-default-fg-color--light: #4c5a6a;
+  --md-default-fg-color--lighter: #6b7a8c;
+  --md-default-fg-color--lightest: rgba(22, 30, 41, 0.08);
+
+  /* Preserve dark terminal header and footer in light mode */
+  --md-primary-fg-color: #0a0f14;
+  --md-primary-fg-color--light: #141d28;
+  --md-primary-fg-color--dark: #070a0e;
+  --md-primary-bg-color: #e6edf3;
+  --md-primary-bg-color--light: #8b949e;
+
+  --md-accent-fg-color: #1a7f37;
+  --md-accent-fg-color--transparent: rgba(26, 127, 55, 0.1);
+  --md-accent-bg-color: #ffffff;
+
+  --md-typeset-color: #1f2937;
+  --md-typeset-a-color: #0969da;
+  --md-typeset-mark-color: rgba(26, 127, 55, 0.18);
+
+  --md-code-bg-color: #e7f3ec;
+  --md-code-fg-color: #116329;
+
+  --md-typeset-table-color: #d0dae5;
+  --md-typeset-table-color--light: rgba(26, 127, 55, 0.035);
+
+  --md-admonition-fg-color: #1f2937;
+  --md-admonition-bg-color: #ffffff;
+
+  --md-footer-bg-color: #0a0f14;
+  --md-footer-bg-color--dark: #06090d;
+  --md-footer-fg-color: #e6edf3;
+  --md-footer-fg-color--light: #9aa7b4;
+  --md-footer-fg-color--lighter: #6e7b88;
+
+  --md-mermaid-font-family: var(--linux-font-sans);
+  --md-mermaid-node-bg-color: #e8f5ec;
+  --md-mermaid-node-fg-color: #1a7f37;
+  --md-mermaid-label-bg-color: #f4f7fa;
+  --md-mermaid-label-fg-color: #161e29;
+  --md-mermaid-edge-color: #243447;
+}
+
+/* --------------------------------------------------------------------------
+   Global Canvas, Atmospheric Background & Typography
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--md-text-font-family, var(--linux-font-sans));
+  background-color: var(--md-default-bg-color);
+}
+
+.md-main {
+  background-image:
+    radial-gradient(ellipse 80% 420px at 50% 0%, var(--linux-hero-glow), transparent 72%),
+    radial-gradient(var(--linux-grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: 0 0, 0 0;
+}
+
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.68;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--linux-border);
+  position: relative;
+}
+
+.md-typeset h1::before {
+  content: "$ ";
+  color: var(--linux-green);
+  font-weight: 700;
+}
+
+.md-typeset h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 6.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--linux-green), transparent);
+}
+
+.md-typeset h2 {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--linux-border);
+}
+
+.md-typeset h2::before {
+  content: "> ";
+  color: var(--linux-green);
+  font-weight: 600;
+}
+
+.md-typeset h3 {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.md-typeset a:hover {
+  color: var(--linux-green-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.md-typeset hr {
+  border-bottom: 1px solid var(--linux-border);
+}
+
+/* Inline code command pills (exclude fenced code blocks) */
+.md-typeset code {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+}
+
+.md-typeset :not(pre) > code {
+  background-color: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  border: 1px solid var(--linux-border);
+  border-radius: var(--linux-radius-sm);
+  padding: 0.1em 0.38em;
+  font-size: 0.84em;
+  box-shadow: none;
+}
+
+/* Keyboard shortcuts */
+.md-typeset kbd {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  border-radius: var(--linux-radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Header, Navigation Tabs ("tmux bar"), Search & Breadcrumbs
+   -------------------------------------------------------------------------- */
+.md-header {
+  background-color: rgba(10, 15, 20, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(63, 185, 80, 0.24);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+}
+
+.md-header--shadow {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.md-header__button.md-logo svg {
+  color: #3fb950;
+  fill: currentColor;
+  filter: drop-shadow(0 0 6px rgba(63, 185, 80, 0.35));
+}
+
+.md-header__title {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.82rem;
+}
+
+.md-header__topic:first-child .md-ellipsis::after {
+  content: "_";
+  color: #3fb950;
+  margin-left: 2px;
+  font-weight: 700;
+  animation: linux-blink 1.15s steps(1, end) infinite;
+}
+
+@keyframes linux-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.md-tabs {
+  background-color: #0d131b;
+  border-bottom: 1px solid #1e2a38;
+}
+
+.md-tabs__link {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: #e6edf3;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: #56d364;
+  border-bottom-color: #3fb950;
+  opacity: 1;
+}
+
+/* Search bar */
+.md-search__form {
+  background-color: #111822;
+  border: 1px solid #243242;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.md-search__form:hover {
+  background-color: #151e2b;
+  border-color: rgba(63, 185, 80, 0.4);
+}
+
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  background-color: #111822;
+  border-color: #3fb950;
+  box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.16);
+}
+
+/* Breadcrumbs */
+.md-path {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.66rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Sidebar Navigation & Table of Contents */
+.md-nav__title {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-nav__link {
+  border-left: 2px solid transparent;
+  padding-left: 0.5rem;
+  border-radius: 0 var(--linux-radius-sm) var(--linux-radius-sm) 0;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus {
+  color: var(--linux-green-bright);
+}
+
+.md-nav__link--active {
+  color: var(--linux-green-bright) !important;
+  font-weight: 600;
+  border-left-color: var(--linux-green);
+  background-color: var(--linux-green-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Linux Terminal Code Windows (.md-typeset .highlight)
+   Always dark carbon shell in both dark and light modes
+   -------------------------------------------------------------------------- */
+.md-typeset .highlight:not(.highlighttable .highlight) {
+  --md-code-bg-color: #090d13;
+  --md-code-fg-color: #e6edf3;
+  --md-code-hl-color: rgba(63, 185, 80, 0.24);
+  --md-code-hl-color--light: rgba(63, 185, 80, 0.12);
+  --md-code-hl-keyword-color: #ff7b72;
+  --md-code-hl-string-color: #7ee787;
+  --md-code-hl-function-color: #79c0ff;
+  --md-code-hl-number-color: #f0883e;
+  --md-code-hl-comment-color: #8b949e;
+  --md-code-hl-variable-color: #ffa657;
+  --md-code-hl-operator-color: #58a6ff;
+  --md-code-hl-constant-color: #d2a8ff;
+  --md-code-hl-special-color: #f778ba;
+  --md-code-hl-name-color: #e6edf3;
+  --md-code-hl-punctuation-color: #9aa7b4;
+  --md-code-hl-generic-color: #9aa7b4;
+  --md-default-fg-color--lighter: #485462;
+  --md-default-fg-color--lightest: rgba(230, 237, 243, 0.2);
+
+  margin: 1.15em 0;
+  border: 1px solid #22303f;
+  border-radius: var(--linux-radius-md);
+  background-color: #090d13;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+.md-typeset .highlight:not(.highlighttable .highlight)::before {
+  content: "terminal :: shell";
+  display: flex;
+  align-items: center;
+  height: 1.95rem;
+  padding: 0 0.85rem 0 3.7rem;
+  background-color: #111822;
+  border-bottom: 1px solid #1e2a38;
+  color: #8b949e;
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  background-image:
+    radial-gradient(circle, #ff5f56 4.5px, transparent 5px),
+    radial-gradient(circle, #ffbd2e 4.5px, transparent 5px),
+    radial-gradient(circle, #27c93f 4.5px, transparent 5px);
+  background-size: 12px 12px;
+  background-position: 0.8rem 50%, 1.65rem 50%, 2.5rem 50%;
+  background-repeat: no-repeat;
+}
+
+.md-typeset .language-bash.highlight:not(.highlighttable .highlight)::before {
+  content: "lab_user@LAB-LINUX-01:~$  —  bash";
+  color: #9ddcb0;
+}
+
+.md-typeset .language-text.highlight:not(.highlighttable .highlight)::before {
+  content: "LAB-LINUX-01 :: stdout / log";
+  color: #8b949e;
+}
+
+.md-typeset .language-powershell.highlight:not(.highlighttable .highlight)::before {
+  content: "host :: powershell";
+  color: #79c0ff;
+}
+
+.md-typeset .highlight:not(.highlighttable .highlight) > pre {
+  margin: 0;
+  background-color: #090d13;
+}
+
+.md-typeset .highlight:not(.highlighttable .highlight) > pre > code {
+  background-color: #090d13;
+  color: #e6edf3;
+  padding: 0.85rem 2.85rem 0.9rem 1.05rem;
+  border-radius: 0;
+  font-size: 0.82em;
+  line-height: 1.55;
+}
+
+/* Line-number gutter contrast in dark terminal blocks */
+.md-typeset .highlight:not(.highlighttable .highlight) .linenos,
+.md-typeset .highlight:not(.highlighttable .highlight) code a[id^="__codelineno"] {
+  color: #5c6a7a;
+}
+
+/* Code block action buttons (Copy / Select) */
+.md-typeset .highlight .md-code__nav {
+  top: 0.35rem;
+  right: 0.4rem;
+  background-color: rgba(17, 24, 34, 0.88);
+  border: 1px solid #243242;
+  border-radius: 5px;
+  padding: 0.16rem;
+}
+
+.md-typeset .highlight:hover .md-code__nav {
+  background-color: rgba(21, 30, 41, 0.96);
+  border-color: rgba(63, 185, 80, 0.38);
+}
+
+.md-typeset .highlight .md-code__button {
+  color: #9aa7b4;
+}
+
+.md-typeset .highlight .md-code__button:hover,
+.md-typeset .highlight .md-code__button:focus {
+  color: #56d364;
+}
+
+.md-typeset .highlight .md-clipboard {
+  color: #9aa7b4;
+}
+
+.md-typeset .highlight .md-clipboard:hover,
+.md-typeset .highlight .md-clipboard:focus {
+  color: #56d364;
+}
+
+/* --------------------------------------------------------------------------
+   Blockquotes (/etc/os-release Metadata Panels)
+   -------------------------------------------------------------------------- */
+.md-typeset blockquote {
+  background-color: var(--linux-surface);
+  border: 1px solid var(--linux-border);
+  border-left: 3px solid var(--linux-green);
+  border-radius: 0 var(--linux-radius-md) var(--linux-radius-md) 0;
+  padding: 0.85rem 1.15rem;
+  color: var(--md-typeset-color);
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.74rem;
+  line-height: 1.65;
+}
+
+.md-typeset blockquote p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Tables (CLI / Sysadmin Report Style)
+   -------------------------------------------------------------------------- */
+.md-typeset table:not([class]) {
+  background-color: var(--linux-surface);
+  border: 1px solid var(--linux-border);
+  border-radius: var(--linux-radius-md);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.74em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: var(--linux-surface-elevated);
+  color: var(--md-default-fg-color);
+  border-bottom: 2px solid var(--linux-border-accent);
+  padding: 0.72rem 0.95rem;
+}
+
+.md-typeset table:not([class]) td {
+  padding: 0.65rem 0.95rem;
+  border-top: 1px solid var(--linux-border);
+}
+
+.md-typeset table:not([class]) tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--linux-green-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Grid Cards
+   -------------------------------------------------------------------------- */
+.md-typeset .grid.cards > ol > li,
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  background-color: var(--linux-surface);
+  border: 1px solid var(--linux-border);
+  border-radius: var(--linux-radius-md);
+  padding: 1rem 1.1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-typeset .grid.cards > ol > li:hover,
+.md-typeset .grid.cards > ol > li:focus-within,
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ul > li:focus-within,
+.md-typeset .grid > .card:hover,
+.md-typeset .grid > .card:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--linux-border-accent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--linux-green-soft);
+}
+
+.md-typeset .grid.cards > ul > li > p:first-child .twemoji svg {
+  color: var(--linux-green);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  border-bottom: 1px solid var(--linux-border);
+  margin: 0.7rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   Admonitions & Details (journalctl / syslog Callouts)
+   -------------------------------------------------------------------------- */
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: var(--linux-surface);
+  border: 1px solid var(--linux-border);
+  border-left: 3px solid var(--linux-cyan);
+  border-radius: var(--linux-radius-md);
+  box-shadow: none;
+  font-size: 0.72rem;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-left: none;
+}
+
+.md-typeset .admonition.info,
+.md-typeset details.info,
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-color: var(--linux-border);
+  border-left: 3px solid var(--linux-cyan);
+}
+
+.md-typeset .admonition.info > .admonition-title,
+.md-typeset details.info > summary,
+.md-typeset .admonition.note > .admonition-title,
+.md-typeset details.note > summary {
+  background-color: var(--linux-cyan-soft);
+}
+
+.md-typeset .admonition.info > .admonition-title::before,
+.md-typeset details.info > summary::before,
+.md-typeset .admonition.note > .admonition-title::before,
+.md-typeset details.note > summary::before {
+  background-color: var(--linux-cyan);
+}
+
+.md-typeset .admonition.tip,
+.md-typeset details.tip,
+.md-typeset .admonition.success,
+.md-typeset details.success {
+  border-color: var(--linux-border);
+  border-left: 3px solid var(--linux-green);
+}
+
+.md-typeset .admonition.tip > .admonition-title,
+.md-typeset details.tip > summary,
+.md-typeset .admonition.success > .admonition-title,
+.md-typeset details.success > summary {
+  background-color: var(--linux-green-soft);
+}
+
+.md-typeset .admonition.tip > .admonition-title::before,
+.md-typeset details.tip > summary::before,
+.md-typeset .admonition.success > .admonition-title::before,
+.md-typeset details.success > summary::before {
+  background-color: var(--linux-green);
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  border-color: var(--linux-border);
+  border-left: 3px solid var(--linux-amber);
+}
+
+.md-typeset .admonition.warning > .admonition-title,
+.md-typeset details.warning > summary {
+  background-color: var(--linux-amber-soft);
+}
+
+.md-typeset .admonition.warning > .admonition-title::before,
+.md-typeset details.warning > summary::before {
+  background-color: var(--linux-amber);
+}
+
+.md-typeset .admonition.danger,
+.md-typeset details.danger {
+  border-color: var(--linux-border);
+  border-left: 3px solid var(--linux-red);
+}
+
+.md-typeset .admonition.danger > .admonition-title,
+.md-typeset details.danger > summary {
+  background-color: var(--linux-red-soft);
+}
+
+.md-typeset .admonition.danger > .admonition-title::before,
+.md-typeset details.danger > summary::before {
+  background-color: var(--linux-red);
+}
+
+.md-typeset .admonition.example,
+.md-typeset details.example {
+  border-color: var(--linux-border);
+  border-left: 3px solid var(--linux-purple);
+}
+
+.md-typeset .admonition.example > .admonition-title,
+.md-typeset details.example > summary {
+  background-color: var(--linux-purple-soft);
+}
+
+.md-typeset .admonition.example > .admonition-title::before,
+.md-typeset details.example > summary::before {
+  background-color: var(--linux-purple);
+}
+
+/* --------------------------------------------------------------------------
+   Mermaid Diagrams & Task Lists
+   -------------------------------------------------------------------------- */
+.md-typeset .mermaid {
+  background-color: var(--linux-surface);
+  border: 1px solid var(--linux-border);
+  border-radius: var(--linux-radius-md);
+  padding: 1rem;
+  margin: 1.25rem 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.md-typeset [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--linux-green);
+}
+
+/* --------------------------------------------------------------------------
+   Homepage Terminal Hero (neofetch-inspired showcase)
+   Always dark terminal surface for Linux terminal identity
+   -------------------------------------------------------------------------- */
+.md-typeset .linux-hero {
+  background: linear-gradient(155deg, #0d141d 0%, #090e14 100%);
+  border: 1px solid #22303f;
+  border-radius: var(--linux-radius-lg);
+  overflow: hidden;
+  margin: 0.75rem 0 1.65rem;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color: #dce4ec;
+}
+
+.md-typeset .linux-hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.58rem 0.95rem;
+  background-color: #111822;
+  border-bottom: 1px solid #1e2a38;
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.68rem;
+}
+
+.md-typeset .linux-hero__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.md-typeset .linux-hero__dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.md-typeset .linux-hero__dots span:nth-child(1) {
+  background-color: #ff5f56;
+}
+
+.md-typeset .linux-hero__dots span:nth-child(2) {
+  background-color: #ffbd2e;
+}
+
+.md-typeset .linux-hero__dots span:nth-child(3) {
+  background-color: #27c93f;
+}
+
+.md-typeset .linux-hero__title {
+  color: #9aa7b4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md-typeset .linux-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background-color: rgba(63, 185, 80, 0.14);
+  border: 1px solid rgba(63, 185, 80, 0.36);
+  color: #56d364;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.md-typeset .linux-hero__badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #56d364;
+}
+
+.md-typeset .linux-hero__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(235px, 1fr);
+  gap: 1.2rem;
+  padding: 1.25rem 1.35rem;
+  align-items: start;
+}
+
+.md-typeset .linux-hero__prompt {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.72rem;
+  margin-bottom: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.md-typeset .linux-prompt-user {
+  color: #56d364;
+  font-weight: 700;
+}
+
+.md-typeset .linux-prompt-sep {
+  color: #8b949e;
+}
+
+.md-typeset .linux-prompt-path {
+  color: #58a6ff;
+  font-weight: 600;
+}
+
+.md-typeset .linux-prompt-cmd {
+  color: #e6edf3;
+  margin-left: 0.35rem;
+}
+
+.md-typeset .linux-hero__tagline {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #f0f6fc;
+  margin: 0 0 0.6rem;
+  line-height: 1.4;
+}
+
+.md-typeset .linux-hero__desc {
+  color: #b4c0cc;
+  margin: 0 0 1.15rem;
+  font-size: 0.74rem;
+  line-height: 1.65;
+}
+
+.md-typeset .linux-hero__actions p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.md-typeset .linux-hero a.linux-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 6px;
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+.md-typeset .linux-hero a.linux-btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.md-typeset .linux-hero a.linux-btn .twemoji {
+  display: inline-flex;
+  align-items: center;
+}
+
+.md-typeset .linux-hero a.linux-btn .twemoji svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.md-typeset .linux-hero a.linux-btn--primary {
+  background-color: #238636;
+  border: 1px solid #3fb950;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(35, 134, 54, 0.35);
+}
+
+.md-typeset .linux-hero a.linux-btn--primary:hover,
+.md-typeset .linux-hero a.linux-btn--primary:focus {
+  background-color: #2ea043;
+  border-color: #56d364;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(63, 185, 80, 0.42);
+}
+
+.md-typeset .linux-hero a.linux-btn--secondary {
+  background-color: #131c26;
+  border: 1px solid #2b3a4b;
+  color: #e6edf3;
+}
+
+.md-typeset .linux-hero a.linux-btn--secondary:hover,
+.md-typeset .linux-hero a.linux-btn--secondary:focus {
+  background-color: #182330;
+  border-color: #3fb950;
+  color: #56d364;
+}
+
+/* Neofetch Right Specs Panel */
+.md-typeset .linux-hero__specs {
+  background-color: #0b1017;
+  border: 1px solid #1e2a38;
+  border-radius: var(--linux-radius-md);
+  padding: 0.9rem 1rem;
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.66rem;
+}
+
+.md-typeset .linux-spec-row {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px dashed rgba(139, 148, 158, 0.16);
+}
+
+.md-typeset .linux-spec-row:last-of-type {
+  border-bottom: none;
+}
+
+.md-typeset .linux-spec-key {
+  color: #3fb950;
+  font-weight: 700;
+}
+
+.md-typeset .linux-spec-val {
+  color: #dce4ec;
+  word-break: break-word;
+}
+
+.md-typeset .linux-ansi-palette {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #1e2a38;
+}
+
+.md-typeset .linux-ansi-palette span {
+  height: 9px;
+  flex: 1;
+  border-radius: 2px;
+}
+
+.md-typeset .linux-ansi-palette span:nth-child(1) { background-color: #21262d; }
+.md-typeset .linux-ansi-palette span:nth-child(2) { background-color: #f85149; }
+.md-typeset .linux-ansi-palette span:nth-child(3) { background-color: #3fb950; }
+.md-typeset .linux-ansi-palette span:nth-child(4) { background-color: #f0883e; }
+.md-typeset .linux-ansi-palette span:nth-child(5) { background-color: #58a6ff; }
+.md-typeset .linux-ansi-palette span:nth-child(6) { background-color: #bc8cff; }
+.md-typeset .linux-ansi-palette span:nth-child(7) { background-color: #39c5cf; }
+.md-typeset .linux-ansi-palette span:nth-child(8) { background-color: #e6edf3; }
+
+@media screen and (max-width: 860px) {
+  .md-typeset .linux-hero__body {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Footer & tmux Status Indicator
+   -------------------------------------------------------------------------- */
+.md-footer {
+  border-top: 1px solid #1e2a38;
+}
+
+.md-footer__link {
+  border: 1px solid #1e2a38;
+  border-radius: var(--linux-radius-md);
+  margin: 0.4rem 0;
+  padding: 0.35rem 0.6rem;
+  background-color: rgba(16, 22, 30, 0.72);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.md-footer__link:hover,
+.md-footer__link:focus {
+  border-color: rgba(63, 185, 80, 0.5);
+  background-color: rgba(63, 185, 80, 0.08);
+  opacity: 1;
+}
+
+.md-footer__direction {
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  color: #3fb950;
+}
+
+.md-footer-meta {
+  border-top: 1px solid #151e28;
+}
+
+.md-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
+
+.linux-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  background-color: rgba(63, 185, 80, 0.1);
+  border: 1px solid rgba(63, 185, 80, 0.32);
+  font-family: var(--md-code-font-family, var(--linux-font-mono));
+  font-size: 0.62rem;
+  color: #dce4ec;
+}
+
+.linux-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #3fb950;
+  box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6);
+  animation: linux-pulse 2.2s infinite;
+}
+
+.linux-footer-host {
+  color: #56d364;
+  font-weight: 700;
+}
+
+.linux-footer-sep {
+  color: #6e7b88;
+}
+
+.linux-footer-os {
+  color: #9aa7b4;
+}
+
+@keyframes linux-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(63, 185, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(63, 185, 80, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Accessibility
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .md-header__topic:first-child .md-ellipsis::after {
+    animation: none;
+  }
+
+  .linux-status-dot {
+    animation: none;
+  }
+
+  .md-typeset .grid.cards > ol > li,
+  .md-typeset .grid.cards > ul > li,
+  .md-typeset .grid > .card,
+  .md-typeset .linux-hero a.linux-btn {
+    transition: none;
+  }
+}
