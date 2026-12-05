@@ -2574,8 +2574,8 @@ Status: Concluída</p>
 </ul>
 <hr />
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
-<p>Desenvolver conhecimentos fundamentais de administração de servidores Linux, utilizando um ambiente de laboratório para simular situações encontradas no cotidiano de profissionais de suporte técnico e infraestrutura.</p>
-<p>Na prática corporativa, a primeira responsabilidade de um administrador ao conectar-se a um servidor — seja para uma manutenção planejada ou para atender um incidente crítico — é <strong>reconhecer o terreno antes de agir</strong>: confirmar em qual máquina está, com qual usuário, como estão memória, disco e CPU, se a rede e o DNS respondem e se o acesso remoto (SSH) está íntegro. Sem esse levantamento disciplinado, aumenta o risco de executar alterações no servidor errado ou atacar um sintoma sem entender a causa.</p>
+<p>Desenvolver conhecimentos fundamentais de administração de servidores Linux em laboratório, simulando situações comuns do dia a dia de suporte técnico e infraestrutura.</p>
+<p>Na prática corporativa, a primeira responsabilidade de um administrador ao conectar-se a um servidor, seja para uma manutenção planejada ou para atender um incidente crítico, é reconhecer o terreno antes de agir: confirmar em qual máquina está, com qual usuário, como estão memória, disco e CPU, se a rede e o DNS respondem e se o acesso remoto (SSH) está íntegro. Sem esse levantamento disciplinado, aumenta o risco de executar alterações no servidor errado ou atacar um sintoma sem entender a causa.</p>
 <p>Esta etapa contempla:</p>
 <ul>
 <li>Identificação de ambientes Linux e leitura de informações do sistema operacional.</li>
@@ -2904,15 +2904,15 @@ a utilização de swap e o comportamento dos processos.</p>
 </tbody>
 </table>
 <h3 id="44-como-pensar-a-sequência-de-diagnóstico-de-rede">4.4. Como pensar a sequência de diagnóstico de rede<a class="headerlink" href="#44-como-pensar-a-sequência-de-diagnóstico-de-rede" title="Permanent link">&para;</a></h3>
-<p>A lógica do troubleshooting de rede é <strong>partir sempre de dentro para fora</strong> (do próprio servidor até a internet), eliminando uma camada por vez para não perder tempo investigando o ponto errado:</p>
+<p>A lógica do troubleshooting de rede é partir sempre de dentro para fora (do próprio servidor até a internet), eliminando uma camada por vez para não perder tempo investigando o ponto errado:</p>
 <ol>
 <li>Identificar a interface de rede e confirmar estado <code>UP</code> (<code>ip -br addr</code>).</li>
 <li>Confirmar se há endereço IP atribuído.</li>
 <li>Confirmar a existência da rota padrão / gateway (<code>ip route</code>).</li>
-<li>Testar o loopback (<code>127.0.0.1</code>) — valida a pilha TCP/IP local.</li>
-<li>Testar o gateway (<code>10.0.2.2</code>) — valida a saída para a rede local/NAT.</li>
-<li>Testar um endereço IP externo (<code>8.8.8.8</code>) — valida roteamento e acesso externo sem depender de DNS.</li>
-<li>Testar um nome de domínio (<code>google.com</code> e <code>resolvectl query</code> / <code>getent hosts</code>) — valida resolução de nomes (DNS).</li>
+<li>Testar o loopback (<code>127.0.0.1</code>): valida a pilha TCP/IP local.</li>
+<li>Testar o gateway (<code>10.0.2.2</code>): valida a saída para a rede local/NAT.</li>
+<li>Testar um endereço IP externo (<code>8.8.8.8</code>): valida roteamento e acesso externo sem depender de DNS.</li>
+<li>Testar um nome de domínio (<code>google.com</code> e <code>resolvectl query</code> / <code>getent hosts</code>): valida resolução de nomes (DNS).</li>
 </ol>
 <h3 id="45-diagnóstico-e-tratativa-de-possíveis-problemas-de-dns">4.5. Diagnóstico e tratativa de possíveis problemas de DNS<a class="headerlink" href="#45-diagnóstico-e-tratativa-de-possíveis-problemas-de-dns" title="Permanent link">&para;</a></h3>
 <p>Quando a comunicação com um endereço IP externo funciona (<code>ping -c 4 8.8.8.8</code>), mas a resolução de nomes apresenta falha (<code>ping -c 4 google.com</code>), o DNS deve ser investigado de forma estruturada.</p>
@@ -2960,7 +2960,7 @@ a utilização de swap e o comportamento dos processos.</p>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>google.com
 </code></pre></div>
 <h2 id="5-gerenciamento-de-pacotes">5. Gerenciamento de pacotes<a class="headerlink" href="#5-gerenciamento-de-pacotes" title="Permanent link">&para;</a></h2>
-<p>O gerenciamento de pacotes foi estudado utilizando o APT,
+<p>O gerenciamento de pacotes foi estudado usando o APT,
 disponível em distribuições baseadas no Debian, como o Ubuntu.</p>
 <h3 id="51-comandos-estudados">5.1. Comandos estudados<a class="headerlink" href="#51-comandos-estudados" title="Permanent link">&para;</a></h3>
 <table>
@@ -3232,14 +3232,14 @@ diretórios do sistema de arquivos Linux.</p>
 </tr>
 </tbody>
 </table>
-<p>O conhecimento dessa estrutura acelera drasticamente a resposta a incidentes: quando um serviço apresenta erro de comportamento, o administrador vai direto a <code>/etc</code> (configurações) e <code>/var/log</code> (registros); quando uma aplicação de terceiros precisa de manutenção, verifica <code>/opt</code>; quando há suspeita de disco cheio por arquivos temporários ou logs, avalia <code>/tmp</code> e <code>/var/log</code>.</p>
+<p>Conhecer essa estrutura acelera a resposta a incidentes: quando um serviço apresenta erro de comportamento, o administrador vai direto a <code>/etc</code> (configurações) e <code>/var/log</code> (registros); quando uma aplicação de terceiros precisa de manutenção, verifica <code>/opt</code>; quando há suspeita de disco cheio por arquivos temporários ou logs, avalia <code>/tmp</code> e <code>/var/log</code>.</p>
 <h3 id="91-como-pensar-como-administrador-linux-na-aula-01">9.1. Como pensar como administrador Linux na Aula 01<a class="headerlink" href="#91-como-pensar-como-administrador-linux-na-aula-01" title="Permanent link">&para;</a></h3>
 <p>Ao encerrar esta etapa, o modelo mental consolidado para qualquer atendimento inicial segue quatro perguntas em ordem:</p>
 <ol>
-<li><strong>Onde estou e quem sou?</strong> (<code>hostname</code>, <code>whoami</code>, <code>id</code>, <code>cat /etc/os-release</code>) — garante contexto antes de mexer no sistema.</li>
-<li><strong>O servidor tem recursos saudáveis?</strong> (<code>free -h</code>, <code>df -h /</code>, <code>uptime</code>, <code>top</code>) — verifica se falta RAM (<code>available</code>), disco (<code>Use%</code>) ou CPU antes de culpar a aplicação.</li>
-<li><strong>A comunicação de rede e DNS está íntegra?</strong> (<code>ip -br addr</code>, <code>ip route</code>, <code>ping</code> progressivo, <code>resolvectl status</code>/<code>query</code>, <code>getent hosts</code>) — isola exatamente em qual camada a comunicação para.</li>
-<li><strong>O serviço está ativo, habilitado e escutando na porta certa?</strong> (<code>systemctl status</code>/<code>is-active</code>/<code>is-enabled</code>, <code>sudo ss -tlnp</code>) — separa falhas internas do serviço de falhas de rede/NAT.</li>
+<li><strong>Onde estou e quem sou?</strong> (<code>hostname</code>, <code>whoami</code>, <code>id</code>, <code>cat /etc/os-release</code>): garante contexto antes de mexer no sistema.</li>
+<li><strong>O servidor tem recursos saudáveis?</strong> (<code>free -h</code>, <code>df -h /</code>, <code>uptime</code>, <code>top</code>): verifica se falta RAM (<code>available</code>), disco (<code>Use%</code>) ou CPU antes de culpar a aplicação.</li>
+<li><strong>A comunicação de rede e DNS está íntegra?</strong> (<code>ip -br addr</code>, <code>ip route</code>, <code>ping</code> progressivo, <code>resolvectl status</code>/<code>query</code>, <code>getent hosts</code>): isola exatamente em qual camada a comunicação para.</li>
+<li><strong>O serviço está ativo, habilitado e escutando na porta certa?</strong> (<code>systemctl status</code>/<code>is-active</code>/<code>is-enabled</code>, <code>sudo ss -tlnp</code>): separa falhas internas do serviço de falhas de rede/NAT.</li>
 </ol>
 <h2 id="10-troubleshooting">10. Troubleshooting<a class="headerlink" href="#10-troubleshooting" title="Permanent link">&para;</a></h2>
 <p>Esta seção documenta dificuldades encontradas durante
@@ -3253,7 +3253,7 @@ execução do comando <code>cat</code>.</p>
 <p>O comando foi executado sem informar um arquivo,
 fazendo com que aguardasse dados pela entrada padrão.</p>
 <p><strong>Solução</strong></p>
-<p>Utilizar <code>Ctrl+C</code> ou <code>Ctrl+D</code> para encerrar a operação.</p>
+<p>Usar <code>Ctrl+C</code> ou <code>Ctrl+D</code> para encerrar a operação.</p>
 <p><strong>Aprendizado</strong></p>
 <p>Compreensão do funcionamento básico da entrada padrão
 e da necessidade de interpretar o comportamento dos
@@ -3445,7 +3445,7 @@ execução de comandos administrativos fundamentais.</p>
 <tbody>
 <tr>
 <td>Identificação do ambiente</td>
-<td>Utilização dos comandos fundamentais de identificação</td>
+<td>Uso dos comandos básicos de identificação</td>
 </tr>
 <tr>
 <td>Memória RAM</td>
@@ -3477,7 +3477,7 @@ execução de comandos administrativos fundamentais.</p>
 </tr>
 <tr>
 <td>SSH</td>
-<td>Configuração e utilização de acesso remoto</td>
+<td>Configuração e uso de acesso remoto</td>
 </tr>
 <tr>
 <td>Troubleshooting</td>
@@ -3486,13 +3486,7 @@ execução de comandos administrativos fundamentais.</p>
 </tbody>
 </table>
 <h3 id="135-resultado-do-aprendizado">13.5. Resultado do aprendizado<a class="headerlink" href="#135-resultado-do-aprendizado" title="Permanent link">&para;</a></h3>
-<p>Ao concluir esta etapa, foi possível consolidar os
-conhecimentos fundamentais de administração Linux
-e desenvolver maior autonomia na identificação
-de ambientes e execução de procedimentos básicos.</p>
-<p>A evolução foi acompanhada por revisões, exercícios
-e atividades práticas, permitindo identificar
-dificuldades e trabalhar continuamente na sua correção.</p>
+<p>Esta etapa consolidou a identificação de servidores, análise de memória (<code>available</code>) e disco, diagnóstico em camadas de rede e configuração básica de SSH e <code>systemd</code>. As dificuldades iniciais com sintaxe e leitura de indicadores foram tratadas com prática em laboratório e revisão.</p>
 <h2 id="14-observação-documental">14. Observação documental<a class="headerlink" href="#14-observação-documental" title="Permanent link">&para;</a></h2>
 <p>Os chamados 001 e 002 foram reconstruídos
 retrospectivamente com base nos conteúdos estudados
@@ -3592,7 +3586,7 @@ de servidores.</p>
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

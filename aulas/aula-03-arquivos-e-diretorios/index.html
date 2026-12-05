@@ -2480,9 +2480,9 @@ Status: Concluída</p>
 <ul>
 <li>Compreender caminhos absolutos e relativos e navegar pela estrutura de diretórios.</li>
 <li>Criar, copiar, movimentar e excluir arquivos e diretórios com segurança.</li>
-<li>Localizar arquivos utilizando pesquisa direta (<code>find</code>) e indexada (<code>locate</code> / <code>plocate</code>).</li>
+<li>Localizar arquivos por pesquisa direta (<code>find</code>) e indexada (<code>locate</code> / <code>plocate</code>).</li>
 <li>Visualizar, contabilizar e pesquisar conteúdo com <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>, <code>wc</code> e <code>grep</code> (incluindo expressões regulares estendidas).</li>
-<li>Utilizar pipes (<code>|</code>), redirecionamentos (<code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>) e comparação de arquivos (<code>diff</code> e <code>$?</code>).</li>
+<li>Usar pipes (<code>|</code>), redirecionamentos (<code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>) e comparação de arquivos (<code>diff</code> e <code>$?</code>).</li>
 <li>Organizar evidências, classificar registros de eventos, elaborar diagnóstico preliminar e documentar atendimentos técnicos.</li>
 </ul>
 <h3 id="12-ambiente-utilizado">1.2. Ambiente utilizado<a class="headerlink" href="#12-ambiente-utilizado" title="Permanent link">&para;</a></h3>
@@ -3242,7 +3242,7 @@ Status: Concluída</p>
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Validação antes do redirecionamento, risco de sobrescrita e prevenção de duplicação</p>
-<p>O shell abre e <strong>trunca</strong> o arquivo de destino do operador <code>&gt;</code> <strong>antes mesmo</strong> de o comando começar a ler os dados — por isso, <strong>nunca</strong> use o arquivo de origem como destino do próprio redirecionamento (<code>grep ... log &gt; log</code> apaga o arquivo!). Teste sempre a pesquisa no terminal antes de redirecionar. Já o operador <code>&gt;&gt;</code> preserva o conteúdo existente, mas execuções repetidas duplicam linhas; quando quiser regenerar um relatório derivado do zero, confirme o destino e utilize <code>&gt;</code>. Quando precisar apenas transformar ou contar a saída sem criar arquivo temporário, prefira o pipe (<code>|</code>).</p>
+<p>O shell abre e trunca o arquivo de destino do operador <code>&gt;</code> antes mesmo de o comando começar a ler os dados. Por isso, nunca use o arquivo de origem como destino do próprio redirecionamento (<code>grep ... log &gt; log</code> apaga o arquivo). Teste a pesquisa no terminal antes de redirecionar. O operador <code>&gt;&gt;</code> preserva o conteúdo existente, mas execuções repetidas duplicam linhas; quando quiser regenerar um relatório do zero, confirme o destino e use <code>&gt;</code>. Para apenas transformar ou contar a saída sem criar arquivo temporário, prefira o pipe (<code>|</code>).</p>
 </div>
 <h3 id="52-comparação-de-arquivos-diff-e-códigos-de-saída-">5.2. Comparação de arquivos (<code>diff</code>) e códigos de saída (<code>$?</code>)<a class="headerlink" href="#52-comparação-de-arquivos-diff-e-códigos-de-saída-" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>diff<span class="w"> </span>~/lab_arquivos/logs/sistema.log<span class="w"> </span>~/lab_arquivos/chamado-008/evidencias/sistema-original.log
@@ -3552,7 +3552,7 @@ Status: Concluída</p>
 </table>
 <hr />
 <h2 id="11-consolidação-do-aprendizado">11. Consolidação do aprendizado<a class="headerlink" href="#11-consolidação-do-aprendizado" title="Permanent link">&para;</a></h2>
-<p>Ao longo desta aula, foram consolidadas competências essenciais para o dia a dia de administração Linux: manipular a estrutura de arquivos com segurança, extrair rapidamente informações relevantes de logs usando <code>find</code>, <code>grep</code>, pipes e redirecionamentos, e conduzir uma investigação estruturada sem alterar a evidência original nem concluir hipóteses sem comprovação.</p>
+<p>Esta aula reuniu manipulação segura de arquivos, extração de informações em logs com <code>find</code>, <code>grep</code>, pipes e redirecionamentos, além de investigação estruturada preservando a evidência original e separando hipóteses de causas confirmadas.</p>
 <p>Resumo dos principais comandos estudados: <code>pwd</code>, <code>cd</code>, <code>ls</code>, <code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>rmdir</code>, <code>find</code>, <code>locate</code>, <code>updatedb</code>, <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>, <code>grep</code>, <code>wc</code>, <code>echo</code>, <code>tee</code> e <code>diff</code> (consultar <a href="../../comandos/catalogo-de-comandos/">Catálogo de comandos</a>).</p>
 <hr />
 <h2 id="12-observação-documental">12. Observação documental<a class="headerlink" href="#12-observação-documental" title="Permanent link">&para;</a></h2>
@@ -3648,7 +3648,7 @@ Status: Concluída</p>
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

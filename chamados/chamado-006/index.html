@@ -1739,7 +1739,7 @@
 <ul>
 <li>Provisionar o usuário <code>suporte01</code> e o grupo <code>equipe_suporte</code>.</li>
 <li>Disponibilizar o diretório <code>/opt/lab_suporte</code> e o arquivo <code>status_servidor.txt</code> sob propriedade administrativa de <code>lab_user</code> e grupo <code>equipe_suporte</code>.</li>
-<li>Validar permissões de leitura e restrições de acesso como <code>suporte01</code>.</li>
+<li>Usar <code>sudo</code> somente quando necessário e validar acessos com a conta <code>suporte01</code>.</li>
 <li>Diagnosticar e corrigir inconsistências de grupo proprietário e caminhos relativos durante os testes.</li>
 <li>Executar a revogação de acessos ao final do ciclo, preservando o diretório pessoal.</li>
 </ul>
@@ -1879,7 +1879,7 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ls<span class="w"> </span>-la
 </code></pre></div>
 <p><strong>Orientação técnica</strong></p>
-<p>Utilizar caminhos absolutos durante testes de validação (ex.: <code>/opt/lab_suporte/status_servidor.txt</code>).</p>
+<p>Usar caminhos absolutos durante testes de validação (ex.: <code>/opt/lab_suporte/status_servidor.txt</code>).</p>
 <p><strong>Aprendizado</strong></p>
 <p>Verificar o diretório atual (<code>pwd</code>) antes de executar comandos que criam ou modificam arquivos.</p>
 <h2 id="9-critérios-de-validação-técnica">9. Critérios de validação técnica<a class="headerlink" href="#9-critérios-de-validação-técnica" title="Permanent link">&para;</a></h2>
@@ -2054,7 +2054,7 @@
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

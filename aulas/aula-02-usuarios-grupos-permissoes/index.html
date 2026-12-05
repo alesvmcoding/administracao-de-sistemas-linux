@@ -3394,9 +3394,7 @@ as necessidades de cada equipe.</p>
 </tr>
 </tbody>
 </table>
-<p>A utilização de <code>-G</code> sem <code>-a</code> substitui a lista de
-grupos suplementares existentes.</p>
-<p>O grupo principal não é alterado pelo parâmetro <code>-G</code>.</p>
+<p>Usar <code>-G</code> sem <code>-a</code> substitui a lista de grupos suplementares existentes, sem alterar o grupo principal.</p>
 <h3 id="38-remoção-de-grupo-suplementar">3.8. Remoção de grupo suplementar<a class="headerlink" href="#38-remoção-de-grupo-suplementar" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>gpasswd<span class="w"> </span>-d<span class="w"> </span>analista01<span class="w"> </span>monitoramento
 </code></pre></div>
@@ -3606,9 +3604,9 @@ grupos suplementares existentes.</p>
 <h3 id="45-como-pensar-e-escolher-permissões-boas-práticas">4.5. Como pensar e escolher permissões (boas práticas)<a class="headerlink" href="#45-como-pensar-e-escolher-permissões-boas-práticas" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Como calcular qualquer permissão de cabeça:</strong> some os valores de cada dígito (<code>r=4</code>, <code>w=2</code>, <code>x=1</code>) para <strong>Proprietário</strong>, <strong>Grupo</strong> e <strong>Outros</strong>. Por exemplo, em um diretório compartilhado onde o dono administra tudo (<code>4+2+1 = 7</code>), a equipe apenas consulta (<code>4+0+1 = 5</code>) e terceiros não entram (<code>0</code>), o resultado natural é <strong><code>750</code></strong>. Para os arquivos internos que a equipe só deve ler (<code>4+0+0 = 4</code>) e o dono editar (<code>4+2+0 = 6</code>), o resultado é <strong><code>640</code></strong> (arquivos comuns de texto/relatório não precisam de <code>x</code>).</li>
-<li><strong>Por que <code>chmod 777</code> é um erro grave:</strong> libera leitura, escrita e execução para <strong>qualquer usuário ou conta de serviço</strong> no servidor, anulando o isolamento do sistema e criando risco direto de adulteração, vazamento ou execução indevida.</li>
+<li><strong>Por que <code>chmod 777</code> é um erro grave:</strong> libera leitura, escrita e execução para qualquer usuário ou conta de serviço no servidor, anulando o isolamento do sistema e criando risco direto de adulteração, vazamento ou execução indevida.</li>
 <li>Aplicar sempre o princípio do menor privilégio e conceder somente os acessos necessários.</li>
-<li>Utilizar grupos para organizar acessos por equipe.</li>
+<li>Usar grupos para organizar acessos por equipe.</li>
 <li>Validar as permissões após alterações usando a identidade real do usuário afetado (sem <code>sudo</code>).</li>
 <li>Considerar os impactos sobre aplicações e serviços antes de alterar permissões existentes.</li>
 </ul>
@@ -3706,12 +3704,8 @@ grupos suplementares existentes.</p>
 diretórios superiores, ACLs, sticky bit, atributos
 especiais e demais restrições.</p>
 <h3 id="54-conceito-fundamental">5.4. Conceito fundamental<a class="headerlink" href="#54-conceito-fundamental" title="Permanent link">&para;</a></h3>
-<p>Um usuário pode excluir ou renomear um arquivo sem possuir
-permissão de escrita no próprio arquivo.</p>
-<p>A exclusão e a renomeação dependem das permissões do
-diretório que contém o arquivo.</p>
-<p>A permissão <code>x</code> em um diretório significa travessia.</p>
-<p>Ela não concede execução automática aos arquivos internos.</p>
+<p>Um usuário pode excluir ou renomear um arquivo mesmo sem permissão de escrita no próprio arquivo, pois essas operações dependem das permissões do diretório que o contém.</p>
+<p>Em um diretório, a permissão <code>x</code> significa travessia e não concede execução automática aos arquivos internos.</p>
 <h3 id="55-comparação-de-cenários">5.5. Comparação de cenários<a class="headerlink" href="#55-comparação-de-cenários" title="Permanent link">&para;</a></h3>
 <p>Considerando um usuário pertencente ao grupo proprietário,
 mas que não seja o proprietário do arquivo ou diretório,
@@ -3826,9 +3820,7 @@ e os exercícios práticos da Aula 02.</p>
 <p>Para consultar o diretório atual:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">pwd</span>
 </code></pre></div>
-<p>A utilização de caminhos absolutos durante procedimentos
-administrativos ajuda a evitar alterações em arquivos
-diferentes daqueles que deveriam ser modificados.</p>
+<p>Usar caminhos absolutos em rotinas administrativas evita alterações em arquivos diferentes dos pretendidos.</p>
 <h3 id="66-redirecionamento-de-conteúdo">6.6. Redirecionamento de conteúdo<a class="headerlink" href="#66-redirecionamento-de-conteúdo" title="Permanent link">&para;</a></h3>
 <p>Substituir o conteúdo de um arquivo:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Texto"</span><span class="w"> </span>&gt;<span class="w"> </span>arquivo.txt
@@ -3867,7 +3859,7 @@ diferentes daqueles que deveriam ser modificados.</p>
 <li><strong>Quem é o usuário e quais são seus grupos ativos na sessão?</strong> (<code>whoami</code>, <code>id</code> dentro da sessão afetada — lembrando que novos grupos exigem nova sessão).</li>
 <li><strong>O usuário consegue atravessar todos os diretórios pai até chegar ao arquivo?</strong> (<code>ls -ld</code> nos diretórios do caminho — sem <code>x</code> no diretório, não há acesso ao conteúdo).</li>
 <li><strong>Quem é o proprietário e qual é o grupo proprietário do recurso?</strong> (<code>ls -ld</code> no diretório e <code>ls -l</code> no arquivo).</li>
-<li><strong>Qual categoria de permissão se aplica?</strong> O kernel aplica <strong>a primeira categoria correspondente</strong>: se o usuário é o proprietário, valem os 3 primeiros bits; senão, se pertence ao grupo proprietário, valem os 3 bits do meio; caso contrário, valem os 3 últimos bits (<em>outros</em>).</li>
+<li><strong>Qual categoria de permissão se aplica?</strong> O kernel aplica a primeira categoria correspondente: se o usuário é o proprietário, valem os 3 primeiros bits; senão, se pertence ao grupo proprietário, valem os 3 bits do meio; caso contrário, valem os 3 últimos bits (<em>outros</em>).</li>
 <li><strong>A operação depende do arquivo ou do diretório?</strong> Ler/modificar conteúdo depende de <code>r</code>/<code>w</code> no <strong>arquivo</strong>; criar, renomear ou excluir depende de <code>w+x</code> no <strong>diretório</strong>.</li>
 </ol>
 <h2 id="7-módulo-05--revogação-de-acessos">7. Módulo 05 — Revogação de acessos<a class="headerlink" href="#7-módulo-05--revogação-de-acessos" title="Permanent link">&para;</a></h2>
@@ -4079,7 +4071,7 @@ diferente do esperado.</p>
 <a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>ls<span class="w"> </span>-la
 </code></pre></div>
 <p><strong>Orientação</strong></p>
-<p>Utilizar caminhos absolutos durante testes de validação.</p>
+<p>Usar caminhos absolutos durante testes de validação.</p>
 <p><strong>Aprendizado</strong></p>
 <p>Verificar o diretório atual antes de executar comandos
 que criam ou modificam arquivos.</p>
@@ -4477,7 +4469,7 @@ e controle de acessos.</p>
 </tr>
 <tr>
 <td>Privilégios</td>
-<td>Compreensão da utilização do sudo</td>
+<td>Uso do <code>sudo</code> com menor privilégio</td>
 </tr>
 <tr>
 <td>Permissões</td>
@@ -4537,18 +4529,7 @@ e controle de acessos.</p>
 <li>Padronizar continuamente a documentação técnica.</li>
 </ul>
 <h2 id="12-consolidação-do-aprendizado">12. Consolidação do aprendizado<a class="headerlink" href="#12-consolidação-do-aprendizado" title="Permanent link">&para;</a></h2>
-<p>Os exercícios e laboratórios permitiram desenvolver
-maior autonomia na administração de usuários,
-grupos e permissões, com foco no princípio do
-menor privilégio, na investigação de falhas e na
-validação dos procedimentos executados.</p>
-<p>A prática de revogação de acessos reforçou a importância
-de verificar a conta, os grupos, as sessões e os
-processos, preservando os dados quando necessário.</p>
-<p>Os cenários trabalhados contribuíram para desenvolver
-uma abordagem mais estruturada de troubleshooting,
-priorizando a identificação da causa antes da aplicação
-de alterações no ambiente.</p>
+<p>Os exercícios e laboratórios reforçaram o princípio do menor privilégio, a investigação de causas antes de alterar permissões e a validação de resultados com a identidade real do usuário afetado. Na revogação de acessos, a prática mostrou a necessidade de verificar conta, grupos, sessões e processos mantendo a preservação dos dados quando exigido.</p>
 <h2 id="13-observação-documental">13. Observação documental<a class="headerlink" href="#13-observação-documental" title="Permanent link">&para;</a></h2>
 <p>Este documento foi consolidado a partir do histórico
 de estudos e das atividades realizadas em laboratório.</p>
@@ -4659,7 +4640,7 @@ sistemas Linux.</p>
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

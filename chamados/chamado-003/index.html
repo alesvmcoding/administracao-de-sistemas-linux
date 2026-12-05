@@ -1918,7 +1918,7 @@
 </ul>
 <h2 id="3-cenário-reconstruído">3. Cenário reconstruído<a class="headerlink" href="#3-cenário-reconstruído" title="Permanent link">&para;</a></h2>
 <p>Provisionar uma conta de usuário para atividades de monitoramento, sem conceder privilégios administrativos.</p>
-<p>O cenário busca reproduzir uma solicitação corporativa de provisionamento de acesso, considerando a necessidade de conceder somente os privilégios necessários para o desempenho das atividades do usuário.</p>
+<p>Este cenário reproduz uma solicitação corporativa de acesso que concede à conta apenas os privilégios necessários para suas atividades.</p>
 <h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Criar o usuário <code>analista01</code>.</li>
@@ -1942,7 +1942,7 @@
 <h3 id="53-associação-ao-grupo-suplementar">5.3. Associação ao grupo suplementar<a class="headerlink" href="#53-associação-ao-grupo-suplementar" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>monitoramento<span class="w"> </span>analista01
 </code></pre></div>
-<p>A utilização do parâmetro <code>-aG</code> permite acrescentar o grupo suplementar sem remover as associações existentes.</p>
+<p>O parâmetro <code>-aG</code> acrescenta o grupo suplementar sem remover as associações existentes.</p>
 <h3 id="54-finalidade-dos-comandos">5.4. Finalidade dos comandos<a class="headerlink" href="#54-finalidade-dos-comandos" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2132,7 +2132,7 @@
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>groups<span class="w"> </span>analista01
 </code></pre></div>
 <p><strong>Aprendizado</strong></p>
-<p>A utilização incorreta dos parâmetros pode provocar a remoção involuntária de acessos anteriormente concedidos.</p>
+<p>Parâmetros incorretos no <code>usermod</code> podem remover acessos já concedidos a outros recursos do sistema.</p>
 <h3 id="83-diferença-entre-os-parâmetros-do-usermod">8.3. Diferença entre os parâmetros do usermod<a class="headerlink" href="#83-diferença-entre-os-parâmetros-do-usermod" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2232,9 +2232,7 @@
 <li>Troubleshooting de acessos.</li>
 </ul>
 <h2 id="11-aprendizados-técnicos">11. Aprendizados técnicos<a class="headerlink" href="#11-aprendizados-técnicos" title="Permanent link">&para;</a></h2>
-<p>O cenário contribui para a compreensão da estrutura de identidades e grupos em sistemas Linux.</p>
-<p>A criação de usuários e a associação a grupos suplementares permitem organizar os acessos de acordo com as necessidades operacionais de cada equipe.</p>
-<p>A diferenciação entre os parâmetros <code>-g</code>, <code>-G</code> e <code>-aG</code> é fundamental para evitar alterações indevidas nas permissões dos usuários.</p>
+<p>Criar usuários e associá-los a grupos suplementares organiza o acesso por equipe, e distinguir <code>-g</code>, <code>-G</code> e <code>-aG</code> evita sobrescrever permissões existentes.</p>
 <h3 id="111-evolução-do-conhecimento">11.1. Evolução do conhecimento<a class="headerlink" href="#111-evolução-do-conhecimento" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2300,10 +2298,8 @@
 <li>Validar identidade, grupos e diretório pessoal após o provisionamento.</li>
 </ul>
 <h2 id="12-observação-documental">12. Observação documental<a class="headerlink" href="#12-observação-documental" title="Permanent link">&para;</a></h2>
-<p>Este documento foi consolidado utilizando informações parcialmente recuperadas do laboratório da Aula 02.</p>
-<p>A associação dessas informações ao Chamado 003 não foi confirmada pelo enunciado original.</p>
-<p>Os comandos, fluxogramas, orientações complementares e critérios de validação representam procedimentos técnicos de referência, não uma transcrição integral do terminal.</p>
-<p>Todos os cenários são desenvolvidos em ambiente de laboratório.</p>
+<p>Este chamado foi consolidado com informações parcialmente recuperadas do laboratório da Aula 02, sem confirmação do vínculo pelo enunciado original.</p>
+<p>Os comandos, fluxogramas, orientações complementares e critérios de validação servem como referência técnica em ambiente de laboratório e não constituem transcrição integral do terminal.</p>
 <hr />
 <h2 id="13-navegação">13. Navegação<a class="headerlink" href="#13-navegação" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2389,7 +2385,7 @@
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

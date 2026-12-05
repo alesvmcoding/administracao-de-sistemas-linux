@@ -2574,7 +2574,7 @@
 </ul>
 <h2 id="3-cenário-reconstruído">3. Cenário reconstruído<a class="headerlink" href="#3-cenário-reconstruído" title="Permanent link">&para;</a></h2>
 <p>Revogar os acessos do usuário <code>analista01</code> ao servidor Linux, preservando seus arquivos para possíveis auditorias e continuidade das atividades operacionais.</p>
-<p>O cenário busca reproduzir um processo corporativo de desligamento de colaboradores, considerando a necessidade de impedir acessos não autorizados, preservar informações e validar a efetividade das medidas aplicadas.</p>
+<p>Este cenário reproduz o desligamento de um colaborador, bloqueando novos acessos, preservando dados para auditoria e validando cada etapa aplicada.</p>
 <h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Bloquear a senha do usuário.</li>
@@ -3092,8 +3092,7 @@
 <li>Boas práticas de offboarding.</li>
 </ul>
 <h2 id="18-aprendizados-técnicos">18. Aprendizados técnicos<a class="headerlink" href="#18-aprendizados-técnicos" title="Permanent link">&para;</a></h2>
-<p>O cenário contribui para a compreensão do processo de revogação de acessos em servidores Linux, considerando a necessidade de restringir novas autenticações, remover autorizações e preservar informações.</p>
-<p>A revogação deve ser tratada como um conjunto de procedimentos complementares, e não como uma operação isolada.</p>
+<p>Revogar acessos no Linux exige atuar em camadas complementares — bloqueio de senha, expiração da conta, remoção de grupos e checagem de sessões ou processos ativos — em vez de depender de uma ação isolada.</p>
 <h3 id="181-evolução-do-conhecimento">18.1. Evolução do conhecimento<a class="headerlink" href="#181-evolução-do-conhecimento" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3172,12 +3171,8 @@
 <li>Considerar integrações e dependências externas.</li>
 </ul>
 <h2 id="19-observação-documental">19. Observação documental<a class="headerlink" href="#19-observação-documental" title="Permanent link">&para;</a></h2>
-<p>Este chamado foi reconstruído retrospectivamente com base nos conteúdos estudados durante a Aula 02.</p>
-<p>A associação desse cenário ao Chamado 005 é provisória.</p>
-<p>Os comandos, fluxogramas, procedimentos complementares e resultados esperados possuem finalidade educacional e não representam uma transcrição literal das atividades executadas.</p>
-<p>As informações recuperadas foram diferenciadas dos procedimentos técnicos de referência.</p>
-<p>Não foram inseridas evidências de terminal sem comprovação.</p>
-<p>Todos os cenários são desenvolvidos em ambiente de laboratório.</p>
+<p>Este chamado foi reconstruído retrospectivamente com base nos conteúdos da Aula 02; a associação desse cenário ao Chamado 005 permanece provisória.</p>
+<p>Os comandos, fluxogramas, orientações complementares e resultados esperados têm finalidade educacional em laboratório e não representam transcrição literal nem evidências de terminal sem comprovação, mantendo as informações recuperadas diferenciadas das referências técnicas.</p>
 <hr />
 <h2 id="20-navegação">20. Navegação<a class="headerlink" href="#20-navegação" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3263,7 +3258,7 @@
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

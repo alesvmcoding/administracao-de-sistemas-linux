@@ -1918,10 +1918,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#18-boas-práticas-na-utilização-de-comandos" class="md-nav__link">
+  <a href="#18-boas-práticas-no-uso-de-comandos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        18. Boas práticas na utilização de comandos
+        18. Boas práticas no uso de comandos
       
     </span>
   </a>
@@ -2830,10 +2830,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#18-boas-práticas-na-utilização-de-comandos" class="md-nav__link">
+  <a href="#18-boas-práticas-no-uso-de-comandos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        18. Boas práticas na utilização de comandos
+        18. Boas práticas no uso de comandos
       
     </span>
   </a>
@@ -2931,7 +2931,7 @@
 
 
 <h1 id="catálogo-de-comandos">Catálogo de comandos<a class="headerlink" href="#catálogo-de-comandos" title="Permanent link">&para;</a></h1>
-<p>Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos Chamados 001 a 009. A presença no catálogo indica que o comando foi estudado ou utilizado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.</p>
+<p>Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos Chamados 001 a 009. A presença no catálogo indica que o comando foi estudado ou usado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.</p>
 <h2 id="1-identificação-e-recursos-do-sistema">1. Identificação e recursos do sistema<a class="headerlink" href="#1-identificação-e-recursos-do-sistema" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3573,7 +3573,7 @@
 <div class="admonition danger">
 <p class="admonition-title">Operações destrutivas</p>
 <p>Antes de executar comandos de exclusão, confirme o caminho, o conteúdo e a necessidade da operação.</p>
-<p>Sempre que possível, utilize rm -i ou rmdir.</p>
+<p>Sempre que possível, use rm -i ou rmdir.</p>
 </div>
 <hr />
 <h2 id="8-pesquisa-de-arquivos-e-diretórios">8. Pesquisa de arquivos e diretórios<a class="headerlink" href="#8-pesquisa-de-arquivos-e-diretórios" title="Permanent link">&para;</a></h2>
@@ -3729,7 +3729,7 @@
 <p>A opção -maxdepth limita a profundidade da pesquisa a partir do caminho informado.</p>
 <div class="admonition tip">
 <p class="admonition-title">Pesquisa por extensão</p>
-<p>Utilize -name ou -iname para pesquisar extensões.</p>
+<p>Use -name ou -iname para pesquisar extensões.</p>
 <p>O parâmetro -type identifica o tipo do recurso.</p>
 <p>Proteja padrões como "<em>.txt" e "</em>.log" com aspas.</p>
 </div>
@@ -3951,7 +3951,7 @@
 </tr>
 </tbody>
 </table>
-<p>Para interromper o acompanhamento contínuo, utilize Ctrl+C.</p>
+<p>Para interromper o acompanhamento contínuo, use Ctrl+C.</p>
 <h3 id="wc">wc<a class="headerlink" href="#wc" title="Permanent link">&para;</a></h3>
 <p>Contabiliza informações relacionadas ao conteúdo de arquivos.</p>
 <table>
@@ -4108,7 +4108,7 @@
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>grep<span class="w"> </span>-e<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"WARNING"</span><span class="w"> </span>sistema.log
 </code></pre></div>
 <h3 id="pesquisa-por-classificação-do-evento">Pesquisa por classificação do evento<a class="headerlink" href="#pesquisa-por-classificação-do-evento" title="Permanent link">&para;</a></h3>
-<p>Para o formato de log utilizado no laboratório, também é possível utilizar um padrão mais específico:</p>
+<p>Para o formato de log usado no laboratório, também é possível usar um padrão mais específico:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^[0-9]{2}:[0-9]{2} (ERROR|WARNING) "</span><span class="w"> </span>sistema.log
 </code></pre></div>
 <p>Esse exemplo complementar considera registros iniciados pelo horário, seguido da classificação.</p>
@@ -4137,7 +4137,7 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Interpretação do shell</p>
-<p>O operador | deve permanecer dentro das aspas quando utilizado como parte de uma expressão regular.</p>
+<p>O operador | deve permanecer dentro das aspas quando usado como parte de uma expressão regular.</p>
 <p>Fora das aspas, ele é interpretado pelo shell como um pipe.</p>
 </div>
 <hr />
@@ -4231,7 +4231,7 @@
 <p class="admonition-title">Sobrescrita de arquivos</p>
 <p>O operador &gt; pode truncar o conteúdo do arquivo de destino antes mesmo da execução do comando.</p>
 <p>Confirme o caminho e teste a pesquisa antes de realizar o redirecionamento.</p>
-<p>Nunca utilize o próprio arquivo de origem como destino de um redirecionamento que possa sobrescrevê-lo.</p>
+<p>Nunca use o próprio arquivo de origem como destino de um redirecionamento que possa sobrescrevê-lo.</p>
 </div>
 <hr />
 <h2 id="12-escrita-e-manipulação-de-conteúdo">12. Escrita e manipulação de conteúdo<a class="headerlink" href="#12-escrita-e-manipulação-de-conteúdo" title="Permanent link">&para;</a></h2>
@@ -4279,8 +4279,8 @@
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">sudo e redirecionamentos</p>
-<p>A utilização de sudo antes do echo não eleva automaticamente os privilégios do redirecionamento realizado pelo shell.</p>
-<p>O sudo tee pode ser utilizado quando a escrita administrativa for necessária e autorizada.</p>
+<p>Colocar sudo antes do echo não eleva automaticamente os privilégios do redirecionamento realizado pelo shell.</p>
+<p>O sudo tee pode ser usado quando a escrita administrativa for necessária e autorizada.</p>
 </div>
 <hr />
 <h2 id="13-comparação-de-arquivos-e-validação">13. Comparação de arquivos e validação<a class="headerlink" href="#13-comparação-de-arquivos-e-validação" title="Permanent link">&para;</a></h2>
@@ -4691,17 +4691,17 @@
 </tbody>
 </table>
 <hr />
-<h2 id="18-boas-práticas-na-utilização-de-comandos">18. Boas práticas na utilização de comandos<a class="headerlink" href="#18-boas-práticas-na-utilização-de-comandos" title="Permanent link">&para;</a></h2>
+<h2 id="18-boas-práticas-no-uso-de-comandos">18. Boas práticas no uso de comandos<a class="headerlink" href="#18-boas-práticas-no-uso-de-comandos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Confirmar o diretório atual com <code>pwd</code>.</li>
 <li>Validar arquivos e caminhos antes de realizar alterações.</li>
-<li>Utilizar aspas em padrões de pesquisa.</li>
+<li>Usar aspas em padrões de pesquisa.</li>
 <li>Consultar a documentação quando necessário.</li>
 <li>Evitar privilégios administrativos desnecessários.</li>
 <li>Testar pesquisas antes de redirecionar resultados.</li>
 <li>Validar códigos de saída.</li>
 <li>Evitar sobrescrita de arquivos de origem.</li>
-<li>Utilizar operações destrutivas com cautela.</li>
+<li>Usar operações destrutivas com cautela.</li>
 <li>Preservar evidências durante investigações.</li>
 <li>Documentar procedimentos e resultados.</li>
 </ul>
@@ -4800,7 +4800,7 @@
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

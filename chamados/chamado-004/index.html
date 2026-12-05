@@ -2295,7 +2295,7 @@
 </ul>
 <h2 id="3-cenário-reconstruído">3. Cenário reconstruído<a class="headerlink" href="#3-cenário-reconstruído" title="Permanent link">&para;</a></h2>
 <p>Configurar um diretório de monitoramento, permitindo que os integrantes do grupo consultem relatórios, sem autorização para modificar ou excluir os arquivos.</p>
-<p>O cenário busca reproduzir uma necessidade corporativa de compartilhamento controlado de informações, aplicando o princípio do menor privilégio e restringindo operações não autorizadas.</p>
+<p>Este cenário reproduz o compartilhamento controlado de arquivos entre equipes, aplicando o menor privilégio e bloqueando gravações ou exclusões indevidas.</p>
 <h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Utilizar o usuário <code>analista01</code>.</li>
@@ -2818,8 +2818,7 @@
 <li>Diferenciação entre permissões de arquivos e diretórios.</li>
 </ul>
 <h2 id="13-aprendizados-técnicos">13. Aprendizados técnicos<a class="headerlink" href="#13-aprendizados-técnicos" title="Permanent link">&para;</a></h2>
-<p>O cenário contribui para a compreensão da relação entre identidade, propriedade e permissões em sistemas Linux.</p>
-<p>A configuração adequada desses elementos permite disponibilizar informações para determinados grupos sem conceder privilégios desnecessários.</p>
+<p>Definir proprietário, grupo e modos adequados (<code>750</code> no diretório e <code>640</code> no arquivo) permite compartilhar relatórios para leitura sem expor os arquivos a alterações ou exclusões.</p>
 <h3 id="131-evolução-do-conhecimento">13.1. Evolução do conhecimento<a class="headerlink" href="#131-evolução-do-conhecimento" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2884,19 +2883,15 @@
 <li>Aplicar o princípio do menor privilégio.</li>
 <li>Utilizar grupos para organizar acessos.</li>
 <li>Evitar permissões excessivas.</li>
-<li>Evitar a utilização indiscriminada de <code>chmod 777</code>.</li>
+<li>Evitar o uso indiscriminado de <code>chmod 777</code>.</li>
 <li>Validar proprietários e grupos antes de alterar permissões.</li>
 <li>Realizar testes utilizando a identidade do usuário afetado.</li>
 <li>Documentar as alterações realizadas.</li>
 <li>Considerar os impactos sobre aplicações e serviços.</li>
 </ul>
 <h2 id="14-observação-documental">14. Observação documental<a class="headerlink" href="#14-observação-documental" title="Permanent link">&para;</a></h2>
-<p>Este chamado foi reconstruído com base nos conteúdos estudados durante a Aula 02.</p>
-<p>O ambiente <code>lab_monitoramento</code> e o arquivo <code>relatorio.txt</code> constam no histórico geral do laboratório.</p>
-<p>A associação desse cenário ao Chamado 004 é provisória.</p>
-<p>Os comandos, fluxogramas, procedimentos complementares e resultados apresentados possuem finalidade educacional.</p>
-<p>Os resultados esperados não representam evidências recuperadas do chamado original.</p>
-<p>Todos os cenários são desenvolvidos em ambiente de laboratório.</p>
+<p>Este chamado foi reconstruído com base nos conteúdos da Aula 02; embora o ambiente <code>lab_monitoramento</code> e o arquivo <code>relatorio.txt</code> constem no histórico geral do laboratório, a associação ao Chamado 004 é provisória.</p>
+<p>Os comandos, fluxogramas e resultados esperados têm finalidade educacional em ambiente de laboratório e não representam evidências recuperadas do chamado original.</p>
 <hr />
 <h2 id="15-navegação">15. Navegação<a class="headerlink" href="#15-navegação" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2982,7 +2977,7 @@
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

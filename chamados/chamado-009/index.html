@@ -1796,7 +1796,7 @@
 </ul>
 <h2 id="3-cenário">3. Cenário<a class="headerlink" href="#3-cenário" title="Permanent link">&para;</a></h2>
 <p>Após uma manutenção de configuração em um servidor Linux (<code>LAB-LINUX-01</code>), o serviço <code>ssh.service</code> apresentou falha e deixou de aceitar conexões remotas, comprometendo o acesso administrativo via SSH.</p>
-<p>O atendimento simulado tem como foco aplicar um método seguro e estruturado de investigação no <code>systemd</code>: inspecionar o estado atual da unidade e consultar os logs detalhados no <code>journalctl</code> <strong>antes</strong> de executar <code>sudo systemctl restart ssh</code> às cegas, identificar e corrigir a causa da falha, escolher adequadamente entre <code>reload</code> e <code>restart</code>, e validar tanto a execução ativa quanto a inicialização automática no boot.</p>
+<p>Este atendimento aplica a sequência de diagnóstico no <code>systemd</code>: inspecionar o estado atual da unidade e consultar os logs detalhados no <code>journalctl</code> antes de executar <code>sudo systemctl restart ssh</code> às cegas, identificar e corrigir a causa da falha, escolher entre <code>reload</code> e <code>restart</code>, e validar tanto a execução ativa quanto a inicialização automática no boot.</p>
 <h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Inspecionar o estado detalhado da unidade <code>ssh.service</code> com <code>systemctl</code>.</li>
@@ -2117,7 +2117,7 @@
 <ul>
 <li>Nunca reiniciar um serviço em falha repetidamente sem ler primeiro o <code>journalctl -xeu &lt;unidade&gt; --no-pager</code>.</li>
 <li>Ao alterar configurações do OpenSSH remotamente, manter uma sessão SSH aberta enquanto valida a sintaxe e testa uma nova conexão em paralelo.</li>
-<li>Utilizar <code>--no-pager</code> ao consultar logs para diagnóstico rápido ou coleta de evidências sem truncamento.</li>
+<li>Usar <code>--no-pager</code> ao consultar logs para diagnóstico rápido ou coleta de evidências sem truncamento.</li>
 <li>Confirmar sempre <code>is-active</code> e <code>is-enabled</code> antes de encerrar o chamado.</li>
 </ul>
 <h2 id="12-observação-documental">12. Observação documental<a class="headerlink" href="#12-observação-documental" title="Permanent link">&para;</a></h2>
@@ -2209,7 +2209,7 @@
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

@@ -3077,7 +3077,7 @@
 <h2 id="1-situação-documental">1. Situação documental<a class="headerlink" href="#1-situação-documental" title="Permanent link">&para;</a></h2>
 <p>Nenhum incidente histórico completo (com transcrição integral de terminal do início ao fim) foi recuperado dos primeiros laboratórios. Os cenários abaixo representam problemas e correções documentados como referência técnica a partir das aulas e chamados reconstruídos ou parcialmente recuperados.</p>
 <h2 id="2-como-pensar-um-troubleshooting-linux-aulas-01-a-04">2. Como pensar um troubleshooting Linux (Aulas 01 a 04)<a class="headerlink" href="#2-como-pensar-um-troubleshooting-linux-aulas-01-a-04" title="Permanent link">&para;</a></h2>
-<p>Administrar servidores Linux com segurança significa <strong>investigar antes de alterar</strong>. Em qualquer incidente real, o administrador pensa por camadas — partindo do contexto do servidor e das evidências objetivas até chegar à causa raiz, sem reiniciar serviços às cegas ou aplicar permissões inseguras para "fazer funcionar".</p>
+<p>Administrar servidores Linux com segurança exige investigar antes de alterar. Em qualquer incidente real, o administrador atua por camadas, partindo do contexto do servidor e das evidências objetivas até chegar à causa raiz, sem reiniciar serviços às cegas ou aplicar permissões inseguras para "fazer funcionar".</p>
 <h3 id="21-fluxo-mental-de-investigação">2.1. Fluxo mental de investigação<a class="headerlink" href="#21-fluxo-mental-de-investigação" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TD
     A["Sintoma relatado"] --&gt; B["1. Confirmar servidor e usuário (hostname, whoami, id)"]
@@ -3413,7 +3413,7 @@
 <div class="language-text highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir: cannot create directory: Permission denied
 </code></pre></div>
 <h4 id="causa-identificada">Causa identificada<a class="headerlink" href="#causa-identificada" title="Permanent link">&para;</a></h4>
-<p>Utilização de um caminho absoluto iniciado por / quando o objetivo era criar um diretório dentro da pasta pessoal do usuário.</p>
+<p>Uso de um caminho absoluto iniciado por / quando o objetivo era criar um diretório dentro da pasta pessoal do usuário.</p>
 <p>Exemplo incorreto:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>/lab_arquivos
 </code></pre></div>
@@ -3425,7 +3425,7 @@
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ls<span class="w"> </span>-ld<span class="w"> </span>~
 </code></pre></div>
 <h4 id="solução">Solução<a class="headerlink" href="#solução" title="Permanent link">&para;</a></h4>
-<p>Utilizar o caminho correspondente ao diretório pessoal:</p>
+<p>Usar o caminho correspondente ao diretório pessoal:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/lab_arquivos
 </code></pre></div>
 <p>Criar a estrutura necessária:</p>
@@ -3441,11 +3441,11 @@
 <ul>
 <li>Confirmar o caminho antes da criação.</li>
 <li>Diferenciar caminhos absolutos e relativos.</li>
-<li>Evitar utilizar sudo apenas para contornar erros de localização.</li>
+<li>Evitar usar sudo apenas para contornar erros de localização.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Atenção</p>
-<p>A utilização de sudo pode permitir a criação de uma estrutura em um local incorreto sem resolver a causa original do problema.</p>
+<p>Usar sudo pode permitir a criação de uma estrutura em um local incorreto sem resolver a causa original do problema.</p>
 </div>
 <hr />
 <h3 id="arq-002--permissão-negada-no-redirecionamento-com-sudo">ARQ-002 — Permissão negada no redirecionamento com sudo<a class="headerlink" href="#arq-002--permissão-negada-no-redirecionamento-com-sudo" title="Permanent link">&para;</a></h3>
@@ -3480,7 +3480,7 @@
 <ul>
 <li>Compreender como o shell processa redirecionamentos.</li>
 <li>Validar o proprietário e as permissões do destino.</li>
-<li>Utilizar privilégios administrativos somente quando necessário.</li>
+<li>Usar privilégios administrativos somente quando necessário.</li>
 </ul>
 <hr />
 <h3 id="arq-003--diretório-de-trabalho-excluído">ARQ-003 — Diretório de trabalho excluído<a class="headerlink" href="#arq-003--diretório-de-trabalho-excluído" title="Permanent link">&para;</a></h3>
@@ -3518,7 +3518,7 @@
 <h4 id="sintoma_3">Sintoma<a class="headerlink" href="#sintoma_3" title="Permanent link">&para;</a></h4>
 <p>O arquivo não é localizado no diretório esperado após a execução do comando mv.</p>
 <h4 id="causa-identificada_3">Causa identificada<a class="headerlink" href="#causa-identificada_3" title="Permanent link">&para;</a></h4>
-<p>Utilização de um destino relativo incorreto.</p>
+<p>Uso de um destino relativo incorreto.</p>
 <p>Exemplo:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>mv<span class="w"> </span>backups/status.txt<span class="w"> </span>status.bak
 </code></pre></div>
@@ -3578,7 +3578,7 @@
 </code></pre></div>
 <h4 id="prevenção_4">Prevenção<a class="headerlink" href="#prevenção_4" title="Permanent link">&para;</a></h4>
 <ul>
-<li>Utilizar autocompletar com Tab.</li>
+<li>Usar autocompletar com Tab.</li>
 <li>Padronizar nomes de arquivos.</li>
 <li>Conferir extensões.</li>
 <li>Evitar espaços e caracteres desnecessários.</li>
@@ -3590,7 +3590,7 @@
 <h4 id="sintoma_5">Sintoma<a class="headerlink" href="#sintoma_5" title="Permanent link">&para;</a></h4>
 <p>O comando retorna um erro relacionado ao argumento do parâmetro -type.</p>
 <h4 id="causa-identificada_5">Causa identificada<a class="headerlink" href="#causa-identificada_5" title="Permanent link">&para;</a></h4>
-<p>Utilização de extensões ou nomes de arquivos como argumento do parâmetro -type.</p>
+<p>Uso de extensões ou nomes de arquivos como argumento do parâmetro -type.</p>
 <p>Exemplo incorreto:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span><span class="s2">"*.bak"</span>
 </code></pre></div>
@@ -3599,7 +3599,7 @@
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>find<span class="w"> </span>--help
 </code></pre></div>
 <h4 id="solução_5">Solução<a class="headerlink" href="#solução_5" title="Permanent link">&para;</a></h4>
-<p>Utilizar -type para definir o tipo de recurso e -name para definir o padrão de nome.</p>
+<p>Usar -type para definir o tipo de recurso e -name para definir o padrão de nome.</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.bak"</span>
 </code></pre></div>
 <p>Pesquisa sem diferenciação entre maiúsculas e minúsculas:</p>
@@ -3759,7 +3759,7 @@
 </code></pre></div>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|WARNING"</span><span class="w"> </span>sistema-original.log
 </code></pre></div>
-<p>Também é possível utilizar Ctrl+D para indicar o fim da entrada, conforme o contexto.</p>
+<p>Também é possível usar Ctrl+D para indicar o fim da entrada, conforme o contexto.</p>
 <h4 id="prevenção_8">Prevenção<a class="headerlink" href="#prevenção_8" title="Permanent link">&para;</a></h4>
 <p>Verificar se o comando exige um arquivo ou recebe informações pela entrada padrão.</p>
 <div class="admonition note">
@@ -3847,7 +3847,7 @@
 </tr>
 </tbody>
 </table>
-<p>Utilizar expressões regulares estendidas quando houver necessidade de combinar múltiplos padrões.</p>
+<p>Usar expressões regulares estendidas quando houver necessidade de combinar múltiplos padrões.</p>
 <hr />
 <h3 id="arq-012--relatório-gerado-sem-conteúdo">ARQ-012 — Relatório gerado sem conteúdo<a class="headerlink" href="#arq-012--relatório-gerado-sem-conteúdo" title="Permanent link">&para;</a></h3>
 <p><strong>Categoria:</strong> Redirecionamento.</p>
@@ -3942,7 +3942,7 @@
 <div class="language-text highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a>invalid option
 </code></pre></div>
 <h4 id="causa-identificada_11">Causa identificada<a class="headerlink" href="#causa-identificada_11" title="Permanent link">&para;</a></h4>
-<p>Utilização de um parâmetro inexistente para realizar a contagem de linhas.</p>
+<p>Uso de um parâmetro inexistente para realizar a contagem de linhas.</p>
 <p>Exemplo incorreto:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>wc<span class="w"> </span>-n<span class="w"> </span>eventos-criticos.txt
 </code></pre></div>
@@ -4096,7 +4096,7 @@
 <a id="__codelineno-77-5" name="__codelineno-77-5" href="#__codelineno-77-5"></a>08:40 ERROR Falha na execucao do backup
 </code></pre></div>
 <h4 id="prevenção_16">Prevenção<a class="headerlink" href="#prevenção_16" title="Permanent link">&para;</a></h4>
-<p>Utilizar uma única pesquisa para preservar a ordem original dos registros.</p>
+<p>Usar uma única pesquisa para preservar a ordem original dos registros.</p>
 <div class="admonition note">
 <p class="admonition-title">Ordem cronológica</p>
 <p>O grep preserva a ordem das linhas do arquivo pesquisado.</p>
@@ -4398,7 +4398,7 @@
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

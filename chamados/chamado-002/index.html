@@ -2090,7 +2090,7 @@
 </ul>
 <h2 id="3-cenário-reconstruído">3. Cenário reconstruído<a class="headerlink" href="#3-cenário-reconstruído" title="Permanent link">&para;</a></h2>
 <p>Validar a conectividade de um servidor Linux e configurar o acesso remoto por meio do protocolo SSH.</p>
-<p>O cenário busca reproduzir atividades de diagnóstico de rede e configuração de acesso remoto, permitindo identificar possíveis falhas de comunicação e estabelecer uma conexão administrativa com o servidor.</p>
+<p>Este cenário reproduz o diagnóstico de rede e a configuração do acesso remoto para isolar falhas de comunicação e habilitar a administração via SSH.</p>
 <h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Identificar a interface de rede.</li>
@@ -2491,9 +2491,7 @@
 <li>Troubleshooting de conectividade.</li>
 </ul>
 <h2 id="13-aprendizados-técnicos">13. Aprendizados técnicos<a class="headerlink" href="#13-aprendizados-técnicos" title="Permanent link">&para;</a></h2>
-<p>O cenário contribui para o desenvolvimento de uma abordagem estruturada de diagnóstico de conectividade em servidores Linux.</p>
-<p>A realização de testes progressivos permite investigar diferentes pontos da comunicação, desde a configuração local até o acesso a redes externas e a resolução de nomes.</p>
-<p>A configuração do OpenSSH também estabelece uma base para atividades de administração remota de servidores.</p>
+<p>Os testes em camadas isolam rapidamente se a falha está na pilha local, no gateway, no roteamento externo ou no DNS, enquanto a configuração do OpenSSH estabelece a base da administração remota.</p>
 <h3 id="131-conceitos-trabalhados">13.1. Conceitos trabalhados<a class="headerlink" href="#131-conceitos-trabalhados" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2546,11 +2544,8 @@
 <li>Atualizar índices com <code>apt update</code> antes da instalação de pacotes.</li>
 </ul>
 <h2 id="14-observação-documental">14. Observação documental<a class="headerlink" href="#14-observação-documental" title="Permanent link">&para;</a></h2>
-<p>Este chamado foi reconstruído com base nos conteúdos estudados durante a Aula 01.</p>
-<p>A configuração do laboratório foi recuperada do histórico geral de estudos.</p>
-<p>As evidências originais deste chamado não foram recuperadas integralmente.</p>
-<p>Os procedimentos, fluxogramas e resultados esperados possuem finalidade educacional e não representam novas evidências de execução.</p>
-<p>Todos os cenários são desenvolvidos em ambiente de laboratório.</p>
+<p>Este chamado foi reconstruído com base nos conteúdos da Aula 01 e nas configurações recuperadas do laboratório; as evidências originais de terminal não foram recuperadas integralmente.</p>
+<p>Os procedimentos, fluxogramas e resultados esperados têm finalidade educacional em ambiente de laboratório e não representam novas evidências de execução.</p>
 <hr />
 <h2 id="15-navegação">15. Navegação<a class="headerlink" href="#15-navegação" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2636,7 +2631,7 @@
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   

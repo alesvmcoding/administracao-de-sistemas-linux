@@ -2478,7 +2478,7 @@ Status: Concluída</p>
 <hr />
 <h2 id="2-módulo-01--processos-sinais-e-controle-de-jobs">2. Módulo 01 — Processos, sinais e controle de jobs<a class="headerlink" href="#2-módulo-01--processos-sinais-e-controle-de-jobs" title="Permanent link">&para;</a></h2>
 <h3 id="21-para-que-serve-entender-processos-no-suporte-e-na-infraestrutura">2.1. Para que serve entender processos no suporte e na infraestrutura<a class="headerlink" href="#21-para-que-serve-entender-processos-no-suporte-e-na-infraestrutura" title="Permanent link">&para;</a></h3>
-<p>Todo programa, comando ou serviço em execução no Linux corresponde a um ou mais processos gerenciados pelo kernel. Em incidentes reais de suporte técnico — como servidor lento, memória esgotada, terminal travado ou serviço que não libera uma porta —, saber identificar qual processo está rodando, quem o iniciou, em que estado ele se encontra e quanto de CPU e RAM está consumindo é o primeiro passo para agir sem reiniciar o servidor desnecessariamente.</p>
+<p>Todo programa, comando ou serviço em execução no Linux corresponde a um ou mais processos gerenciados pelo kernel. Em incidentes comuns de suporte (servidor lento, memória esgotada, terminal travado ou serviço que não libera uma porta), identificar qual processo está rodando, quem o iniciou, seu estado e o consumo de CPU e RAM evita reiniciar o servidor sem necessidade.</p>
 <h3 id="22-conceitos-fundamentais">2.2. Conceitos fundamentais<a class="headerlink" href="#22-conceitos-fundamentais" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2843,9 +2843,9 @@ Status: Concluída</p>
 </tr>
 </tbody>
 </table>
-<p>Em resumo: o <strong><code>daemon</code></strong> é o processo que faz o trabalho; a <strong><code>unit</code></strong> é a ficha técnica que ensina o <code>systemd</code> a controlar esse processo (e outros recursos como sockets, timers e pontos de montagem).</p>
+<p>O <code>daemon</code> é o processo que executa o serviço; a <code>unit</code> é a definição que instrui o <code>systemd</code> a controlar esse processo (e outros recursos como sockets, timers e pontos de montagem).</p>
 <h3 id="32-inspeção-de-estado-e-detecção-de-falhas">3.2. Inspeção de estado e detecção de falhas<a class="headerlink" href="#32-inspeção-de-estado-e-detecção-de-falhas" title="Permanent link">&para;</a></h3>
-<p>Antes de alterar qualquer serviço em produção ou laboratório, é indispensável inspecionar sua situação atual:</p>
+<p>Antes de alterar qualquer serviço em produção ou laboratório, inspecione primeiro o estado atual:</p>
 <table>
 <thead>
 <tr>
@@ -2920,7 +2920,7 @@ Status: Concluída</p>
 </tbody>
 </table>
 <h3 id="33-execução-atual-vs-inicialização-no-boot-reload-vs-restart">3.3. Execução atual vs. inicialização no boot (<code>reload</code> vs. <code>restart</code>)<a class="headerlink" href="#33-execução-atual-vs-inicialização-no-boot-reload-vs-restart" title="Permanent link">&para;</a></h3>
-<p>No <code>systemd</code>, <strong>controlar se o serviço está rodando agora</strong> e <strong>configurar se ele sobe automaticamente no próximo boot</strong> são operações independentes:</p>
+<p>No <code>systemd</code>, controlar se o serviço está rodando agora e configurar se ele sobe automaticamente no próximo boot são operações independentes:</p>
 <table>
 <thead>
 <tr>
@@ -2966,7 +2966,7 @@ Status: Concluída</p>
 </table>
 <div class="admonition danger">
 <p class="admonition-title">Cuidado operacional após falha por mudança de configuração</p>
-<p>Quando um serviço entra em falha logo após uma edição de configuração, <strong>não execute <code>sudo systemctl restart</code> às cegas repetidamente</strong>. Leia primeiro o <code>systemctl status</code> e os logs completos com <code>journalctl -xeu &lt;servico&gt; --no-pager</code> para identificar a diretiva inválida ou o erro de permissão/porta. Reiniciar sem corrigir a causa apenas repete a falha e pode agravar a indisponibilidade.</p>
+<p>Quando um serviço entra em falha logo após uma edição de configuração, não execute <code>sudo systemctl restart</code> às cegas repetidamente. Leia primeiro o <code>systemctl status</code> e os logs completos com <code>journalctl -xeu &lt;servico&gt; --no-pager</code> para identificar a diretiva inválida ou o erro de permissão/porta. Reiniciar sem corrigir a causa apenas repete a falha e pode agravar a indisponibilidade.</p>
 </div>
 <h3 id="34-leitura-de-logs-por-unidade-com-journalctl">3.4. Leitura de logs por unidade com <code>journalctl</code><a class="headerlink" href="#34-leitura-de-logs-por-unidade-com-journalctl" title="Permanent link">&para;</a></h3>
 <p>O <code>systemctl status</code> mostra apenas um resumo com poucas linhas recentes. Para investigação real de incidentes, o comando <code>journalctl</code> permite consultar os registros completos mantidos pelo <code>systemd-journald</code>:</p>
@@ -3080,7 +3080,7 @@ Status: Concluída</p>
 <p>Durante a prática do Módulo 02 no servidor <code>LAB-LINUX-01</code>, foi executado o comando:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span><span class="w"> </span>--no-pager
 </code></pre></div>
-<p>Na saída real observada no laboratório, foram identificados três marcos operacionais fundamentais para leitura de histórico de serviços:</p>
+<p>Na saída real observada no laboratório, foram identificados três marcos operacionais para leitura de histórico de serviços:</p>
 <table>
 <thead>
 <tr>
@@ -3139,7 +3139,7 @@ Status: Concluída</p>
 <p>Ao executar <code>apt install</code>, <code>apt upgrade</code> ou <code>apt remove</code>, o <code>apt</code> apresenta um resumo dos pacotes que serão instalados, atualizados ou removidos antes de pedir confirmação (<code>S/n</code>). Ler essa lista antes de prosseguir evita efeitos colaterais graves, como a remoção acidental de bibliotecas compartilhadas ou a atualização inesperada de um componente crítico que possa quebrar aplicações em produção.</p>
 </div>
 <h3 id="42-consulta-de-pacotes-com-apt-policy">4.2. Consulta de pacotes com <code>apt policy</code><a class="headerlink" href="#42-consulta-de-pacotes-com-apt-policy" title="Permanent link">&para;</a></h3>
-<p>Antes de instalar ou atualizar um software — ou ao diagnosticar conflitos de versão —, o comando <code>apt policy</code> mostra de forma objetiva o que está instalado, qual versão candidata seria instalada e de qual repositório ela provém:</p>
+<p>Antes de instalar ou atualizar um software, ou ao diagnosticar conflitos de versão, o comando <code>apt policy</code> mostra de forma objetiva o que está instalado, qual versão candidata seria instalada e de qual repositório ela provém:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>apt<span class="w"> </span>policy<span class="w"> </span>tree
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>apt<span class="w"> </span>policy<span class="w"> </span>openssh-server
 </code></pre></div>
@@ -3465,9 +3465,9 @@ Status: Concluída</p>
 </ol>
 <h3 id="91-como-pensar-como-administrador-linux-na-aula-04">9.1. Como pensar como administrador Linux na Aula 04<a class="headerlink" href="#91-como-pensar-como-administrador-linux-na-aula-04" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Processo consumindo muito recurso ou travado?</strong> Confirme <code>PID</code>, <code>PPID</code> e <code>CMD</code> primeiro (<code>ps</code>/<code>top</code>/<code>htop</code>). Se pertencer a um serviço do <code>systemd</code>, administre via <code>systemctl</code> em vez de matar o processo avulso; se for processo avulso, tente <code>kill PID</code> (<code>SIGTERM</code>) antes de <code>kill -9 PID</code> (<code>SIGKILL</code>).</li>
-<li><strong>Serviço falhou após manutenção?</strong> Nunca dê <code>restart</code> em loop às cegas. Leia <code>systemctl status</code> e <code>journalctl -xeu &lt;unidade&gt; --no-pager</code>, localize e corrija a configuração, valide sintaxe (ex.: <code>sudo sshd -t</code>), suba o serviço (<code>reload</code> se ativo, <code>restart</code> se parado/em falha) e confirme <code>is-active</code> + <code>is-enabled</code>.</li>
-<li><strong>Vai instalar, atualizar ou remover um pacote?</strong> Atualize o índice (<code>sudo apt update</code>), consulte origem e versão (<code>apt policy</code>), leia a lista de dependências antes de confirmar, escolha conscientemente entre <code>remove</code> (mantém configs) e <code>purge</code> (apaga configs) e só rode <code>sudo apt autoremove</code> após revisar os pacotes listados.</li>
+<li><strong>Processo com alto consumo ou travado:</strong> confirme <code>PID</code>, <code>PPID</code> e <code>CMD</code> primeiro (<code>ps</code>/<code>top</code>/<code>htop</code>). Se pertencer a um serviço do <code>systemd</code>, administre via <code>systemctl</code> em vez de encerrar o processo avulso; para processos avulsos, tente <code>kill PID</code> (<code>SIGTERM</code>) antes de <code>kill -9 PID</code> (<code>SIGKILL</code>).</li>
+<li><strong>Serviço em falha após manutenção:</strong> não repita <code>restart</code> em loop às cegas. Leia <code>systemctl status</code> e <code>journalctl -xeu &lt;unidade&gt; --no-pager</code>, localize e corrija a configuração, valide a sintaxe (ex.: <code>sudo sshd -t</code>), suba o serviço (<code>reload</code> se ativo, <code>restart</code> se parado/em falha) e confirme <code>is-active</code> + <code>is-enabled</code>.</li>
+<li><strong>Instalação, atualização ou remoção de pacote:</strong> atualize o índice (<code>sudo apt update</code>), consulte origem e versão (<code>apt policy</code>), leia a lista de dependências antes de confirmar, escolha entre <code>remove</code> (mantém configs) e <code>purge</code> (apaga configs) e só rode <code>sudo apt autoremove</code> após revisar os pacotes listados.</li>
 </ul>
 <hr />
 <h2 id="10-observação-documental">10. Observação documental<a class="headerlink" href="#10-observação-documental" title="Permanent link">&para;</a></h2>
@@ -3567,7 +3567,7 @@ Status: Concluída</p>
   <div class="linux-footer-status" aria-label="Ambiente do laboratório">
     <span class="linux-status-dot" aria-hidden="true"></span>
     <span class="linux-footer-host">LAB-LINUX-01</span>
-    <span class="linux-footer-sep">::</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
     <span class="linux-footer-os">Ubuntu Server</span>
   </div>
   
