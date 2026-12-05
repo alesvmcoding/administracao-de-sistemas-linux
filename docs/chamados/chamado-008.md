@@ -25,7 +25,7 @@ A Equipe de Operações solicitou uma investigação sobre falhas recorrentes re
 O atendimento teve como objetivo localizar os registros, preservar uma cópia íntegra da evidência, classificar os eventos em relatórios padronizados, elaborar um diagnóstico preliminar separando fatos de hipóteses e documentar as próximas ações recomendadas sem encerrar o incidente sem comprovação da normalização.
 
 !!! info "Cenário simulado"
-    Este chamado representa uma situação simulada de suporte técnico em ambiente de laboratório para desenvolver competências em análise de logs, organização de evidências e investigação estruturada de incidentes.
+    Simulação de atendimento em laboratório focada em análise de logs, organização de evidências e investigação estruturada de incidentes.
 
 ## 4. Requisitos
 
@@ -101,7 +101,7 @@ grep -E "ERROR|WARNING" evidencias/sistema-original.log > relatorios/eventos-cri
 ```
 
 !!! tip "Preservação da ordem cronológica"
-    Utilizar uma única pesquisa com múltiplos padrões (`grep -E "ERROR|WARNING"`) preserva a ordem original dos registros do arquivo de origem, evitando agrupamentos artificiais por tipo de evento.
+    Usar uma única pesquisa com múltiplos padrões (`grep -E "ERROR|WARNING"`) preserva a ordem original dos registros do arquivo de origem, evitando agrupamentos artificiais por tipo de evento.
 
 ### 5.3. Etapa 03 — Análise dos eventos e diagnóstico preliminar
 

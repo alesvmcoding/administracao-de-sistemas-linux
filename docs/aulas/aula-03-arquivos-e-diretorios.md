@@ -34,9 +34,9 @@ Grande parte das atividades realizadas por administradores de sistemas e analist
 
 - Compreender caminhos absolutos e relativos e navegar pela estrutura de diretórios.
 - Criar, copiar, movimentar e excluir arquivos e diretórios com segurança.
-- Localizar arquivos utilizando pesquisa direta (`find`) e indexada (`locate` / `plocate`).
+- Localizar arquivos por pesquisa direta (`find`) e indexada (`locate` / `plocate`).
 - Visualizar, contabilizar e pesquisar conteúdo com `cat`, `less`, `head`, `tail`, `wc` e `grep` (incluindo expressões regulares estendidas).
-- Utilizar pipes (`|`), redirecionamentos (`>`, `>>`, `2>`) e comparação de arquivos (`diff` e `$?`).
+- Usar pipes (`|`), redirecionamentos (`>`, `>>`, `2>`) e comparação de arquivos (`diff` e `$?`).
 - Organizar evidências, classificar registros de eventos, elaborar diagnóstico preliminar e documentar atendimentos técnicos.
 
 ### 1.2. Ambiente utilizado
@@ -465,7 +465,7 @@ find /opt -type f 2> erros-pesquisa.txt
 ```
 
 !!! tip "Validação antes do redirecionamento, risco de sobrescrita e prevenção de duplicação"
-    O shell abre e **trunca** o arquivo de destino do operador `>` **antes mesmo** de o comando começar a ler os dados — por isso, **nunca** use o arquivo de origem como destino do próprio redirecionamento (`grep ... log > log` apaga o arquivo!). Teste sempre a pesquisa no terminal antes de redirecionar. Já o operador `>>` preserva o conteúdo existente, mas execuções repetidas duplicam linhas; quando quiser regenerar um relatório derivado do zero, confirme o destino e utilize `>`. Quando precisar apenas transformar ou contar a saída sem criar arquivo temporário, prefira o pipe (`|`).
+    O shell abre e trunca o arquivo de destino do operador `>` antes mesmo de o comando começar a ler os dados. Por isso, nunca use o arquivo de origem como destino do próprio redirecionamento (`grep ... log > log` apaga o arquivo). Teste a pesquisa no terminal antes de redirecionar. O operador `>>` preserva o conteúdo existente, mas execuções repetidas duplicam linhas; quando quiser regenerar um relatório do zero, confirme o destino e use `>`. Para apenas transformar ou contar a saída sem criar arquivo temporário, prefira o pipe (`|`).
 
 ### 5.2. Comparação de arquivos (`diff`) e códigos de saída (`$?`)
 
@@ -770,7 +770,7 @@ A aula partiu da estrutura básica de diretórios e permissões estudada nas Aul
 
 ## 11. Consolidação do aprendizado
 
-Ao longo desta aula, foram consolidadas competências essenciais para o dia a dia de administração Linux: manipular a estrutura de arquivos com segurança, extrair rapidamente informações relevantes de logs usando `find`, `grep`, pipes e redirecionamentos, e conduzir uma investigação estruturada sem alterar a evidência original nem concluir hipóteses sem comprovação.
+Esta aula reuniu manipulação segura de arquivos, extração de informações em logs com `find`, `grep`, pipes e redirecionamentos, além de investigação estruturada preservando a evidência original e separando hipóteses de causas confirmadas.
 
 Resumo dos principais comandos estudados: `pwd`, `cd`, `ls`, `mkdir`, `touch`, `cp`, `mv`, `rm`, `rmdir`, `find`, `locate`, `updatedb`, `cat`, `less`, `head`, `tail`, `grep`, `wc`, `echo`, `tee` e `diff` (consultar [Catálogo de comandos](../comandos/catalogo-de-comandos.md)).
 

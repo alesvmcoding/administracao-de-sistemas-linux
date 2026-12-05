@@ -268,7 +268,7 @@ pie showData
 
     O Chamado 008 apresenta uma investigação estruturada de eventos registrados em um servidor Linux, envolvendo falhas de conexão com banco de dados, autenticação e execução de backup.
 
-    Também foram identificados alertas relacionados à utilização de memória e ao armazenamento.
+    Também foram identificados alertas relacionados ao uso de memória e ao armazenamento.
 
 ### Resultados da investigação
 
@@ -323,7 +323,7 @@ flowchart TD
 
 ## 8. Metodologia de atendimento
 
-Os chamados são desenvolvidos utilizando uma metodologia estruturada de atendimento técnico, adaptada ao contexto de cada atividade.
+Os chamados seguem uma sequência estruturada de atendimento técnico, adaptada ao contexto de cada atividade.
 
 ```mermaid
 flowchart TD
@@ -369,7 +369,7 @@ Todos os chamados seguem o modelo canônico definido em `PADROES.md`, estruturad
 
 - Identificar corretamente o ambiente antes de realizar alterações.
 - Confirmar o escopo da solicitação.
-- Utilizar privilégios administrativos somente quando necessário.
+- Usar privilégios administrativos somente quando necessário.
 - Aplicar o princípio do menor privilégio.
 - Preservar informações e evidências.
 - Validar os resultados após cada procedimento.

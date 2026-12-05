@@ -8,7 +8,7 @@ Nenhum incidente histórico completo (com transcrição integral de terminal do 
 
 ## 2. Como pensar um troubleshooting Linux (Aulas 01 a 04)
 
-Administrar servidores Linux com segurança significa **investigar antes de alterar**. Em qualquer incidente real, o administrador pensa por camadas — partindo do contexto do servidor e das evidências objetivas até chegar à causa raiz, sem reiniciar serviços às cegas ou aplicar permissões inseguras para "fazer funcionar".
+Administrar servidores Linux com segurança exige investigar antes de alterar. Em qualquer incidente real, o administrador atua por camadas, partindo do contexto do servidor e das evidências objetivas até chegar à causa raiz, sem reiniciar serviços às cegas ou aplicar permissões inseguras para "fazer funcionar".
 
 ### 2.1. Fluxo mental de investigação
 
@@ -147,7 +147,7 @@ mkdir: cannot create directory: Permission denied
 
 #### Causa identificada
 
-Utilização de um caminho absoluto iniciado por / quando o objetivo era criar um diretório dentro da pasta pessoal do usuário.
+Uso de um caminho absoluto iniciado por / quando o objetivo era criar um diretório dentro da pasta pessoal do usuário.
 
 Exemplo incorreto:
 
@@ -168,7 +168,7 @@ ls -ld ~
 
 #### Solução
 
-Utilizar o caminho correspondente ao diretório pessoal:
+Usar o caminho correspondente ao diretório pessoal:
 
 ```bash
 mkdir -p ~/lab_arquivos
@@ -193,10 +193,10 @@ ls -R ~/lab_arquivos
 
 - Confirmar o caminho antes da criação.
 - Diferenciar caminhos absolutos e relativos.
-- Evitar utilizar sudo apenas para contornar erros de localização.
+- Evitar usar sudo apenas para contornar erros de localização.
 
 !!! warning "Atenção"
-    A utilização de sudo pode permitir a criação de uma estrutura em um local incorreto sem resolver a causa original do problema.
+    Usar sudo pode permitir a criação de uma estrutura em um local incorreto sem resolver a causa original do problema.
 
 ---
 
@@ -257,7 +257,7 @@ sudo cat /caminho/protegido/status.txt
 
 - Compreender como o shell processa redirecionamentos.
 - Validar o proprietário e as permissões do destino.
-- Utilizar privilégios administrativos somente quando necessário.
+- Usar privilégios administrativos somente quando necessário.
 
 ---
 
@@ -320,7 +320,7 @@ O arquivo não é localizado no diretório esperado após a execução do comand
 
 #### Causa identificada
 
-Utilização de um destino relativo incorreto.
+Uso de um destino relativo incorreto.
 
 Exemplo:
 
@@ -423,7 +423,7 @@ wc -l eventos-criticos.txt
 
 #### Prevenção
 
-- Utilizar autocompletar com Tab.
+- Usar autocompletar com Tab.
 - Padronizar nomes de arquivos.
 - Conferir extensões.
 - Evitar espaços e caracteres desnecessários.
@@ -441,7 +441,7 @@ O comando retorna um erro relacionado ao argumento do parâmetro -type.
 
 #### Causa identificada
 
-Utilização de extensões ou nomes de arquivos como argumento do parâmetro -type.
+Uso de extensões ou nomes de arquivos como argumento do parâmetro -type.
 
 Exemplo incorreto:
 
@@ -459,7 +459,7 @@ find --help
 
 #### Solução
 
-Utilizar -type para definir o tipo de recurso e -name para definir o padrão de nome.
+Usar -type para definir o tipo de recurso e -name para definir o padrão de nome.
 
 ```bash
 find . -type f -name "*.bak"
@@ -650,7 +650,7 @@ cat sistema-original.log
 grep -E "ERROR|WARNING" sistema-original.log
 ```
 
-Também é possível utilizar Ctrl+D para indicar o fim da entrada, conforme o contexto.
+Também é possível usar Ctrl+D para indicar o fim da entrada, conforme o contexto.
 
 #### Prevenção
 
@@ -752,7 +752,7 @@ grep -e "ERROR" -e "WARNING" sistema-original.log
 | [0-9] | Um caractere numérico |
 | ERROR ou WARNING com operador de alternância | Alternativa entre palavras completas |
 
-Utilizar expressões regulares estendidas quando houver necessidade de combinar múltiplos padrões.
+Usar expressões regulares estendidas quando houver necessidade de combinar múltiplos padrões.
 
 ---
 
@@ -887,7 +887,7 @@ invalid option
 
 #### Causa identificada
 
-Utilização de um parâmetro inexistente para realizar a contagem de linhas.
+Uso de um parâmetro inexistente para realizar a contagem de linhas.
 
 Exemplo incorreto:
 
@@ -1091,7 +1091,7 @@ Resultado esperado no laboratório:
 
 #### Prevenção
 
-Utilizar uma única pesquisa para preservar a ordem original dos registros.
+Usar uma única pesquisa para preservar a ordem original dos registros.
 
 !!! note "Ordem cronológica"
     O grep preserva a ordem das linhas do arquivo pesquisado.

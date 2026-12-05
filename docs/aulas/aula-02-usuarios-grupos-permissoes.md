@@ -124,10 +124,7 @@ getent group monitoramento
 | `-G` | Definir lista de grupos suplementares |
 | `-aG` | Acrescentar grupos suplementares |
 
-A utilização de `-G` sem `-a` substitui a lista de
-grupos suplementares existentes.
-
-O grupo principal não é alterado pelo parâmetro `-G`.
+Usar `-G` sem `-a` substitui a lista de grupos suplementares existentes, sem alterar o grupo principal.
 
 ### 3.8. Remoção de grupo suplementar
 
@@ -211,9 +208,9 @@ Proprietário  Grupo   Outros
 ### 4.5. Como pensar e escolher permissões (boas práticas)
 
 - **Como calcular qualquer permissão de cabeça:** some os valores de cada dígito (`r=4`, `w=2`, `x=1`) para **Proprietário**, **Grupo** e **Outros**. Por exemplo, em um diretório compartilhado onde o dono administra tudo (`4+2+1 = 7`), a equipe apenas consulta (`4+0+1 = 5`) e terceiros não entram (`0`), o resultado natural é **`750`**. Para os arquivos internos que a equipe só deve ler (`4+0+0 = 4`) e o dono editar (`4+2+0 = 6`), o resultado é **`640`** (arquivos comuns de texto/relatório não precisam de `x`).
-- **Por que `chmod 777` é um erro grave:** libera leitura, escrita e execução para **qualquer usuário ou conta de serviço** no servidor, anulando o isolamento do sistema e criando risco direto de adulteração, vazamento ou execução indevida.
+- **Por que `chmod 777` é um erro grave:** libera leitura, escrita e execução para qualquer usuário ou conta de serviço no servidor, anulando o isolamento do sistema e criando risco direto de adulteração, vazamento ou execução indevida.
 - Aplicar sempre o princípio do menor privilégio e conceder somente os acessos necessários.
-- Utilizar grupos para organizar acessos por equipe.
+- Usar grupos para organizar acessos por equipe.
 - Validar as permissões após alterações usando a identidade real do usuário afetado (sem `sudo`).
 - Considerar os impactos sobre aplicações e serviços antes de alterar permissões existentes.
 
@@ -254,15 +251,9 @@ especiais e demais restrições.
 
 ### 5.4. Conceito fundamental
 
-Um usuário pode excluir ou renomear um arquivo sem possuir
-permissão de escrita no próprio arquivo.
+Um usuário pode excluir ou renomear um arquivo mesmo sem permissão de escrita no próprio arquivo, pois essas operações dependem das permissões do diretório que o contém.
 
-A exclusão e a renomeação dependem das permissões do
-diretório que contém o arquivo.
-
-A permissão `x` em um diretório significa travessia.
-
-Ela não concede execução automática aos arquivos internos.
+Em um diretório, a permissão `x` significa travessia e não concede execução automática aos arquivos internos.
 
 ### 5.5. Comparação de cenários
 
@@ -338,9 +329,7 @@ Para consultar o diretório atual:
 pwd
 ```
 
-A utilização de caminhos absolutos durante procedimentos
-administrativos ajuda a evitar alterações em arquivos
-diferentes daqueles que deveriam ser modificados.
+Usar caminhos absolutos em rotinas administrativas evita alterações em arquivos diferentes dos pretendidos.
 
 ### 6.6. Redirecionamento de conteúdo
 
@@ -382,7 +371,7 @@ Quando um usuário relata erro de acesso a um arquivo ou diretório, siga sempre
 1. **Quem é o usuário e quais são seus grupos ativos na sessão?** (`whoami`, `id` dentro da sessão afetada — lembrando que novos grupos exigem nova sessão).
 2. **O usuário consegue atravessar todos os diretórios pai até chegar ao arquivo?** (`ls -ld` nos diretórios do caminho — sem `x` no diretório, não há acesso ao conteúdo).
 3. **Quem é o proprietário e qual é o grupo proprietário do recurso?** (`ls -ld` no diretório e `ls -l` no arquivo).
-4. **Qual categoria de permissão se aplica?** O kernel aplica **a primeira categoria correspondente**: se o usuário é o proprietário, valem os 3 primeiros bits; senão, se pertence ao grupo proprietário, valem os 3 bits do meio; caso contrário, valem os 3 últimos bits (*outros*).
+4. **Qual categoria de permissão se aplica?** O kernel aplica a primeira categoria correspondente: se o usuário é o proprietário, valem os 3 primeiros bits; senão, se pertence ao grupo proprietário, valem os 3 bits do meio; caso contrário, valem os 3 últimos bits (*outros*).
 5. **A operação depende do arquivo ou do diretório?** Ler/modificar conteúdo depende de `r`/`w` no **arquivo**; criar, renomear ou excluir depende de `w+x` no **diretório**.
 
 ## 7. Módulo 05 — Revogação de acessos
@@ -674,7 +663,7 @@ ls -la
 
 **Orientação**
 
-Utilizar caminhos absolutos durante testes de validação.
+Usar caminhos absolutos durante testes de validação.
 
 **Aprendizado**
 
@@ -1031,7 +1020,7 @@ e controle de acessos.
 |---|---|
 | Identidade | Compreensão da estrutura de usuários, UID e GID |
 | Grupos | Diferenciação entre grupos principais e suplementares |
-| Privilégios | Compreensão da utilização do sudo |
+| Privilégios | Uso do `sudo` com menor privilégio |
 | Permissões | Interpretação de permissões numéricas e simbólicas |
 | Diretórios | Compreensão das permissões de travessia e escrita |
 | Arquivos | Validação de leitura, escrita, criação e exclusão |
@@ -1063,20 +1052,7 @@ e controle de acessos.
 
 ## 12. Consolidação do aprendizado
 
-Os exercícios e laboratórios permitiram desenvolver
-maior autonomia na administração de usuários,
-grupos e permissões, com foco no princípio do
-menor privilégio, na investigação de falhas e na
-validação dos procedimentos executados.
-
-A prática de revogação de acessos reforçou a importância
-de verificar a conta, os grupos, as sessões e os
-processos, preservando os dados quando necessário.
-
-Os cenários trabalhados contribuíram para desenvolver
-uma abordagem mais estruturada de troubleshooting,
-priorizando a identificação da causa antes da aplicação
-de alterações no ambiente.
+Os exercícios e laboratórios reforçaram o princípio do menor privilégio, a investigação de causas antes de alterar permissões e a validação de resultados com a identidade real do usuário afetado. Na revogação de acessos, a prática mostrou a necessidade de verificar conta, grupos, sessões e processos mantendo a preservação dos dados quando exigido.
 
 ## 13. Observação documental
 

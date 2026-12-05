@@ -20,7 +20,7 @@
 
 Configurar um diretório de monitoramento, permitindo que os integrantes do grupo consultem relatórios, sem autorização para modificar ou excluir os arquivos.
 
-O cenário busca reproduzir uma necessidade corporativa de compartilhamento controlado de informações, aplicando o princípio do menor privilégio e restringindo operações não autorizadas.
+Este cenário reproduz o compartilhamento controlado de arquivos entre equipes, aplicando o menor privilégio e bloqueando gravações ou exclusões indevidas.
 
 ## 4. Requisitos
 
@@ -507,9 +507,7 @@ Sessões existentes podem manter as associações de grupos anteriores até que 
 
 ## 13. Aprendizados técnicos
 
-O cenário contribui para a compreensão da relação entre identidade, propriedade e permissões em sistemas Linux.
-
-A configuração adequada desses elementos permite disponibilizar informações para determinados grupos sem conceder privilégios desnecessários.
+Definir proprietário, grupo e modos adequados (`750` no diretório e `640` no arquivo) permite compartilhar relatórios para leitura sem expor os arquivos a alterações ou exclusões.
 
 ### 13.1. Evolução do conhecimento
 
@@ -543,7 +541,7 @@ Os conhecimentos trabalhados neste cenário podem ser aplicados em atividades co
 - Aplicar o princípio do menor privilégio.
 - Utilizar grupos para organizar acessos.
 - Evitar permissões excessivas.
-- Evitar a utilização indiscriminada de `chmod 777`.
+- Evitar o uso indiscriminado de `chmod 777`.
 - Validar proprietários e grupos antes de alterar permissões.
 - Realizar testes utilizando a identidade do usuário afetado.
 - Documentar as alterações realizadas.
@@ -551,17 +549,9 @@ Os conhecimentos trabalhados neste cenário podem ser aplicados em atividades co
 
 ## 14. Observação documental
 
-Este chamado foi reconstruído com base nos conteúdos estudados durante a Aula 02.
+Este chamado foi reconstruído com base nos conteúdos da Aula 02; embora o ambiente `lab_monitoramento` e o arquivo `relatorio.txt` constem no histórico geral do laboratório, a associação ao Chamado 004 é provisória.
 
-O ambiente `lab_monitoramento` e o arquivo `relatorio.txt` constam no histórico geral do laboratório.
-
-A associação desse cenário ao Chamado 004 é provisória.
-
-Os comandos, fluxogramas, procedimentos complementares e resultados apresentados possuem finalidade educacional.
-
-Os resultados esperados não representam evidências recuperadas do chamado original.
-
-Todos os cenários são desenvolvidos em ambiente de laboratório.
+Os comandos, fluxogramas e resultados esperados têm finalidade educacional em ambiente de laboratório e não representam evidências recuperadas do chamado original.
 
 ---
 

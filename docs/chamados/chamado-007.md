@@ -246,9 +246,7 @@ sudo ls -la /home/teste01
 
 ## 10. Aprendizados técnicos
 
-O laboratório permitiu consolidar a compreensão das permissões Linux e sua aplicação em cenários de administração de infraestrutura.
-
-Os testes realizados demonstraram que as permissões de um arquivo e as permissões do diretório que o contém possuem responsabilidades distintas: um usuário pode estar impedido de modificar diretamente o conteúdo de um arquivo, mas possuir autorização para renomeá-lo ou excluí-lo dependendo das permissões atribuídas ao diretório.
+Os testes comprovaram na prática que as permissões de um arquivo e as permissões do diretório que o contém têm responsabilidades distintas: um usuário pode estar impedido de alterar o conteúdo de um arquivo e, ainda assim, conseguir renomeá-lo ou excluí-lo conforme as permissões do diretório.
 
 ### 10.1. Evolução do conhecimento
 

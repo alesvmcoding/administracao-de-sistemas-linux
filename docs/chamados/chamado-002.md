@@ -23,7 +23,7 @@
 
 Validar a conectividade de um servidor Linux e configurar o acesso remoto por meio do protocolo SSH.
 
-O cenário busca reproduzir atividades de diagnóstico de rede e configuração de acesso remoto, permitindo identificar possíveis falhas de comunicação e estabelecer uma conexão administrativa com o servidor.
+Este cenário reproduz o diagnóstico de rede e a configuração do acesso remoto para isolar falhas de comunicação e habilitar a administração via SSH.
 
 ## 4. Requisitos
 
@@ -352,11 +352,7 @@ Detectar falha de DNS pelo `ping` é apenas o ponto de partida. A resolução pr
 
 ## 13. Aprendizados técnicos
 
-O cenário contribui para o desenvolvimento de uma abordagem estruturada de diagnóstico de conectividade em servidores Linux.
-
-A realização de testes progressivos permite investigar diferentes pontos da comunicação, desde a configuração local até o acesso a redes externas e a resolução de nomes.
-
-A configuração do OpenSSH também estabelece uma base para atividades de administração remota de servidores.
+Os testes em camadas isolam rapidamente se a falha está na pilha local, no gateway, no roteamento externo ou no DNS, enquanto a configuração do OpenSSH estabelece a base da administração remota.
 
 ### 13.1. Conceitos trabalhados
 
@@ -384,15 +380,9 @@ A configuração do OpenSSH também estabelece uma base para atividades de admin
 
 ## 14. Observação documental
 
-Este chamado foi reconstruído com base nos conteúdos estudados durante a Aula 01.
+Este chamado foi reconstruído com base nos conteúdos da Aula 01 e nas configurações recuperadas do laboratório; as evidências originais de terminal não foram recuperadas integralmente.
 
-A configuração do laboratório foi recuperada do histórico geral de estudos.
-
-As evidências originais deste chamado não foram recuperadas integralmente.
-
-Os procedimentos, fluxogramas e resultados esperados possuem finalidade educacional e não representam novas evidências de execução.
-
-Todos os cenários são desenvolvidos em ambiente de laboratório.
+Os procedimentos, fluxogramas e resultados esperados têm finalidade educacional em ambiente de laboratório e não representam novas evidências de execução.
 
 ---
 

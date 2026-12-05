@@ -52,7 +52,7 @@ No cotidiano de suporte técnico e infraestrutura, esses três pilares atuam em 
 
 ### 2.1. Para que serve entender processos no suporte e na infraestrutura
 
-Todo programa, comando ou serviço em execução no Linux corresponde a um ou mais processos gerenciados pelo kernel. Em incidentes reais de suporte técnico — como servidor lento, memória esgotada, terminal travado ou serviço que não libera uma porta —, saber identificar qual processo está rodando, quem o iniciou, em que estado ele se encontra e quanto de CPU e RAM está consumindo é o primeiro passo para agir sem reiniciar o servidor desnecessariamente.
+Todo programa, comando ou serviço em execução no Linux corresponde a um ou mais processos gerenciados pelo kernel. Em incidentes comuns de suporte (servidor lento, memória esgotada, terminal travado ou serviço que não libera uma porta), identificar qual processo está rodando, quem o iniciou, seu estado e o consumo de CPU e RAM evita reiniciar o servidor sem necessidade.
 
 ### 2.2. Conceitos fundamentais
 
@@ -218,11 +218,11 @@ Uma confusão frequente no início dos estudos é tratar `daemon` e `unit` como 
 | `daemon` | Processo real em execução contínua em segundo plano, atendendo requisições sem vínculo com um terminal interativo | Processo `/usr/sbin/sshd` escutando na porta TCP `22` |
 | `unit` | Definição declarativa (arquivo de configuração) que descreve para o `systemd` como iniciar, parar, recarregar e monitorar um recurso | Arquivo da unidade `ssh.service` gerenciada pelo `systemd` |
 
-Em resumo: o **`daemon`** é o processo que faz o trabalho; a **`unit`** é a ficha técnica que ensina o `systemd` a controlar esse processo (e outros recursos como sockets, timers e pontos de montagem).
+O `daemon` é o processo que executa o serviço; a `unit` é a definição que instrui o `systemd` a controlar esse processo (e outros recursos como sockets, timers e pontos de montagem).
 
 ### 3.2. Inspeção de estado e detecção de falhas
 
-Antes de alterar qualquer serviço em produção ou laboratório, é indispensável inspecionar sua situação atual:
+Antes de alterar qualquer serviço em produção ou laboratório, inspecione primeiro o estado atual:
 
 | Comando | Finalidade | O que observar na saída |
 |---|---|---|
@@ -250,7 +250,7 @@ systemctl is-failed ssh
 
 ### 3.3. Execução atual vs. inicialização no boot (`reload` vs. `restart`)
 
-No `systemd`, **controlar se o serviço está rodando agora** e **configurar se ele sobe automaticamente no próximo boot** são operações independentes:
+No `systemd`, controlar se o serviço está rodando agora e configurar se ele sobe automaticamente no próximo boot são operações independentes:
 
 | Dimensão | Operações | Efeito prático |
 |---|---|---|
@@ -265,7 +265,7 @@ No `systemd`, **controlar se o serviço está rodando agora** e **configurar se 
 | `sudo systemctl restart servico` | Interrompe completamente o processo atual e inicia uma nova instância | Necessário quando o serviço está parado/com falha, quando a unidade não suporta `reload` ou quando a mudança exige reinicialização completa |
 
 !!! danger "Cuidado operacional após falha por mudança de configuração"
-    Quando um serviço entra em falha logo após uma edição de configuração, **não execute `sudo systemctl restart` às cegas repetidamente**. Leia primeiro o `systemctl status` e os logs completos com `journalctl -xeu <servico> --no-pager` para identificar a diretiva inválida ou o erro de permissão/porta. Reiniciar sem corrigir a causa apenas repete a falha e pode agravar a indisponibilidade.
+    Quando um serviço entra em falha logo após uma edição de configuração, não execute `sudo systemctl restart` às cegas repetidamente. Leia primeiro o `systemctl status` e os logs completos com `journalctl -xeu <servico> --no-pager` para identificar a diretiva inválida ou o erro de permissão/porta. Reiniciar sem corrigir a causa apenas repete a falha e pode agravar a indisponibilidade.
 
 ### 3.4. Leitura de logs por unidade com `journalctl`
 
@@ -327,7 +327,7 @@ Durante a prática do Módulo 02 no servidor `LAB-LINUX-01`, foi executado o com
 journalctl -u ssh -n 15 --no-pager
 ```
 
-Na saída real observada no laboratório, foram identificados três marcos operacionais fundamentais para leitura de histórico de serviços:
+Na saída real observada no laboratório, foram identificados três marcos operacionais para leitura de histórico de serviços:
 
 | Evidência observada no `LAB-LINUX-01` | Interpretação técnica |
 |---|---|
@@ -356,7 +356,7 @@ Em distribuições baseadas em Debian e Ubuntu, o `apt` atua como interface de a
 
 ### 4.2. Consulta de pacotes com `apt policy`
 
-Antes de instalar ou atualizar um software — ou ao diagnosticar conflitos de versão —, o comando `apt policy` mostra de forma objetiva o que está instalado, qual versão candidata seria instalada e de qual repositório ela provém:
+Antes de instalar ou atualizar um software, ou ao diagnosticar conflitos de versão, o comando `apt policy` mostra de forma objetiva o que está instalado, qual versão candidata seria instalada e de qual repositório ela provém:
 
 ```bash
 apt policy tree
@@ -630,9 +630,9 @@ A conclusão dos três módulos da Aula 04 consolidou uma visão operacional int
 
 ### 9.1. Como pensar como administrador Linux na Aula 04
 
-- **Processo consumindo muito recurso ou travado?** Confirme `PID`, `PPID` e `CMD` primeiro (`ps`/`top`/`htop`). Se pertencer a um serviço do `systemd`, administre via `systemctl` em vez de matar o processo avulso; se for processo avulso, tente `kill PID` (`SIGTERM`) antes de `kill -9 PID` (`SIGKILL`).
-- **Serviço falhou após manutenção?** Nunca dê `restart` em loop às cegas. Leia `systemctl status` e `journalctl -xeu <unidade> --no-pager`, localize e corrija a configuração, valide sintaxe (ex.: `sudo sshd -t`), suba o serviço (`reload` se ativo, `restart` se parado/em falha) e confirme `is-active` + `is-enabled`.
-- **Vai instalar, atualizar ou remover um pacote?** Atualize o índice (`sudo apt update`), consulte origem e versão (`apt policy`), leia a lista de dependências antes de confirmar, escolha conscientemente entre `remove` (mantém configs) e `purge` (apaga configs) e só rode `sudo apt autoremove` após revisar os pacotes listados.
+- **Processo com alto consumo ou travado:** confirme `PID`, `PPID` e `CMD` primeiro (`ps`/`top`/`htop`). Se pertencer a um serviço do `systemd`, administre via `systemctl` em vez de encerrar o processo avulso; para processos avulsos, tente `kill PID` (`SIGTERM`) antes de `kill -9 PID` (`SIGKILL`).
+- **Serviço em falha após manutenção:** não repita `restart` em loop às cegas. Leia `systemctl status` e `journalctl -xeu <unidade> --no-pager`, localize e corrija a configuração, valide a sintaxe (ex.: `sudo sshd -t`), suba o serviço (`reload` se ativo, `restart` se parado/em falha) e confirme `is-active` + `is-enabled`.
+- **Instalação, atualização ou remoção de pacote:** atualize o índice (`sudo apt update`), consulte origem e versão (`apt policy`), leia a lista de dependências antes de confirmar, escolha entre `remove` (mantém configs) e `purge` (apaga configs) e só rode `sudo apt autoremove` após revisar os pacotes listados.
 
 ---
 

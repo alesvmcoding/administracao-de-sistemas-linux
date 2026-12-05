@@ -20,7 +20,7 @@
 
 Realizar o levantamento das informações de um servidor Linux, identificando suas características e recursos computacionais.
 
-O cenário busca reproduzir uma atividade de diagnóstico inicial de infraestrutura, permitindo conhecer as características do ambiente antes de realizar intervenções administrativas.
+Este cenário reproduz o diagnóstico inicial de infraestrutura para mapear o servidor antes de realizar alterações administrativas.
 
 ## 4. Requisitos
 
@@ -175,9 +175,7 @@ Pouca memória `free` não indica necessariamente falta de memória disponível 
 
 ## 10. Aprendizados técnicos
 
-O cenário contribui para a compreensão dos procedimentos iniciais de diagnóstico de servidores Linux.
-
-O levantamento de informações sobre o sistema operacional, memória, armazenamento, processos e conectividade permite estabelecer uma visão inicial do ambiente antes da investigação de incidentes ou da execução de atividades administrativas.
+O levantamento sistemático de sistema operacional, memória, armazenamento, processos e rede garante visibilidade do ambiente antes de investigar incidentes ou aplicar alterações.
 
 ### 10.1. Evolução do conhecimento
 
@@ -203,13 +201,9 @@ O levantamento de informações sobre o sistema operacional, memória, armazenam
 
 ## 11. Observação documental
 
-Este chamado foi reconstruído retrospectivamente com base nos conteúdos estudados na Aula 01.
+Este chamado foi reconstruído retrospectivamente a partir dos conteúdos estudados na Aula 01, pois o registro original não foi recuperado integralmente.
 
-O registro original não foi recuperado integralmente.
-
-Os procedimentos apresentados possuem finalidade educacional e não representam uma transcrição literal das atividades executadas.
-
-Todos os cenários são desenvolvidos em ambiente de laboratório.
+Os procedimentos apresentados têm finalidade educacional em ambiente de laboratório e não representam transcrição literal das atividades executadas.
 
 ---
 

@@ -19,7 +19,7 @@
 
 Revogar os acessos do usuário `analista01` ao servidor Linux, preservando seus arquivos para possíveis auditorias e continuidade das atividades operacionais.
 
-O cenário busca reproduzir um processo corporativo de desligamento de colaboradores, considerando a necessidade de impedir acessos não autorizados, preservar informações e validar a efetividade das medidas aplicadas.
+Este cenário reproduz o desligamento de um colaborador, bloqueando novos acessos, preservando dados para auditoria e validando cada etapa aplicada.
 
 ## 4. Requisitos
 
@@ -538,9 +538,7 @@ As demais verificações apresentadas neste documento constituem procedimentos t
 
 ## 18. Aprendizados técnicos
 
-O cenário contribui para a compreensão do processo de revogação de acessos em servidores Linux, considerando a necessidade de restringir novas autenticações, remover autorizações e preservar informações.
-
-A revogação deve ser tratada como um conjunto de procedimentos complementares, e não como uma operação isolada.
+Revogar acessos no Linux exige atuar em camadas complementares — bloqueio de senha, expiração da conta, remoção de grupos e checagem de sessões ou processos ativos — em vez de depender de uma ação isolada.
 
 ### 18.1. Evolução do conhecimento
 
@@ -586,17 +584,9 @@ Os conhecimentos trabalhados neste cenário podem ser aplicados em atividades co
 
 ## 19. Observação documental
 
-Este chamado foi reconstruído retrospectivamente com base nos conteúdos estudados durante a Aula 02.
+Este chamado foi reconstruído retrospectivamente com base nos conteúdos da Aula 02; a associação desse cenário ao Chamado 005 permanece provisória.
 
-A associação desse cenário ao Chamado 005 é provisória.
-
-Os comandos, fluxogramas, procedimentos complementares e resultados esperados possuem finalidade educacional e não representam uma transcrição literal das atividades executadas.
-
-As informações recuperadas foram diferenciadas dos procedimentos técnicos de referência.
-
-Não foram inseridas evidências de terminal sem comprovação.
-
-Todos os cenários são desenvolvidos em ambiente de laboratório.
+Os comandos, fluxogramas, orientações complementares e resultados esperados têm finalidade educacional em laboratório e não representam transcrição literal nem evidências de terminal sem comprovação, mantendo as informações recuperadas diferenciadas das referências técnicas.
 
 ---
 

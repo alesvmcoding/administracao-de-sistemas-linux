@@ -49,7 +49,7 @@ flowchart TD
 ### 4.1. Objetivos
 
 - Administrar arquivos e diretórios.
-- Localizar arquivos utilizando diferentes critérios.
+- Localizar arquivos por diferentes critérios.
 - Pesquisar e interpretar conteúdo textual.
 - Trabalhar com pipes e redirecionamentos.
 - Organizar e preservar evidências técnicas.
@@ -79,7 +79,7 @@ flowchart TD
 - [x] Pesquisa por proprietário.
 - [x] Pesquisa por data de modificação.
 - [x] Pesquisa de diretórios vazios.
-- [x] Pesquisa utilizando base indexada.
+- [x] Pesquisa em base indexada.
 - [x] Atualização da base de indexação.
 - [x] Comparação entre find e locate.
 

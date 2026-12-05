@@ -1,6 +1,6 @@
 # Catálogo de comandos
 
-Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos Chamados 001 a 009. A presença no catálogo indica que o comando foi estudado ou utilizado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.
+Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos Chamados 001 a 009. A presença no catálogo indica que o comando foi estudado ou usado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.
 
 ## 1. Identificação e recursos do sistema
 
@@ -228,7 +228,7 @@ mv alertas.txt erros.txt informativos.txt relatorios/
 !!! danger "Operações destrutivas"
     Antes de executar comandos de exclusão, confirme o caminho, o conteúdo e a necessidade da operação.
 
-    Sempre que possível, utilize rm -i ou rmdir.
+    Sempre que possível, use rm -i ou rmdir.
 
 ---
 
@@ -304,7 +304,7 @@ find . -maxdepth 2 -type d
 A opção -maxdepth limita a profundidade da pesquisa a partir do caminho informado.
 
 !!! tip "Pesquisa por extensão"
-    Utilize -name ou -iname para pesquisar extensões.
+    Use -name ou -iname para pesquisar extensões.
 
     O parâmetro -type identifica o tipo do recurso.
 
@@ -411,7 +411,7 @@ Exibe as últimas linhas de um arquivo.
 | `tail -n 20 arquivo.txt` | Exibir as últimas vinte linhas |
 | `tail -f arquivo.log` | Acompanhar novos registros adicionados ao arquivo |
 
-Para interromper o acompanhamento contínuo, utilize Ctrl+C.
+Para interromper o acompanhamento contínuo, use Ctrl+C.
 
 ### wc
 
@@ -494,7 +494,7 @@ grep -e "ERROR" -e "WARNING" sistema.log
 
 ### Pesquisa por classificação do evento
 
-Para o formato de log utilizado no laboratório, também é possível utilizar um padrão mais específico:
+Para o formato de log usado no laboratório, também é possível usar um padrão mais específico:
 
 ```bash
 grep -E "^[0-9]{2}:[0-9]{2} (ERROR|WARNING) " sistema.log
@@ -511,7 +511,7 @@ Esse exemplo complementar considera registros iniciados pelo horário, seguido d
 | 2 | Erro durante a execução |
 
 !!! warning "Interpretação do shell"
-    O operador | deve permanecer dentro das aspas quando utilizado como parte de uma expressão regular.
+    O operador | deve permanecer dentro das aspas quando usado como parte de uma expressão regular.
 
     Fora das aspas, ele é interpretado pelo shell como um pipe.
 
@@ -582,7 +582,7 @@ find /opt -type f > resultado.txt 2>&1
 
     Confirme o caminho e teste a pesquisa antes de realizar o redirecionamento.
 
-    Nunca utilize o próprio arquivo de origem como destino de um redirecionamento que possa sobrescrevê-lo.
+    Nunca use o próprio arquivo de origem como destino de um redirecionamento que possa sobrescrevê-lo.
 
 ---
 
@@ -626,9 +626,9 @@ echo "Conteudo" | sudo tee /caminho/protegido/arquivo.txt
 ```
 
 !!! note "sudo e redirecionamentos"
-    A utilização de sudo antes do echo não eleva automaticamente os privilégios do redirecionamento realizado pelo shell.
+    Colocar sudo antes do echo não eleva automaticamente os privilégios do redirecionamento realizado pelo shell.
 
-    O sudo tee pode ser utilizado quando a escrita administrativa for necessária e autorizada.
+    O sudo tee pode ser usado quando a escrita administrativa for necessária e autorizada.
 
 ---
 
@@ -930,17 +930,17 @@ help cd
 
 ---
 
-## 18. Boas práticas na utilização de comandos
+## 18. Boas práticas no uso de comandos
 
 - Confirmar o diretório atual com `pwd`.
 - Validar arquivos e caminhos antes de realizar alterações.
-- Utilizar aspas em padrões de pesquisa.
+- Usar aspas em padrões de pesquisa.
 - Consultar a documentação quando necessário.
 - Evitar privilégios administrativos desnecessários.
 - Testar pesquisas antes de redirecionar resultados.
 - Validar códigos de saída.
 - Evitar sobrescrita de arquivos de origem.
-- Utilizar operações destrutivas com cautela.
+- Usar operações destrutivas com cautela.
 - Preservar evidências durante investigações.
 - Documentar procedimentos e resultados.
 

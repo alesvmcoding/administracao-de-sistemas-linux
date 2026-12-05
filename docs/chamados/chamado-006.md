@@ -29,7 +29,7 @@ O laboratório simula o ciclo de vida de acesso de um colaborador da equipe de s
 
 - Provisionar o usuário `suporte01` e o grupo `equipe_suporte`.
 - Disponibilizar o diretório `/opt/lab_suporte` e o arquivo `status_servidor.txt` sob propriedade administrativa de `lab_user` e grupo `equipe_suporte`.
-- Validar permissões de leitura e restrições de acesso como `suporte01`.
+- Usar `sudo` somente quando necessário e validar acessos com a conta `suporte01`.
 - Diagnosticar e corrigir inconsistências de grupo proprietário e caminhos relativos durante os testes.
 - Executar a revogação de acessos ao final do ciclo, preservando o diretório pessoal.
 
@@ -156,7 +156,7 @@ ls -la
 
 **Orientação técnica**
 
-Utilizar caminhos absolutos durante testes de validação (ex.: `/opt/lab_suporte/status_servidor.txt`).
+Usar caminhos absolutos durante testes de validação (ex.: `/opt/lab_suporte/status_servidor.txt`).
 
 **Aprendizado**
 

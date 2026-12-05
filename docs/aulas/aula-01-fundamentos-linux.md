@@ -28,9 +28,9 @@
 
 ## 1. Objetivo
 
-Desenvolver conhecimentos fundamentais de administração de servidores Linux, utilizando um ambiente de laboratório para simular situações encontradas no cotidiano de profissionais de suporte técnico e infraestrutura.
+Desenvolver conhecimentos fundamentais de administração de servidores Linux em laboratório, simulando situações comuns do dia a dia de suporte técnico e infraestrutura.
 
-Na prática corporativa, a primeira responsabilidade de um administrador ao conectar-se a um servidor — seja para uma manutenção planejada ou para atender um incidente crítico — é **reconhecer o terreno antes de agir**: confirmar em qual máquina está, com qual usuário, como estão memória, disco e CPU, se a rede e o DNS respondem e se o acesso remoto (SSH) está íntegro. Sem esse levantamento disciplinado, aumenta o risco de executar alterações no servidor errado ou atacar um sintoma sem entender a causa.
+Na prática corporativa, a primeira responsabilidade de um administrador ao conectar-se a um servidor, seja para uma manutenção planejada ou para atender um incidente crítico, é reconhecer o terreno antes de agir: confirmar em qual máquina está, com qual usuário, como estão memória, disco e CPU, se a rede e o DNS respondem e se o acesso remoto (SSH) está íntegro. Sem esse levantamento disciplinado, aumenta o risco de executar alterações no servidor errado ou atacar um sintoma sem entender a causa.
 
 Esta etapa contempla:
 
@@ -179,15 +179,15 @@ ping -c 4 google.com
 
 ### 4.4. Como pensar a sequência de diagnóstico de rede
 
-A lógica do troubleshooting de rede é **partir sempre de dentro para fora** (do próprio servidor até a internet), eliminando uma camada por vez para não perder tempo investigando o ponto errado:
+A lógica do troubleshooting de rede é partir sempre de dentro para fora (do próprio servidor até a internet), eliminando uma camada por vez para não perder tempo investigando o ponto errado:
 
 1. Identificar a interface de rede e confirmar estado `UP` (`ip -br addr`).
 2. Confirmar se há endereço IP atribuído.
 3. Confirmar a existência da rota padrão / gateway (`ip route`).
-4. Testar o loopback (`127.0.0.1`) — valida a pilha TCP/IP local.
-5. Testar o gateway (`10.0.2.2`) — valida a saída para a rede local/NAT.
-6. Testar um endereço IP externo (`8.8.8.8`) — valida roteamento e acesso externo sem depender de DNS.
-7. Testar um nome de domínio (`google.com` e `resolvectl query` / `getent hosts`) — valida resolução de nomes (DNS).
+4. Testar o loopback (`127.0.0.1`): valida a pilha TCP/IP local.
+5. Testar o gateway (`10.0.2.2`): valida a saída para a rede local/NAT.
+6. Testar um endereço IP externo (`8.8.8.8`): valida roteamento e acesso externo sem depender de DNS.
+7. Testar um nome de domínio (`google.com` e `resolvectl query` / `getent hosts`): valida resolução de nomes (DNS).
 
 ### 4.5. Diagnóstico e tratativa de possíveis problemas de DNS
 
@@ -229,7 +229,7 @@ ping -c 4 google.com
 
 ## 5. Gerenciamento de pacotes
 
-O gerenciamento de pacotes foi estudado utilizando o APT,
+O gerenciamento de pacotes foi estudado usando o APT,
 disponível em distribuições baseadas no Debian, como o Ubuntu.
 
 ### 5.1. Comandos estudados
@@ -430,16 +430,16 @@ diretórios do sistema de arquivos Linux.
 | `/usr` | Programas e recursos do sistema |
 | `/opt` | Aplicações e recursos adicionais |
 
-O conhecimento dessa estrutura acelera drasticamente a resposta a incidentes: quando um serviço apresenta erro de comportamento, o administrador vai direto a `/etc` (configurações) e `/var/log` (registros); quando uma aplicação de terceiros precisa de manutenção, verifica `/opt`; quando há suspeita de disco cheio por arquivos temporários ou logs, avalia `/tmp` e `/var/log`.
+Conhecer essa estrutura acelera a resposta a incidentes: quando um serviço apresenta erro de comportamento, o administrador vai direto a `/etc` (configurações) e `/var/log` (registros); quando uma aplicação de terceiros precisa de manutenção, verifica `/opt`; quando há suspeita de disco cheio por arquivos temporários ou logs, avalia `/tmp` e `/var/log`.
 
 ### 9.1. Como pensar como administrador Linux na Aula 01
 
 Ao encerrar esta etapa, o modelo mental consolidado para qualquer atendimento inicial segue quatro perguntas em ordem:
 
-1. **Onde estou e quem sou?** (`hostname`, `whoami`, `id`, `cat /etc/os-release`) — garante contexto antes de mexer no sistema.
-2. **O servidor tem recursos saudáveis?** (`free -h`, `df -h /`, `uptime`, `top`) — verifica se falta RAM (`available`), disco (`Use%`) ou CPU antes de culpar a aplicação.
-3. **A comunicação de rede e DNS está íntegra?** (`ip -br addr`, `ip route`, `ping` progressivo, `resolvectl status`/`query`, `getent hosts`) — isola exatamente em qual camada a comunicação para.
-4. **O serviço está ativo, habilitado e escutando na porta certa?** (`systemctl status`/`is-active`/`is-enabled`, `sudo ss -tlnp`) — separa falhas internas do serviço de falhas de rede/NAT.
+1. **Onde estou e quem sou?** (`hostname`, `whoami`, `id`, `cat /etc/os-release`): garante contexto antes de mexer no sistema.
+2. **O servidor tem recursos saudáveis?** (`free -h`, `df -h /`, `uptime`, `top`): verifica se falta RAM (`available`), disco (`Use%`) ou CPU antes de culpar a aplicação.
+3. **A comunicação de rede e DNS está íntegra?** (`ip -br addr`, `ip route`, `ping` progressivo, `resolvectl status`/`query`, `getent hosts`): isola exatamente em qual camada a comunicação para.
+4. **O serviço está ativo, habilitado e escutando na porta certa?** (`systemctl status`/`is-active`/`is-enabled`, `sudo ss -tlnp`): separa falhas internas do serviço de falhas de rede/NAT.
 
 ## 10. Troubleshooting
 
@@ -461,7 +461,7 @@ fazendo com que aguardasse dados pela entrada padrão.
 
 **Solução**
 
-Utilizar `Ctrl+C` ou `Ctrl+D` para encerrar a operação.
+Usar `Ctrl+C` ou `Ctrl+D` para encerrar a operação.
 
 **Aprendizado**
 
@@ -651,7 +651,7 @@ execução de comandos administrativos fundamentais.
 
 | Conhecimento | Evolução |
 |---|---|
-| Identificação do ambiente | Utilização dos comandos fundamentais de identificação |
+| Identificação do ambiente | Uso dos comandos básicos de identificação |
 | Memória RAM | Compreensão da diferença entre `free` e `available` |
 | Armazenamento | Identificação da utilização do sistema de arquivos |
 | Processos | Consulta de processos e consumo de recursos |
@@ -659,19 +659,12 @@ execução de comandos administrativos fundamentais.
 | DNS | Identificação de possíveis falhas de resolução |
 | Pacotes | Diferenciação entre atualização de índices e pacotes |
 | Serviços | Compreensão dos estados e da inicialização automática |
-| SSH | Configuração e utilização de acesso remoto |
+| SSH | Configuração e uso de acesso remoto |
 | Troubleshooting | Investigação de erros de sintaxe e configuração |
 
 ### 13.5. Resultado do aprendizado
 
-Ao concluir esta etapa, foi possível consolidar os
-conhecimentos fundamentais de administração Linux
-e desenvolver maior autonomia na identificação
-de ambientes e execução de procedimentos básicos.
-
-A evolução foi acompanhada por revisões, exercícios
-e atividades práticas, permitindo identificar
-dificuldades e trabalhar continuamente na sua correção.
+Esta etapa consolidou a identificação de servidores, análise de memória (`available`) e disco, diagnóstico em camadas de rede e configuração básica de SSH e `systemd`. As dificuldades iniciais com sintaxe e leitura de indicadores foram tratadas com prática em laboratório e revisão.
 
 ## 14. Observação documental
 

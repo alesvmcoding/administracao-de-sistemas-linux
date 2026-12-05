@@ -2,15 +2,15 @@
 
 <div class="linux-hero" markdown="1">
 <div class="linux-hero__bar">
-<div class="linux-hero__dots"><span></span><span></span><span></span></div>
+<div class="linux-hero__dots" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="linux-hero__title">lab_user@LAB-LINUX-01:~/docs — bash</div>
 <div class="linux-hero__badge">ACTIVE</div>
 </div>
 <div class="linux-hero__body" markdown="1">
 <div class="linux-hero__main" markdown="1">
 <div class="linux-hero__prompt"><span class="linux-prompt-user">lab_user@LAB-LINUX-01</span><span class="linux-prompt-sep">:</span><span class="linux-prompt-path">~/docs</span><span class="linux-prompt-sep">$</span><span class="linux-prompt-cmd">neofetch --lab</span></div>
-<p class="linux-hero__tagline">Da linha de comando à operação em infraestrutura Linux.</p>
-<p class="linux-hero__desc">Bem-vindo ao portal de documentação do projeto de Administração de Sistemas Linux. Este projeto tem como objetivo desenvolver conhecimentos em administração de servidores, infraestrutura de TI e suporte técnico, utilizando atividades práticas e simulações de situações encontradas em ambientes corporativos.</p>
+<p class="linux-hero__tagline">Aulas, laboratórios e chamados práticos em Ubuntu Server.</p>
+<p class="linux-hero__desc">Portal de documentação do projeto Administração de Sistemas Linux. Reúne aulas, laboratórios práticos, simulações de chamados, catálogo de comandos e base de troubleshooting voltados a servidores Linux, infraestrutura de TI e suporte técnico.</p>
 <div class="linux-hero__actions" markdown="1">
 [:material-console-line: Iniciar trilha de aulas](aulas/aula-01-fundamentos-linux.md){ .linux-btn .linux-btn--primary }
 [:material-code-greater-than: Catálogo de comandos](comandos/catalogo-de-comandos.md){ .linux-btn .linux-btn--secondary }
@@ -67,7 +67,7 @@
 
     ---
 
-    Referência de comandos Linux, parâmetros e exemplos de utilização.
+    Referência de comandos Linux, parâmetros e exemplos de uso.
 
     [:octicons-arrow-right-24: Consultar comandos](comandos/catalogo-de-comandos.md)
 
@@ -93,7 +93,7 @@
 
 ### Aula 01 — Fundamentos Linux
 
-Identificação do sistema operacional, estrutura de diretórios, recursos computacionais, configuração de rede, conectividade e acesso remoto utilizando SSH.
+Identificação do sistema operacional, estrutura de diretórios, recursos computacionais, configuração de rede, conectividade e acesso remoto com SSH.
 
 [Consultar Aula 01 :material-arrow-right:](aulas/aula-01-fundamentos-linux.md)
 
@@ -146,7 +146,7 @@ flowchart TD
 
 ## Metodologia de aprendizagem
 
-O projeto utiliza uma metodologia orientada à prática, na qual os conhecimentos adquiridos são aplicados em situações simuladas de atendimento técnico.
+O projeto segue uma abordagem prática: cada tema teórico é aplicado em laboratório e em simulações de atendimento técnico.
 
 ```mermaid
 flowchart TD
@@ -186,10 +186,10 @@ Os chamados documentam situações práticas relacionadas à administração de 
 - Localização de arquivos de log.
 - Coleta e preservação de evidências.
 - Organização de arquivos e diretórios.
-- Classificação de eventos utilizando grep.
-- Utilização de expressões regulares estendidas.
+- Classificação de eventos com `grep`.
+- Uso de expressões regulares estendidas.
 - Geração de relatórios técnicos.
-- Comparação de arquivos utilizando diff.
+- Comparação de arquivos com `diff`.
 - Validação do conteúdo das evidências.
 - Elaboração de diagnóstico preliminar.
 - Documentação do atendimento.
@@ -246,14 +246,14 @@ flowchart TD
 
 - :material-source-branch: **Versionamento**
 
-    Organização e manutenção da documentação utilizando Git e GitHub.
+    Organização e manutenção da documentação com Git e GitHub.
 
 </div>
 
 ## Boas práticas
 
 - Aplicação do princípio do menor privilégio.
-- Utilização consciente de permissões administrativas.
+- Uso consciente de permissões administrativas.
 - Validação de comandos antes da execução.
 - Preservação de evidências.
 - Organização de relatórios técnicos.
@@ -276,12 +276,8 @@ Os conhecimentos desenvolvidos neste projeto servirão como base para o aprofund
 
 ## Sobre as evidências
 
-Todas as atividades são realizadas em ambiente de laboratório, utilizando cenários e dados simulados.
-
-Quando necessário, o ambiente é reconstruído para garantir a continuidade dos estudos. As reconstruções funcionais não representam a recuperação integral dos registros históricos originais.
+Todas as atividades ocorrem em ambiente de laboratório, com cenários e dados simulados. Quando necessário, o ambiente é reconstruído para dar continuidade aos estudos; essas reconstruções funcionais não recuperam integralmente os registros históricos originais.
 
 ---
-
-**Administração de Sistemas Linux — Da teoria à prática.**
 
 [Consultar repositório no GitHub :material-github:](https://github.com/alesvmcoding/administracao-de-sistemas-linux)

@@ -1,6 +1,6 @@
 # Padrões e Templates Documentais
 
-Este documento define a estrutura canônica de todos os arquivos Markdown do repositório **Administração de Sistemas Linux**, garantindo consistência visual, navegação funcional no MkDocs Material e integridade documental.
+Este documento define a estrutura padrão de todos os arquivos Markdown do repositório **Administração de Sistemas Linux**, para manter o layout, a navegação no MkDocs Material e a integridade documental consistentes.
 
 ---
 

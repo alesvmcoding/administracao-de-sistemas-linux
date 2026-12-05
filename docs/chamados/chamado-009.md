@@ -19,7 +19,7 @@
 
 Após uma manutenção de configuração em um servidor Linux (`LAB-LINUX-01`), o serviço `ssh.service` apresentou falha e deixou de aceitar conexões remotas, comprometendo o acesso administrativo via SSH.
 
-O atendimento simulado tem como foco aplicar um método seguro e estruturado de investigação no `systemd`: inspecionar o estado atual da unidade e consultar os logs detalhados no `journalctl` **antes** de executar `sudo systemctl restart ssh` às cegas, identificar e corrigir a causa da falha, escolher adequadamente entre `reload` e `restart`, e validar tanto a execução ativa quanto a inicialização automática no boot.
+Este atendimento aplica a sequência de diagnóstico no `systemd`: inspecionar o estado atual da unidade e consultar os logs detalhados no `journalctl` antes de executar `sudo systemctl restart ssh` às cegas, identificar e corrigir a causa da falha, escolher entre `reload` e `restart`, e validar tanto a execução ativa quanto a inicialização automática no boot.
 
 ## 4. Requisitos
 
@@ -284,7 +284,7 @@ Escolher `reload` em vez de `restart` reduz o impacto sobre usuários e conexõe
 
 - Nunca reiniciar um serviço em falha repetidamente sem ler primeiro o `journalctl -xeu <unidade> --no-pager`.
 - Ao alterar configurações do OpenSSH remotamente, manter uma sessão SSH aberta enquanto valida a sintaxe e testa uma nova conexão em paralelo.
-- Utilizar `--no-pager` ao consultar logs para diagnóstico rápido ou coleta de evidências sem truncamento.
+- Usar `--no-pager` ao consultar logs para diagnóstico rápido ou coleta de evidências sem truncamento.
 - Confirmar sempre `is-active` e `is-enabled` antes de encerrar o chamado.
 
 ## 12. Observação documental

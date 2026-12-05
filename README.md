@@ -8,11 +8,9 @@
 
 ## Sobre o projeto
 
-Este repositório foi desenvolvido com o objetivo de consolidar conhecimentos em administração de sistemas Linux, infraestrutura de TI e suporte técnico, utilizando uma abordagem prática baseada em situações encontradas no ambiente corporativo.
+Este repositório reúne estudos práticos de administração de sistemas Linux, infraestrutura de TI e suporte técnico, baseados em cenários comuns do ambiente corporativo.
 
-O projeto combina fundamentos teóricos, atividades práticas, simulações de chamados técnicos, troubleshooting e documentação de procedimentos.
-
-A proposta é desenvolver competências que vão além da execução de comandos, trabalhando também a capacidade de investigação, análise de problemas, segurança, organização de evidências e documentação técnica.
+O projeto combina teoria, laboratório em máquina virtual, simulações de chamados técnicos, troubleshooting e documentação de procedimentos. O foco inclui investigação de problemas, controle de acesso, organização de evidências e registro técnico, não apenas memorização de comandos.
 
 ## Portal de documentação
 
@@ -35,7 +33,7 @@ Todo o conteúdo do projeto está organizado em um portal de documentação dese
 
 ## Ambiente de laboratório
 
-As atividades são realizadas em um ambiente virtualizado, permitindo a simulação de situações reais sem comprometer ambientes de produção.
+As atividades rodam em máquina virtual para simular cenários de suporte sem afetar ambientes de produção.
 
 | Recurso | Configuração |
 |---|---|
@@ -86,8 +84,6 @@ O desenvolvimento do projeto segue uma metodologia orientada à prática:
 7. Documentação dos procedimentos e aprendizados.
 8. Versionamento e publicação da documentação.
 
-Essa abordagem permite desenvolver tanto competências técnicas quanto habilidades de análise, investigação e resolução de problemas.
-
 ## Conteúdo programático
 
 ### Aula 01 — Fundamentos Linux
@@ -123,18 +119,18 @@ Essa abordagem permite desenvolver tanto competências técnicas quanto habilida
 
 ### Aula 03 — Arquivos e diretórios
 
-- Navegação utilizando caminhos absolutos e relativos.
+- Navegação usando caminhos absolutos e relativos.
 - Criação e organização de diretórios.
 - Criação, cópia, movimentação e exclusão de arquivos.
-- Pesquisa de arquivos utilizando `find`.
-- Pesquisa indexada utilizando `locate` e `plocate`.
+- Pesquisa de arquivos com `find`.
+- Pesquisa indexada com `locate` e `plocate`.
 - Atualização da base de indexação.
 - Visualização e manipulação de conteúdo.
-- Pesquisa textual utilizando `grep`.
+- Pesquisa textual com `grep`.
 - Expressões regulares estendidas.
 - Pipes e redirecionamentos.
 - Contagem de linhas e registros.
-- Comparação de arquivos utilizando `diff`.
+- Comparação de arquivos com `diff`.
 - Interpretação de códigos de saída.
 - Coleta e organização de evidências.
 - Classificação de eventos informativos, alertas e erros.
@@ -282,7 +278,7 @@ Entre os cenários abordados nas atividades estão:
 - Erros de autenticação.
 - Permissões insuficientes.
 - Configuração incorreta de proprietários e grupos.
-- Problemas na utilização de caminhos absolutos e relativos.
+- Problemas no uso de caminhos absolutos e relativos.
 - Falhas na pesquisa de arquivos.
 - Desatualização da base de indexação do `locate`.
 - Erros de sintaxe em expressões regulares.
@@ -298,7 +294,7 @@ Entre os cenários abordados nas atividades estão:
 ## Boas práticas aplicadas
 
 - Princípio do menor privilégio.
-- Utilização consciente de privilégios administrativos.
+- Uso consciente de privilégios administrativos.
 - Validação de comandos antes de ações destrutivas.
 - Preservação de evidências técnicas.
 - Organização de arquivos e relatórios.
@@ -373,9 +369,7 @@ python -m mkdocs build --strict
 
 ## Continuidade do projeto
 
-O projeto será atualizado progressivamente conforme o desenvolvimento de novos conhecimentos e atividades práticas.
-
-A administração de sistemas Linux representa uma etapa fundamental na construção de competências voltadas para:
+O projeto é atualizado conforme avançam as aulas e atividades práticas. Os temas estudados servem de base para os próximos estudos em:
 
 - Infraestrutura de TI.
 - Administração de servidores.
@@ -387,12 +381,6 @@ A administração de sistemas Linux representa uma etapa fundamental na constru�
 
 ## Considerações
 
-Todas as atividades são realizadas em ambiente de laboratório, utilizando dados e cenários simulados.
+Todas as atividades ocorrem em ambiente de laboratório, com dados e cenários simulados. Quando necessário, os ambientes são reconstruídos para manter a continuidade dos estudos; essas reconstruções funcionais não recuperam integralmente os registros históricos originais.
 
-Quando necessário, os ambientes são reconstruídos para garantir a continuidade dos estudos. As reconstruções funcionais não representam a recuperação integral dos registros históricos originais.
-
-O projeto possui finalidade educacional e de desenvolvimento profissional.
-
----
-
-**Projeto em desenvolvimento contínuo — Da teoria à prática.**
+O projeto tem finalidade educacional e de desenvolvimento profissional.

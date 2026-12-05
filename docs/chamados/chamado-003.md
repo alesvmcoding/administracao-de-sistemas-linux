@@ -19,7 +19,7 @@
 
 Provisionar uma conta de usuário para atividades de monitoramento, sem conceder privilégios administrativos.
 
-O cenário busca reproduzir uma solicitação corporativa de provisionamento de acesso, considerando a necessidade de conceder somente os privilégios necessários para o desempenho das atividades do usuário.
+Este cenário reproduz uma solicitação corporativa de acesso que concede à conta apenas os privilégios necessários para suas atividades.
 
 ## 4. Requisitos
 
@@ -56,7 +56,7 @@ O grupo será utilizado para organizar os acessos relacionados às atividades de
 sudo usermod -aG monitoramento analista01
 ```
 
-A utilização do parâmetro `-aG` permite acrescentar o grupo suplementar sem remover as associações existentes.
+O parâmetro `-aG` acrescenta o grupo suplementar sem remover as associações existentes.
 
 ### 5.4. Finalidade dos comandos
 
@@ -218,7 +218,7 @@ groups analista01
 
 **Aprendizado**
 
-A utilização incorreta dos parâmetros pode provocar a remoção involuntária de acessos anteriormente concedidos.
+Parâmetros incorretos no `usermod` podem remover acessos já concedidos a outros recursos do sistema.
 
 ### 8.3. Diferença entre os parâmetros do usermod
 
@@ -277,11 +277,7 @@ Os critérios representam as verificações necessárias para validar o provisio
 
 ## 11. Aprendizados técnicos
 
-O cenário contribui para a compreensão da estrutura de identidades e grupos em sistemas Linux.
-
-A criação de usuários e a associação a grupos suplementares permitem organizar os acessos de acordo com as necessidades operacionais de cada equipe.
-
-A diferenciação entre os parâmetros `-g`, `-G` e `-aG` é fundamental para evitar alterações indevidas nas permissões dos usuários.
+Criar usuários e associá-los a grupos suplementares organiza o acesso por equipe, e distinguir `-g`, `-G` e `-aG` evita sobrescrever permissões existentes.
 
 ### 11.1. Evolução do conhecimento
 
@@ -317,13 +313,9 @@ Os conhecimentos trabalhados neste cenário podem ser aplicados em atividades co
 
 ## 12. Observação documental
 
-Este documento foi consolidado utilizando informações parcialmente recuperadas do laboratório da Aula 02.
+Este chamado foi consolidado com informações parcialmente recuperadas do laboratório da Aula 02, sem confirmação do vínculo pelo enunciado original.
 
-A associação dessas informações ao Chamado 003 não foi confirmada pelo enunciado original.
-
-Os comandos, fluxogramas, orientações complementares e critérios de validação representam procedimentos técnicos de referência, não uma transcrição integral do terminal.
-
-Todos os cenários são desenvolvidos em ambiente de laboratório.
+Os comandos, fluxogramas, orientações complementares e critérios de validação servem como referência técnica em ambiente de laboratório e não constituem transcrição integral do terminal.
 
 ---
 
