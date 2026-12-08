@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://alesvmcoding.github.io/administracao-de-sistemas-linux/aulas/planejamento-aulas-01-a-05/">
       
       
-        <link rel="prev" href="../aula-04-processos-servicos-pacotes/">
+        <link rel="prev" href="../aula-05-logs-e-diagnostico/">
       
       
         <link rel="next" href="../../chamados/">
@@ -410,6 +410,8 @@
       
         
       
+        
+      
     
     
     
@@ -557,6 +559,34 @@
     
   
     Aula 04 — Processos, serviços e pacotes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aula-05-logs-e-diagnostico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 05 — Logs e diagnóstico
   
 
     
@@ -1020,6 +1050,8 @@
       
         
       
+        
+      
     
     
     
@@ -1313,6 +1345,34 @@
     
   
     Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 010 — Diagnóstico integrado de incidentes e análise de logs
   
 
     
@@ -1905,11 +1965,11 @@
 <tr>
 <td>05</td>
 <td>Logs e diagnóstico de incidentes</td>
-<td>Próxima aula</td>
+<td>Concluída</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Progresso desta etapa: 4 de 5 aulas concluídas (80%).</strong></p>
+<p><strong>Progresso desta etapa: 5 de 5 aulas concluídas (100%).</strong></p>
 <h2 id="3-metodologia-de-estudos">3. Metodologia de estudos<a class="headerlink" href="#3-metodologia-de-estudos" title="Permanent link">&para;</a></h2>
 <p>Cada aula é desenvolvida considerando as seguintes etapas:</p>
 <ol>
@@ -2282,10 +2342,11 @@
 </ul>
 <hr />
 <h2 id="6-aula-05--logs-e-diagnóstico-de-incidentes">6. Aula 05 — Logs e diagnóstico de incidentes<a class="headerlink" href="#6-aula-05--logs-e-diagnóstico-de-incidentes" title="Permanent link">&para;</a></h2>
-<div class="admonition info">
-<p class="admonition-title">Próxima aula</p>
-<p>Esta aula dará continuidade à trilha após a conclusão da Aula 04, aprofundando a análise de logs do sistema e o diagnóstico integrado de incidentes.</p>
+<div class="admonition success">
+<p class="admonition-title">Aula concluída</p>
+<p>Os três módulos previstos foram concluídos no laboratório <code>LAB-LINUX-01</code>, incluindo a inspeção real de <code>/var/log</code>, <code>dmesg</code>, filtros no <code>journalctl</code>, triagem de erros do kernel e a simulação integrada do <a href="../../chamados/chamado-010/">Chamado 010</a>.</p>
 </div>
+<p><strong>Documentação consolidada:</strong> <a href="../aula-05-logs-e-diagnostico/">Aula 05 — Logs e diagnóstico</a> | <a href="../../chamados/chamado-010/">Chamado 010</a></p>
 <h3 id="61-objetivos">6.1. Objetivos<a class="headerlink" href="#61-objetivos" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Compreender os registros gerados pelo sistema operacional.</li>
@@ -2297,30 +2358,30 @@
 <li>Consolidar os conhecimentos das aulas anteriores.</li>
 </ul>
 <h3 id="62-módulo-01--fundamentos-de-logs">6.2. Módulo 01 — Fundamentos de logs<a class="headerlink" href="#62-módulo-01--fundamentos-de-logs" title="Permanent link">&para;</a></h3>
-<p>Conteúdos previstos:</p>
+<p>Conteúdos concluídos:</p>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Finalidade dos logs.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Estrutura dos registros.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Classificação de eventos.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Diretório /var/log.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Logs de autenticação.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Logs de serviços.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Registros do kernel.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificação de eventos relevantes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Finalidade dos logs.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Estrutura dos registros.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Classificação de eventos (RFC 5424).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Diretório <code>/var/log</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Logs de autenticação (<code>/var/log/auth.log</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Logs de serviços (<code>/var/log/syslog</code>, <code>systemd-journald</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Registros do kernel (<code>dmesg</code>, <code>/var/log/kern.log</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Identificação de eventos relevantes.</li>
 </ul>
 <h3 id="63-módulo-02--consulta-de-eventos-do-sistema">6.3. Módulo 02 — Consulta de eventos do sistema<a class="headerlink" href="#63-módulo-02--consulta-de-eventos-do-sistema" title="Permanent link">&para;</a></h3>
-<p>Conteúdos previstos:</p>
+<p>Conteúdos concluídos:</p>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Introdução ao journalctl.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Consulta de registros do sistema.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Pesquisa por serviço.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Pesquisa por período.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Pesquisa por prioridade.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Consulta dos registros de inicialização.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Acompanhamento de eventos em tempo real.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Combinação de comandos de pesquisa.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Introdução ao <code>journalctl</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Consulta de registros do sistema.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Pesquisa por unidade (<code>-u</code>) e identificador (<code>-t</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Pesquisa por período (<code>--since</code>, <code>--until</code> e fuso UTC).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Pesquisa por prioridade (<code>-p</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Consulta dos registros de inicialização (<code>--list-boots</code>, <code>-b</code>, <code>-b -1</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Acompanhamento de eventos em tempo real (<code>-f</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Combinação de comandos de pesquisa.</li>
 </ul>
-<p><strong>Comandos previstos:</strong></p>
+<p><strong>Comandos estudados:</strong></p>
 <table>
 <thead>
 <tr>
@@ -2330,62 +2391,70 @@
 </thead>
 <tbody>
 <tr>
-<td>journalctl</td>
+<td><code>journalctl</code></td>
 <td>Consultar registros do journal</td>
 </tr>
 <tr>
-<td>journalctl -u</td>
+<td><code>journalctl -u</code></td>
 <td>Filtrar registros por unidade</td>
 </tr>
 <tr>
-<td>journalctl -b</td>
-<td>Consultar registros da inicialização atual</td>
+<td><code>journalctl -t</code></td>
+<td>Filtrar registros por identificador (<code>SYSLOG_IDENTIFIER</code>)</td>
 </tr>
 <tr>
-<td>journalctl -p</td>
+<td><code>journalctl -b</code> / <code>--list-boots</code></td>
+<td>Consultar registros da inicialização atual ou anterior</td>
+</tr>
+<tr>
+<td><code>journalctl -p</code></td>
 <td>Filtrar registros por prioridade</td>
 </tr>
 <tr>
-<td>journalctl --since</td>
+<td><code>journalctl --since</code></td>
 <td>Consultar registros a partir de um período</td>
 </tr>
 <tr>
-<td>journalctl --until</td>
+<td><code>journalctl --until</code></td>
 <td>Limitar o período consultado</td>
 </tr>
 <tr>
-<td>journalctl -f</td>
-<td>Acompanhar novos registros</td>
+<td><code>journalctl -f</code></td>
+<td>Acompanhar novos registros em tempo real</td>
 </tr>
 <tr>
-<td>dmesg</td>
-<td>Consultar mensagens do kernel, conforme permissões</td>
+<td><code>dmesg -T</code></td>
+<td>Consultar mensagens do kernel com data/hora legível</td>
 </tr>
 <tr>
-<td>grep</td>
+<td><code>logger</code></td>
+<td>Enviar mensagens controladas ao syslog/journal</td>
+</tr>
+<tr>
+<td><code>grep</code></td>
 <td>Pesquisar padrões</td>
 </tr>
 <tr>
-<td>tail</td>
+<td><code>tail</code></td>
 <td>Consultar registros recentes</td>
 </tr>
 </tbody>
 </table>
 <h3 id="64-módulo-03--diagnóstico-de-incidentes">6.4. Módulo 03 — Diagnóstico de incidentes<a class="headerlink" href="#64-módulo-03--diagnóstico-de-incidentes" title="Permanent link">&para;</a></h3>
-<p>Conteúdos previstos:</p>
+<p>Conteúdos concluídos:</p>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificação de sintomas.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Levantamento de informações.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verificação de recursos computacionais.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verificação de processos.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verificação de serviços.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Análise de conectividade.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Análise de logs.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Construção de linha do tempo.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Correlação de eventos.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Levantamento de hipóteses.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Validação de possíveis causas.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Registro técnico do atendimento.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Identificação de sintomas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Levantamento de informações.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verificação de recursos computacionais (<code>free -h</code>, <code>df -h</code>, <code>df -i</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verificação de processos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verificação de serviços e sockets (<code>systemctl</code>, <code>ss -tlnp</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Análise de conectividade.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Análise de logs.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Construção de linha do tempo (com conversão UTC).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Correlação de eventos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Levantamento de hipóteses.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Validação de possíveis causas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Registro técnico do atendimento.</li>
 </ul>
 <h3 id="65-aplicação-prática-integrada">6.5. Aplicação prática integrada<a class="headerlink" href="#65-aplicação-prática-integrada" title="Permanent link">&para;</a></h3>
 <p>A atividade prática será direcionada à investigação de um incidente envolvendo conhecimentos das cinco primeiras aulas.</p>
@@ -2402,14 +2471,14 @@
     J --&gt; K["Documentar resultados"]</code></pre>
 <h3 id="66-entregáveis-previstos">6.6. Entregáveis previstos<a class="headerlink" href="#66-entregáveis-previstos" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Exercícios práticos dos módulos.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Simulação integrada de incidente.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisão dos conhecimentos.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Documentação da Aula 05.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Atualização do catálogo de chamados.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Atualização do catálogo de comandos.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Atualização da base de troubleshooting.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Atualização do portal.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Exercícios práticos dos módulos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Simulação integrada de incidente (<a href="../../chamados/chamado-010/">Chamado 010</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Revisão dos conhecimentos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Documentação da Aula 05 (<a href="../aula-05-logs-e-diagnostico/">Aula 05</a>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Atualização do catálogo de chamados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Atualização do catálogo de comandos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Atualização da base de troubleshooting.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Atualização do portal.</li>
 </ul>
 <hr />
 <h2 id="7-matriz-de-competências">7. Matriz de competências<a class="headerlink" href="#7-matriz-de-competências" title="Permanent link">&para;</a></h2>
@@ -2510,12 +2579,12 @@
 <tr>
 <td>Análise de logs do sistema</td>
 <td>05</td>
-<td>Próxima aula</td>
+<td>Desenvolvida em laboratório</td>
 </tr>
 <tr>
 <td>Diagnóstico integrado</td>
 <td>05</td>
-<td>Próxima aula</td>
+<td>Desenvolvida em laboratório</td>
 </tr>
 </tbody>
 </table>
@@ -2524,7 +2593,7 @@
     A["Aula 01&lt;br&gt;Concluída"] --&gt; B["Aula 02&lt;br&gt;Concluída"]
     B --&gt; C["Aula 03&lt;br&gt;Concluída"]
     C --&gt; D["Aula 04&lt;br&gt;Concluída"]
-    D --&gt; E["Aula 05&lt;br&gt;Próxima aula"]</code></pre>
+    D --&gt; E["Aula 05&lt;br&gt;Concluída"]</code></pre>
 <h2 id="9-continuidade-dos-estudos">9. Continuidade dos estudos<a class="headerlink" href="#9-continuidade-dos-estudos" title="Permanent link">&para;</a></h2>
 <p>Após a conclusão das cinco primeiras aulas, os conhecimentos desenvolvidos servirão como base para o aprofundamento em administração de sistemas, monitoramento, infraestrutura e automação.</p>
 <p>A continuidade será definida conforme o planejamento de estudos vigente, respeitando a sequência de aprendizagem.</p>
@@ -2536,6 +2605,7 @@
 <li><a href="../aula-02-usuarios-grupos-permissoes/">Aula 02 — Usuários, grupos e permissões</a></li>
 <li><a href="../aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
 <li><a href="../aula-04-processos-servicos-pacotes/">Aula 04 — Processos, serviços e pacotes</a></li>
+<li><a href="../aula-05-logs-e-diagnostico/">Aula 05 — Logs e diagnóstico</a></li>
 <li><a href="../../chamados/">Catálogo de chamados</a></li>
 <li><a href="../../comandos/catalogo-de-comandos/">Catálogo de comandos</a></li>
 <li><a href="../../troubleshooting/">Base de troubleshooting</a></li>
@@ -2575,7 +2645,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../aula-04-processos-servicos-pacotes/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Aula 04 — Processos, serviços e pacotes">
+          <a href="../aula-05-logs-e-diagnostico/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Aula 05 — Logs e diagnóstico">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2585,7 +2655,7 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Aula 04 — Processos, serviços e pacotes
+                Aula 05 — Logs e diagnóstico
               </div>
             </div>
           </a>

@@ -406,6 +406,8 @@
       
         
       
+        
+      
     
     
     
@@ -570,6 +572,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../aulas/aula-05-logs-e-diagnostico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 05 — Logs e diagnóstico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../aulas/planejamento-aulas-01-a-05/" class="md-nav__link">
         
   
@@ -609,6 +639,8 @@
       
         
           
+        
+      
         
       
         
@@ -935,6 +967,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamados/chamado-010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 010 — Diagnóstico integrado de incidentes e análise de logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1089,15 +1149,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-como-pensar-um-troubleshooting-linux-aulas-01-a-04" class="md-nav__link">
+  <a href="#2-como-pensar-um-troubleshooting-linux-aulas-01-a-05" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Como pensar um troubleshooting Linux (Aulas 01 a 04)
+        2. Como pensar um troubleshooting Linux (Aulas 01 a 05)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Como pensar um troubleshooting Linux (Aulas 01 a 04)">
+    <nav class="md-nav" aria-label="2. Como pensar um troubleshooting Linux (Aulas 01 a 05)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1177,6 +1237,17 @@
     <span class="md-ellipsis">
       
         3.3. Processos, serviços e pacotes (Aula 04)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-logs-e-diagnóstico-integrado-aula-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Logs e diagnóstico integrado (Aula 05)
       
     </span>
   </a>
@@ -3076,7 +3147,7 @@
 <p>Esta seção centraliza os cenários de diagnóstico documentados nos laboratórios e define o modelo padrão para registro de novos incidentes.</p>
 <h2 id="1-situação-documental">1. Situação documental<a class="headerlink" href="#1-situação-documental" title="Permanent link">&para;</a></h2>
 <p>Nenhum incidente histórico completo (com transcrição integral de terminal do início ao fim) foi recuperado dos primeiros laboratórios. Os cenários abaixo representam problemas e correções documentados como referência técnica a partir das aulas e chamados reconstruídos ou parcialmente recuperados.</p>
-<h2 id="2-como-pensar-um-troubleshooting-linux-aulas-01-a-04">2. Como pensar um troubleshooting Linux (Aulas 01 a 04)<a class="headerlink" href="#2-como-pensar-um-troubleshooting-linux-aulas-01-a-04" title="Permanent link">&para;</a></h2>
+<h2 id="2-como-pensar-um-troubleshooting-linux-aulas-01-a-05">2. Como pensar um troubleshooting Linux (Aulas 01 a 05)<a class="headerlink" href="#2-como-pensar-um-troubleshooting-linux-aulas-01-a-05" title="Permanent link">&para;</a></h2>
 <p>Administrar servidores Linux com segurança exige investigar antes de alterar. Em qualquer incidente real, o administrador atua por camadas, partindo do contexto do servidor e das evidências objetivas até chegar à causa raiz, sem reiniciar serviços às cegas ou aplicar permissões inseguras para "fazer funcionar".</p>
 <h3 id="21-fluxo-mental-de-investigação">2.1. Fluxo mental de investigação<a class="headerlink" href="#21-fluxo-mental-de-investigação" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TD
@@ -3137,9 +3208,15 @@
 </tr>
 <tr>
 <td><strong>Análise de incidentes em arquivos de log</strong></td>
-<td>A evidência original está preservada? O filtro foi testado antes de gravar?</td>
-<td><code>find</code>, <code>cp -p</code>, <code>wc -l</code>, <code>head</code>/<code>tail</code>, <code>less</code>, <code>grep -E "ERROR\|WARNING"</code>, <code>diff</code> + <code>echo $?</code></td>
-<td>Não redirecionar (<code>&gt;</code>) sobre o arquivo de origem, não deixar <code>\|</code> sem aspas e não declarar causa raiz sem prova</td>
+<td>A evidência original está preservada? O filtro (<code>-u</code> vs. <code>-t</code>, UTC) está correto?</td>
+<td><code>journalctl -b -t/-u</code>, <code>journalctl -p</code>, <code>/var/log/syslog</code>, <code>/var/log/auth.log</code>, <code>sudo dmesg -T</code></td>
+<td>Não redirecionar (<code>&gt;</code>) sobre a origem, não confundir <code>-u</code> com <code>-t</code> nem ignorar fuso UTC</td>
+</tr>
+<tr>
+<td><strong>Disco acusa falta de espaço com GB livres</strong></td>
+<td>Os <code>inodes</code> esgotaram ou há logs sem rotação?</td>
+<td><code>df -h /</code>, <code>df -i /</code>, <code>journalctl --disk-usage</code>, <code>ls -lh /var/log</code></td>
+<td>Não apagar logs às cegas sem verificar <code>logrotate</code> nem antes de coletar evidência</td>
 </tr>
 <tr>
 <td><strong>Instalação, atualização ou remoção de software</strong></td>
@@ -3271,6 +3348,38 @@
 <td>Confusão entre <code>apt remove</code>, <code>apt purge</code> e <code>apt autoremove</code></td>
 <td><code>remove</code> mantém configurações e não executa <code>autoremove</code> automaticamente</td>
 <td><a href="../aulas/aula-04-processos-servicos-pacotes/#54-confusão-entre-remoção-de-pacote-remoção-de-configurações-e-limpeza-de-órfãos">Aula 04</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-logs-e-diagnóstico-integrado-aula-05">3.4. Logs e diagnóstico integrado (Aula 05)<a class="headerlink" href="#34-logs-e-diagnóstico-integrado-aula-05" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa principal</th>
+<th>Referência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ausência aparente de <code>/var/log/syslog</code></td>
+<td>Saída de <code>ls -lh /var/log</code> truncada por <code>head -n 25</code> antes da letra <code>s</code></td>
+<td><a href="../aulas/aula-05-logs-e-diagnostico/#5-troubleshooting">Aula 05</a></td>
+</tr>
+<tr>
+<td><code>journalctl -u</code> retornando <code>-- No entries --</code></td>
+<td>Uso de <code>-u</code> (unit <code>systemd</code>) no lugar de <code>-t</code> (<code>SYSLOG_IDENTIFIER</code> do <code>logger</code>)</td>
+<td><a href="../chamados/chamado-010/#8-troubleshooting">Chamado 010</a></td>
+</tr>
+<tr>
+<td>Confusão entre <code>ext4 journal</code> e <code>systemd-journald</code></td>
+<td>Homônimo entre o diário do sistema de arquivos em disco e o serviço de logs</td>
+<td><a href="../aulas/aula-05-logs-e-diagnostico/#5-troubleshooting">Aula 05</a></td>
+</tr>
+<tr>
+<td>Triagem de erros <code>vmwgfx</code> e diferença de fuso UTC</td>
+<td>Avisos do driver gráfico virtual no VirtualBox e logs em UTC (<code>+00:00</code>) vs. horário local</td>
+<td><a href="../aulas/aula-05-logs-e-diagnostico/#5-troubleshooting">Aula 05</a></td>
 </tr>
 </tbody>
 </table>
@@ -4323,8 +4432,10 @@
 <ul>
 <li><a href="../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
 <li><a href="../aulas/aula-04-processos-servicos-pacotes/">Aula 04 — Processos, serviços e pacotes</a></li>
+<li><a href="../aulas/aula-05-logs-e-diagnostico/">Aula 05 — Logs e diagnóstico</a></li>
 <li><a href="../chamados/chamado-008/">Chamado 008 — Falhas recorrentes em servidor de aplicação</a></li>
 <li><a href="../chamados/chamado-009/">Chamado 009 — Falha no serviço SSH</a></li>
+<li><a href="../chamados/chamado-010/">Chamado 010 — Diagnóstico integrado de incidentes e análise de logs</a></li>
 <li><a href="../comandos/catalogo-de-comandos/">Catálogo de comandos Linux</a></li>
 </ul>
 <hr />
@@ -4335,6 +4446,7 @@
 <li><a href="../aulas/aula-02-usuarios-grupos-permissoes/">Aula 02 — Usuários, grupos e permissões</a></li>
 <li><a href="../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
 <li><a href="../aulas/aula-04-processos-servicos-pacotes/">Aula 04 — Processos, serviços e pacotes</a></li>
+<li><a href="../aulas/aula-05-logs-e-diagnostico/">Aula 05 — Logs e diagnóstico</a></li>
 <li><a href="../chamados/">Catálogo de chamados</a></li>
 <li><a href="../comandos/catalogo-de-comandos/">Catálogo de comandos</a></li>
 </ul>

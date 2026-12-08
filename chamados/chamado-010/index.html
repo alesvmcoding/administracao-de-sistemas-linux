@@ -1,0 +1,2350 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Laboratório prático de administração Linux, infraestrutura, segurança e automação.">
+      
+      
+        <meta name="author" content="Alex Sandro Vieira de Melo">
+      
+      
+        <link rel="canonical" href="https://alesvmcoding.github.io/administracao-de-sistemas-linux/chamados/chamado-010/">
+      
+      
+        <link rel="prev" href="../chamado-009/">
+      
+      
+        <link rel="next" href="../../comandos/catalogo-de-comandos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Chamado 010 — Diagnóstico integrado de incidentes e análise de logs - Administração de Sistemas Linux</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/linux-theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chamado-010--diagnóstico-integrado-de-incidentes-e-análise-de-logs" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Administração de Sistemas Linux" class="md-header__button md-logo" aria-label="Administração de Sistemas Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.62 8.35c-.42.28-1.75 1.04-1.95 1.19-.39.31-.75.29-1.14-.01-.2-.16-1.53-.92-1.95-1.19-.48-.31-.45-.7.08-.92 1.64-.69 3.28-.64 4.91.03.49.21.51.6.05.9m7.22 7.28c-.93-2.09-2.2-3.99-3.84-5.66a4.3 4.3 0 0 1-1.06-1.88c-.1-.33-.17-.67-.24-1.01-.2-.88-.29-1.78-.7-2.61-.73-1.58-2-2.4-3.84-2.47-1.81.05-3.16.81-3.95 2.4-.21.43-.36.88-.46 1.34-.17.76-.32 1.55-.5 2.32-.15.65-.45 1.21-.96 1.71-1.61 1.57-2.9 3.37-3.88 5.35-.14.29-.28.58-.37.88-.19.66.29 1.12.99.96.44-.09.88-.18 1.3-.31.41-.15.57-.05.67.35.65 2.15 2.07 3.66 4.24 4.5 4.12 1.56 8.93-.66 9.97-4.58.07-.27.17-.37.47-.27.46.14.93.24 1.4.35.49.09.85-.16.92-.64.03-.26-.06-.49-.16-.73"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Administração de Sistemas Linux
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chamado 010 — Diagnóstico integrado de incidentes e análise de logs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Ativar tema claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Ativar tema claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Ativar tema escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Ativar tema escuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartilhar" aria-label="Compartilhar" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/alesvmcoding/administracao-de-sistemas-linux" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alesvmcoding/administracao-de-sistemas-linux
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../aulas/aula-01-fundamentos-linux/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Aulas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Chamados técnicos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../comandos/catalogo-de-comandos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Base de conhecimento
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Administração de Sistemas Linux" class="md-nav__button md-logo" aria-label="Administração de Sistemas Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.62 8.35c-.42.28-1.75 1.04-1.95 1.19-.39.31-.75.29-1.14-.01-.2-.16-1.53-.92-1.95-1.19-.48-.31-.45-.7.08-.92 1.64-.69 3.28-.64 4.91.03.49.21.51.6.05.9m7.22 7.28c-.93-2.09-2.2-3.99-3.84-5.66a4.3 4.3 0 0 1-1.06-1.88c-.1-.33-.17-.67-.24-1.01-.2-.88-.29-1.78-.7-2.61-.73-1.58-2-2.4-3.84-2.47-1.81.05-3.16.81-3.95 2.4-.21.43-.36.88-.46 1.34-.17.76-.32 1.55-.5 2.32-.15.65-.45 1.21-.96 1.71-1.61 1.57-2.9 3.37-3.88 5.35-.14.29-.28.58-.37.88-.19.66.29 1.12.99.96.44-.09.88-.18 1.3-.31.41-.15.57-.05.67.35.65 2.15 2.07 3.66 4.24 4.5 4.12 1.56 8.93-.66 9.97-4.58.07-.27.17-.37.47-.27.46.14.93.24 1.4.35.49.09.85-.16.92-.64.03-.26-.06-.49-.16-.73"/></svg>
+
+    </a>
+    Administração de Sistemas Linux
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alesvmcoding/administracao-de-sistemas-linux" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alesvmcoding/administracao-de-sistemas-linux
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aulas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aulas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-01-fundamentos-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 01 — Fundamentos Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-02-usuarios-grupos-permissoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 02 — Usuários, grupos e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-03-arquivos-e-diretorios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 03 — Arquivos e diretórios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-04-processos-servicos-pacotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 04 — Processos, serviços e pacotes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/aula-05-logs-e-diagnostico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 05 — Logs e diagnóstico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aulas/planejamento-aulas-01-a-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento das aulas 01 a 05
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamados técnicos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chamados técnicos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-001/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 001 — Identificação e diagnóstico de servidor Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-002/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 002 — Diagnóstico de conectividade e SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-003/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 003 — Provisionamento de usuários e grupos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-004/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 004 — Configuração de proprietários e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-005/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 005 — Revogação de acessos de usuário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-006/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 006 — Provisionamento de ambiente de suporte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-007/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 007 — Validação de permissões e revogação de acessos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-008/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 008 — Falhas recorrentes em servidor de aplicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chamado-009/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 010 — Diagnóstico integrado de incidentes e análise de logs
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 010 — Diagnóstico integrado de incidentes e análise de logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-identificação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Identificação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vínculo-com-a-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vínculo com a aula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cenário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-procedimento-técnico-de-referência" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Procedimento técnico de referência
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Procedimento técnico de referência">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-preparação-isolada-do-cenário-sem-sudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Preparação isolada do cenário (sem sudo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-levantamento-de-saúde-inicial-e-rede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Levantamento de saúde inicial e rede
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-consulta-de-logs-por-tag--t-e-verificação-no-syslog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Consulta de logs por tag (-t) e verificação no syslog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-correção-de-permissão-preservação-de-evidências-e-controle-de-processo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Correção de permissão, preservação de evidências e controle de processo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-finalidade-dos-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Finalidade dos comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-fluxo-do-atendimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Fluxo do atendimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-evidências-técnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Evidências técnicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Evidências técnicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-linha-de-base-do-ambiente-215112-utc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Linha de base do ambiente (21:51:12 UTC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-registros-reais-no-journalctl-e-varlogsyslog-214819-utc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Registros reais no journalctl e /var/log/syslog (21:48:19 UTC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-permissão-processo-e-limpeza-validados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Permissão, processo e limpeza validados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-uso-de-journalctl--u-no-lugar-de--t-gerando-relatório-vazio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Uso de journalctl -u no lugar de -t gerando relatório vazio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-grep--e-errorwarning-no-varlogsyslog-sem-retornar-os-eventos-do-cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. grep -E "ERROR|WARNING" no /var/log/syslog sem retornar os eventos do cenário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-precisão-de-linha-do-tempo-e-afirmações-sem-teste-pós-correção-no-parecer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Precisão de linha do tempo e afirmações sem teste pós-correção no parecer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-critérios-de-validação-técnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Critérios de validação técnica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-conhecimentos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Conhecimentos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aprendizados-técnicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aprendizados técnicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Aprendizados técnicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-evolução-do-conhecimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1. Evolução do conhecimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-aplicação-em-ambientes-corporativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. Aplicação em ambientes corporativos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-boas-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3. Boas práticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-observação-documental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Observação documental
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Navegação
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../troubleshooting/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base de conhecimento
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Base de conhecimento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comandos/catalogo-de-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo de comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-identificação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Identificação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vínculo-com-a-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vínculo com a aula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cenário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-procedimento-técnico-de-referência" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Procedimento técnico de referência
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Procedimento técnico de referência">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-preparação-isolada-do-cenário-sem-sudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Preparação isolada do cenário (sem sudo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-levantamento-de-saúde-inicial-e-rede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Levantamento de saúde inicial e rede
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-consulta-de-logs-por-tag--t-e-verificação-no-syslog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Consulta de logs por tag (-t) e verificação no syslog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-correção-de-permissão-preservação-de-evidências-e-controle-de-processo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Correção de permissão, preservação de evidências e controle de processo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-finalidade-dos-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Finalidade dos comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-fluxo-do-atendimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Fluxo do atendimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-evidências-técnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Evidências técnicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Evidências técnicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-linha-de-base-do-ambiente-215112-utc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Linha de base do ambiente (21:51:12 UTC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-registros-reais-no-journalctl-e-varlogsyslog-214819-utc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Registros reais no journalctl e /var/log/syslog (21:48:19 UTC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-permissão-processo-e-limpeza-validados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Permissão, processo e limpeza validados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-uso-de-journalctl--u-no-lugar-de--t-gerando-relatório-vazio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Uso de journalctl -u no lugar de -t gerando relatório vazio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-grep--e-errorwarning-no-varlogsyslog-sem-retornar-os-eventos-do-cenário" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. grep -E "ERROR|WARNING" no /var/log/syslog sem retornar os eventos do cenário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-precisão-de-linha-do-tempo-e-afirmações-sem-teste-pós-correção-no-parecer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Precisão de linha do tempo e afirmações sem teste pós-correção no parecer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-critérios-de-validação-técnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Critérios de validação técnica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-conhecimentos-relacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Conhecimentos relacionados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aprendizados-técnicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aprendizados técnicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Aprendizados técnicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-evolução-do-conhecimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1. Evolução do conhecimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-aplicação-em-ambientes-corporativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. Aplicação em ambientes corporativos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-boas-práticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3. Boas práticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-observação-documental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Observação documental
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-navegação" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Navegação
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navegação" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Início
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Chamados técnicos
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="chamado-010--diagnóstico-integrado-de-incidentes-e-análise-de-logs">Chamado 010 — Diagnóstico integrado de incidentes e análise de logs<a class="headerlink" href="#chamado-010--diagnóstico-integrado-de-incidentes-e-análise-de-logs" title="Permanent link">&para;</a></h1>
+<h2 id="1-identificação">1. Identificação<a class="headerlink" href="#1-identificação" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Servidor: <code>LAB-LINUX-01</code>.</li>
+<li>Categoria: Administração Linux — Logs e Diagnóstico Integrado.</li>
+<li>Tipo: Simulação integrada de incidente (Aulas 01 a 05).</li>
+<li>Data: 08/12/2026.</li>
+<li>Status documental: Documentado com evidências.</li>
+</ul>
+<h2 id="2-vínculo-com-a-aula">2. Vínculo com a aula<a class="headerlink" href="#2-vínculo-com-a-aula" title="Permanent link">&para;</a></h2>
+<p><a href="../../aulas/aula-05-logs-e-diagnostico/">Aula 05 — Logs e diagnóstico</a></p>
+<p><strong>Módulos relacionados:</strong></p>
+<ul>
+<li>Módulo 01 — Fundamentos de logs.</li>
+<li>Módulo 02 — Consulta de eventos do sistema com <code>journalctl</code>.</li>
+<li>Módulo 03 — Diagnóstico integrado de incidentes.</li>
+</ul>
+<h2 id="3-cenário">3. Cenário<a class="headerlink" href="#3-cenário" title="Permanent link">&para;</a></h2>
+<p>Uma aplicação interna simulada (<code>app-saipher</code>) passou a registrar latência elevada e falha ao gravar arquivos temporários no diretório <code>~/lab_chamado_010/evidencias</code> no servidor <code>LAB-LINUX-01</code>, mantendo também um processo auxiliar em segundo plano na sessão.</p>
+<p>Para isolar o treinamento sem modificar arquivos de <code>/etc</code> nem reiniciar serviços do sistema, o cenário utilizou uma estrutura própria no diretório pessoal de <code>lab_user</code>, mensagens injetadas de forma controlada com <code>logger -t app-saipher</code> e um processo de teste <code>sleep 300</code>, mantendo todo o atendimento sem <code>sudo</code> e com remoção validada ao final.</p>
+<h2 id="4-requisitos">4. Requisitos<a class="headerlink" href="#4-requisitos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Levantar a linha de base de saúde do servidor (<code>hostname</code>, fuso horário, RAM <code>available</code>, <code>df -h /</code>, <code>df -i /</code> e portas TCP em escuta com <code>ss -tlnp</code>).</li>
+<li>Investigar os eventos de <code>app-saipher</code> no <code>journalctl</code> e confirmar seu registro correspondente no <code>/var/log/syslog</code>.</li>
+<li>Identificar e corrigir a permissão restritiva (<code>740</code>) do diretório <code>~/lab_chamado_010/evidencias</code> para o grupo poder atravessar e ler (<code>750</code>) mantendo terceiros sem acesso.</li>
+<li>Preservar a evidência original em <code>~/lab_chamado_010/evidencias/app-saipher-original.log</code> e gerar relatório filtrado (<code>relatorios/criticos.txt</code>) com conferência de linhas (<code>wc -l</code>).</li>
+<li>Localizar, encerrar graciosamente (<code>SIGTERM</code>) e validar a saída do processo de teste <code>sleep 300</code>.</li>
+<li>Redigir parecer técnico estruturado e limpar somente o diretório temporário <code>~/lab_chamado_010</code>.</li>
+</ul>
+<h2 id="5-procedimento-técnico-de-referência">5. Procedimento técnico de referência<a class="headerlink" href="#5-procedimento-técnico-de-referência" title="Permanent link">&para;</a></h2>
+<h3 id="51-preparação-isolada-do-cenário-sem-sudo">5.1. Preparação isolada do cenário (sem <code>sudo</code>)<a class="headerlink" href="#51-preparação-isolada-do-cenário-sem-sudo" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/lab_chamado_010/evidencias<span class="w"> </span>~/lab_chamado_010/relatorios
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>chmod<span class="w"> </span><span class="m">740</span><span class="w"> </span>~/lab_chamado_010/evidencias
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>logger<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>-p<span class="w"> </span>user.info<span class="w"> </span><span class="s2">"Servico app-saipher iniciado no worker local"</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>logger<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>-p<span class="w"> </span>user.warning<span class="w"> </span><span class="s2">"Latencia acima de 800ms na gravacao de relatorio"</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>logger<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>-p<span class="w"> </span>user.err<span class="w"> </span><span class="s2">"Falha ao gravar arquivo temporario: permissao negada em evidencias"</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>sleep<span class="w"> </span><span class="m">300</span><span class="w"> </span><span class="p">&amp;</span>
+</code></pre></div>
+<h3 id="52-levantamento-de-saúde-inicial-e-rede">5.2. Levantamento de saúde inicial e rede<a class="headerlink" href="#52-levantamento-de-saúde-inicial-e-rede" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>hostname<span class="p">;</span><span class="w"> </span>date<span class="p">;</span><span class="w"> </span>timedatectl<span class="w"> </span>status<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uptime<span class="p">;</span><span class="w"> </span>free<span class="w"> </span>-h<span class="p">;</span><span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/<span class="p">;</span><span class="w"> </span>df<span class="w"> </span>-i<span class="w"> </span>/
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ip<span class="w"> </span>-br<span class="w"> </span>addr<span class="p">;</span><span class="w"> </span>ss<span class="w"> </span>-tlnp
+</code></pre></div>
+<h3 id="53-consulta-de-logs-por-tag--t-e-verificação-no-syslog">5.3. Consulta de logs por tag (<code>-t</code>) e verificação no <code>syslog</code><a class="headerlink" href="#53-consulta-de-logs-por-tag--t-e-verificação-no-syslog" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>journalctl<span class="w"> </span>-b<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>--no-pager
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>journalctl<span class="w"> </span>-b<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>-p<span class="w"> </span>warning<span class="w"> </span>--no-pager
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>journalctl<span class="w"> </span>-b<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>-p<span class="w"> </span>err<span class="w"> </span>--no-pager
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>grep<span class="w"> </span><span class="s2">"app-saipher"</span><span class="w"> </span>/var/log/syslog
+</code></pre></div>
+<h3 id="54-correção-de-permissão-preservação-de-evidências-e-controle-de-processo">5.4. Correção de permissão, preservação de evidências e controle de processo<a class="headerlink" href="#54-correção-de-permissão-preservação-de-evidências-e-controle-de-processo" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ls<span class="w"> </span>-ld<span class="w"> </span>~/lab_chamado_010/evidencias/
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>chmod<span class="w"> </span><span class="m">750</span><span class="w"> </span>~/lab_chamado_010/evidencias/
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ls<span class="w"> </span>-ld<span class="w"> </span>~/lab_chamado_010/evidencias/
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>journalctl<span class="w"> </span>-b<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>--no-pager<span class="w"> </span>&gt;<span class="w"> </span>~/lab_chamado_010/evidencias/app-saipher-original.log
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>journalctl<span class="w"> </span>-b<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>-p<span class="w"> </span>warning<span class="w"> </span>--no-pager<span class="w"> </span>&gt;<span class="w"> </span>~/lab_chamado_010/relatorios/criticos.txt
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>wc<span class="w"> </span>-l<span class="w"> </span>~/lab_chamado_010/evidencias/app-saipher-original.log<span class="w"> </span>~/lab_chamado_010/relatorios/criticos.txt
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>sleep
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>ps<span class="w"> </span>-o<span class="w"> </span>pid,ppid,stat,cmd<span class="w"> </span>-p<span class="w"> </span>&lt;PID&gt;
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nb">kill</span><span class="w"> </span>&lt;PID&gt;
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>sleep
+</code></pre></div>
+<h3 id="55-finalidade-dos-comandos">5.5. Finalidade dos comandos<a class="headerlink" href="#55-finalidade-dos-comandos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>logger -t app-saipher -p ...</code></td>
+<td>Injetar registros simulados com identificador e severidade controlados no syslog/journal</td>
+</tr>
+<tr>
+<td><code>timedatectl status</code></td>
+<td>Confirmar o fuso horário ativo do servidor antes de correlacionar logs</td>
+</tr>
+<tr>
+<td><code>df -i /</code></td>
+<td>Verificar uso de inodes (complementa <code>df -h /</code> em erros de gravação)</td>
+</tr>
+<tr>
+<td><code>ss -tlnp</code></td>
+<td>Listar sockets TCP em escuta para confirmar disponibilidade de portas</td>
+</tr>
+<tr>
+<td><code>journalctl -b -t app-saipher</code></td>
+<td>Filtrar eventos no boot atual pela tag <code>SYSLOG_IDENTIFIER</code></td>
+</tr>
+<tr>
+<td><code>journalctl -b -t app-saipher -p warning</code></td>
+<td>Filtrar alertas (<code>warning</code>) e erros mais graves (<code>err</code>..<code>emerg</code>) da tag</td>
+</tr>
+<tr>
+<td><code>chmod 750</code></td>
+<td>Permitir leitura e travessia (<code>r-x</code>) para o grupo proprietário mantendo terceiros bloqueados (<code>---</code>)</td>
+</tr>
+<tr>
+<td><code>wc -l</code></td>
+<td>Conferir a quantidade de linhas preservadas na evidência e extraídas no relatório</td>
+</tr>
+<tr>
+<td><code>kill &lt;PID&gt;</code> + <code>pgrep -a</code></td>
+<td>Enviar <code>SIGTERM</code> para encerramento gracioso e confirmar a saída do processo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="56-fluxo-do-atendimento">5.6. Fluxo do atendimento<a class="headerlink" href="#56-fluxo-do-atendimento" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Incidente simulado em app-saipher"] --&gt; B["Checar saúde, fuso UTC, blocos, inodes e portas"]
+    B --&gt; C["Consultar journalctl -b -t app-saipher e /var/log/syslog"]
+    C --&gt; D["Inspecionar ~/lab_chamado_010/evidencias (740)"]
+    D --&gt; E["Corrigir permissão para 750 e validar"]
+    E --&gt; F["Salvar evidência original e extrair críticos"]
+    F --&gt; G["Localizar sleep 300, enviar SIGTERM e validar"]
+    G --&gt; H["Remover apenas ~/lab_chamado_010 e registrar parecer"]</code></pre>
+<h2 id="6-validação">6. Validação<a class="headerlink" href="#6-validação" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Linha de base confirmada em UTC (<code>2026-12-08 21:51:12 UTC</code>) com RAM, blocos (<code>9%</code>) e inodes (<code>5%</code>) disponíveis, além das portas <code>22</code> e <code>53</code> em escuta.</li>
+<li>Permissão do diretório corrigida de <code>drwxr-----</code> (<code>740</code>) para <code>drwxr-x---</code> (<code>750</code>).</li>
+<li>Registros da tag <code>app-saipher</code> confirmados às <code>21:48:19 UTC</code> no <code>journalctl -b -t app-saipher</code> e no <code>/var/log/syslog</code>.</li>
+<li>Processo <code>sleep 300</code> (<code>PID 4303</code>) encerrado com <code>SIGTERM</code> (<code>kill 4303</code>) e validado por saída vazia em <code>pgrep -a sleep</code>.</li>
+<li>Diretório temporário <code>~/lab_chamado_010</code> removido com <code>rm -r ~/lab_chamado_010</code> e validado com <code>ls -lh ~/lab_chamado_010</code> retornando inexistência.</li>
+</ul>
+<h2 id="7-evidências-técnicas">7. Evidências técnicas<a class="headerlink" href="#7-evidências-técnicas" title="Permanent link">&para;</a></h2>
+<p>Saídas reais observadas no <code>LAB-LINUX-01</code> durante a execução do Chamado 010 (08/12/2026):</p>
+<h3 id="71-linha-de-base-do-ambiente-215112-utc">7.1. Linha de base do ambiente (<code>21:51:12 UTC</code>)<a class="headerlink" href="#71-linha-de-base-do-ambiente-215112-utc" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Indicador observado</th>
+<th>Valor real registrado no <code>LAB-LINUX-01</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hostname</td>
+<td><code>LAB-LINUX-01</code></td>
+</tr>
+<tr>
+<td>Data / fuso horário da coleta</td>
+<td><code>Tue 2026-12-08 21:51:12 UTC</code></td>
+</tr>
+<tr>
+<td>Memória RAM <code>available</code></td>
+<td><code>2.8 GiB</code></td>
+</tr>
+<tr>
+<td>Uso de blocos em <code>/</code> (<code>df -h /</code>)</td>
+<td><code>9%</code></td>
+</tr>
+<tr>
+<td>Uso de inodes em <code>/</code> (<code>df -i /</code>)</td>
+<td><code>5%</code></td>
+</tr>
+<tr>
+<td>Portas TCP em escuta (<code>ss -tlnp</code>)</td>
+<td><code>22</code> e <code>53</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-registros-reais-no-journalctl-e-varlogsyslog-214819-utc">7.2. Registros reais no <code>journalctl</code> e <code>/var/log/syslog</code> (<code>21:48:19 UTC</code>)<a class="headerlink" href="#72-registros-reais-no-journalctl-e-varlogsyslog-214819-utc" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lab_user@LAB-LINUX-01:~$ journalctl -b -t app-saipher
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Dec 08 21:48:19 LAB-LINUX-01 app-saipher[4127]: Servico app-saipher iniciado no worker local
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Dec 08 21:48:19 LAB-LINUX-01 app-saipher[4130]: Latencia acima de 800ms na gravacao de relatorio
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Dec 08 21:48:19 LAB-LINUX-01 app-saipher[4133]: Falha ao gravar arquivo temporario: permissao negada em evidencias
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>lab_user@LAB-LINUX-01:~$ grep "app-saipher" /var/log/syslog
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>2026-12-08T21:48:19.570129+00:00 LAB-LINUX-01 app-saipher: Servico app-saipher iniciado no worker local
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>2026-12-08T21:48:19.584214+00:00 LAB-LINUX-01 app-saipher: Latencia acima de 800ms na gravacao de relatorio
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>2026-12-08T21:48:19.594177+00:00 LAB-LINUX-01 app-saipher: Falha ao gravar arquivo temporario: permissao negada em evidencias
+</code></pre></div>
+<h3 id="73-permissão-processo-e-limpeza-validados">7.3. Permissão, processo e limpeza validados<a class="headerlink" href="#73-permissão-processo-e-limpeza-validados" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>drwxr----- 2 lab_user lab_user 4096 Dec  8 21:48 /home/lab_user/lab_chamado_010/evidencias/
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>drwxr-x--- 2 lab_user lab_user 4096 Dec  8 21:48 /home/lab_user/lab_chamado_010/evidencias/
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>4303 sleep 300
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>kill 4303
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>[1]+  Terminated                 sleep 300
+</code></pre></div>
+<h2 id="8-troubleshooting">8. Troubleshooting<a class="headerlink" href="#8-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="81-uso-de-journalctl--u-no-lugar-de--t-gerando-relatório-vazio">8.1. Uso de <code>journalctl -u</code> no lugar de <code>-t</code> gerando relatório vazio<a class="headerlink" href="#81-uso-de-journalctl--u-no-lugar-de--t-gerando-relatório-vazio" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>Executar <code>journalctl -u app-saipher</code> retornou <code>-- No entries --</code>, produzindo arquivo de evidência com <code>17</code> bytes e <code>0</code> linhas em <code>criticos.txt</code>.</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>journalctl<span class="w"> </span>-b<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>--no-pager
+</code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<p>Usar <code>-t</code> (<code>SYSLOG_IDENTIFIER</code>) para eventos enviados com <code>logger -t</code>, reservando <code>-u</code> apenas para units do <code>systemd</code>. (Também foram corrigidos na prática um erro de digitação <code>app=saipher</code> por <code>app-saipher</code> e o caminho <code>lab_chamado_10</code> por <code>lab_chamado_010</code>.)</p>
+<p><strong>Aprendizado</strong></p>
+<p>Inspecionar o conteúdo e a contagem de linhas (<code>wc -l</code>) logo após redirecionar evita arquivar saídas vazias ou mensagens <code>-- No entries --</code> como evidência válida.</p>
+<h3 id="82-grep--e-errorwarning-no-varlogsyslog-sem-retornar-os-eventos-do-cenário">8.2. <code>grep -E "ERROR|WARNING"</code> no <code>/var/log/syslog</code> sem retornar os eventos do cenário<a class="headerlink" href="#82-grep--e-errorwarning-no-varlogsyslog-sem-retornar-os-eventos-do-cenário" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p><code>grep -E "ERROR|WARNING" /var/log/syslog</code> retornou apenas registros antigos de <code>vmwgfx</code>, <code>55-scsi-sg3_id.rules</code> e <code>snapd</code>, sem exibir as linhas de <code>app-saipher</code>.</p>
+<p><strong>Diagnóstico</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>grep<span class="w"> </span><span class="s2">"app-saipher"</span><span class="w"> </span>/var/log/syslog
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>journalctl<span class="w"> </span>-b<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>-p<span class="w"> </span>warning<span class="w"> </span>--no-pager
+</code></pre></div>
+<p><strong>Solução / Orientação técnica</strong></p>
+<p>No syslog em texto plano, nem toda entrada traz a palavra <code>"ERROR"</code> ou <code>"WARNING"</code> escrita no corpo da linha. Filtrar pelo identificador da aplicação (<code>app-saipher</code>) ou usar o campo estruturado de prioridade <code>-p warning</code> no <code>journalctl</code> localiza os eventos exatos.</p>
+<p><strong>Aprendizado</strong></p>
+<p>Prioridades numéricas estruturadas no <code>journald</code> são mais confiáveis que buscas textuais por palavras-chave genéricas.</p>
+<h3 id="83-precisão-de-linha-do-tempo-e-afirmações-sem-teste-pós-correção-no-parecer">8.3. Precisão de linha do tempo e afirmações sem teste pós-correção no parecer<a class="headerlink" href="#83-precisão-de-linha-do-tempo-e-afirmações-sem-teste-pós-correção-no-parecer" title="Permanent link">&para;</a></h3>
+<p><strong>Sintoma</strong></p>
+<p>O rascunho inicial do parecer registrou o horário da coleta (<code>21:51:12 UTC</code>) no lugar do horário dos eventos (<code>21:48:19 UTC</code>) e concluiu que a aplicação voltou a gravar sem um novo teste pós-ajuste.</p>
+<p><strong>Solução / Orientação técnica</strong></p>
+<p>Separar claramente o horário do incidente nos logs (<code>21:48:19 UTC</code>) do horário da coleta (<code>21:51:12 UTC</code>), incluir as linhas literais do erro no corpo do parecer e registrar o status real após o <code>chmod 750</code>: permissão ajustada, aguardando validação de nova gravação pela aplicação.</p>
+<p><strong>Aprendizado</strong></p>
+<p>Parecer técnico de suporte e SRE relata exatamente o que foi provado por evidência e testes executados, sem assumir recuperação não verificada.</p>
+<h2 id="9-critérios-de-validação-técnica">9. Critérios de validação técnica<a class="headerlink" href="#9-critérios-de-validação-técnica" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linha de base de saúde e fuso</td>
+<td><code>LAB-LINUX-01</code> em UTC, RAM <code>available</code>, blocos, inodes e portas TCP verificados</td>
+</tr>
+<tr>
+<td>Consulta de logs por tag e syslog</td>
+<td>3 eventos de <code>app-saipher</code> localizados às <code>21:48:19 UTC</code> em ambas as fontes</td>
+</tr>
+<tr>
+<td>Correção de permissão em <code>evidencias</code></td>
+<td>Alterada de <code>740</code> para <code>750</code> e confirmada via <code>ls -ld</code></td>
+</tr>
+<tr>
+<td>Preservação de evidência e filtro</td>
+<td>Original salvo sem sobrescrita e relatório de críticos gerado</td>
+</tr>
+<tr>
+<td>Encerramento do processo <code>sleep 300</code></td>
+<td>Encerrado via <code>SIGTERM</code> (<code>kill 4303</code>) com validação vazia via <code>pgrep -a</code></td>
+</tr>
+<tr>
+<td>Limpeza do ambiente</td>
+<td>Somente <code>~/lab_chamado_010</code> removido ao final</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-conhecimentos-relacionados">10. Conhecimentos relacionados<a class="headerlink" href="#10-conhecimentos-relacionados" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Análise de logs em <code>/var/log/syslog</code> e <code>systemd-journald</code>.</li>
+<li>Diferenciação entre filtro por unit (<code>-u</code>) e identificador (<code>-t</code>).</li>
+<li>Uso de prioridades estruturadas (<code>-p warning</code>, <code>-p err</code>) e janela temporal (<code>--since</code>) com fuso UTC.</li>
+<li>Verificação de saúde em camadas (<code>free -h</code> <code>available</code>, <code>df -h</code>, <code>df -i</code>, <code>ss -tlnp</code>).</li>
+<li>Permissões octais (<code>740</code> vs. <code>750</code>), preservação de evidências e controle gracioso de processos (<code>SIGTERM</code>).</li>
+</ul>
+<h2 id="11-aprendizados-técnicos">11. Aprendizados técnicos<a class="headerlink" href="#11-aprendizados-técnicos" title="Permanent link">&para;</a></h2>
+<h3 id="111-evolução-do-conhecimento">11.1. Evolução do conhecimento<a class="headerlink" href="#111-evolução-do-conhecimento" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Conhecimento</th>
+<th>Aprendizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>journalctl -u</code> vs. <code>-t</code></td>
+<td>Identificar o filtro certo conforme a origem do registro (unit vs. tag de aplicação)</td>
+</tr>
+<tr>
+<td>Busca no <code>/var/log/syslog</code></td>
+<td>Combinar filtragem por identificador com consulta de prioridade real no <code>journald</code></td>
+</tr>
+<tr>
+<td>Validação de saída</td>
+<td>Conferir conteúdo e <code>wc -l</code> de arquivos gerados para evitar evidência vazia</td>
+</tr>
+<tr>
+<td>Redação de parecer</td>
+<td>Separar timestamp do evento, horário da coleta, evidências literais e limite do teste</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-aplicação-em-ambientes-corporativos">11.2. Aplicação em ambientes corporativos<a class="headerlink" href="#112-aplicação-em-ambientes-corporativos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Triagem estruturada de incidentes de aplicação combinando métricas de sistema, portas, permissões e logs em uma única linha do tempo.</li>
+<li>Passagem de turno objetiva entre equipes N1/N2/SRE sem conclusões precipitadas.</li>
+</ul>
+<h3 id="113-boas-práticas">11.3. Boas práticas<a class="headerlink" href="#113-boas-práticas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Validar fuso horário (<code>timedatectl</code>) antes de cruzar timestamps de chamados com logs.</li>
+<li>Conferir <code>df -i</code> além de <code>df -h</code> diante de erros de gravação em disco.</li>
+<li>Preservar o arquivo bruto de evidência antes de aplicar filtros ou gerar relatórios.</li>
+<li>Declarar recuperação completa de um serviço apenas após teste funcional pós-correção.</li>
+</ul>
+<h2 id="12-observação-documental">12. Observação documental<a class="headerlink" href="#12-observação-documental" title="Permanent link">&para;</a></h2>
+<p>Este chamado foi registrado como <strong>Documentado com evidências</strong> a partir da simulação integrada executada em 08/12/2026 no laboratório <code>LAB-LINUX-01</code> (usuário <code>lab_user</code>, sem <code>sudo</code>). As saídas transcritas na seção 7 refletem os comandos e respostas reais obtidos no terminal do laboratório; no bloco final de recriação temporária da pasta (<code>evidencias</code> e <code>criticos.txt</code>), recomenda-se conferir <code>wc -l</code> e confirmar a limpeza final caso uma pasta temporária tenha sido recriada após a primeira remoção validada.</p>
+<hr />
+<h2 id="13-navegação">13. Navegação<a class="headerlink" href="#13-navegação" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../">Página inicial</a></li>
+<li><a href="../../aulas/aula-05-logs-e-diagnostico/">Aula 05 — Logs e diagnóstico</a></li>
+<li><a href="../">Catálogo de chamados</a></li>
+<li><a href="../chamado-009/">Chamado anterior — 009</a></li>
+<li><a href="../../comandos/catalogo-de-comandos/">Catálogo de comandos</a></li>
+<li><a href="../../troubleshooting/">Base de troubleshooting</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../chamado-009/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../comandos/catalogo-de-comandos/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Catálogo de comandos">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Catálogo de comandos
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="linux-footer-status" aria-label="Ambiente do laboratório">
+    <span class="linux-status-dot" aria-hidden="true"></span>
+    <span class="linux-footer-host">LAB-LINUX-01</span>
+    <span class="linux-footer-sep" aria-hidden="true">::</span>
+    <span class="linux-footer-os">Ubuntu Server</span>
+  </div>
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Alex Sandro Vieira de Melo
+    </div>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/alesvmcoding" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.tracking", "navigation.path", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

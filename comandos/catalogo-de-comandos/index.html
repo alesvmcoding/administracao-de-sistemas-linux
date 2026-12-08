@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://alesvmcoding.github.io/administracao-de-sistemas-linux/comandos/catalogo-de-comandos/">
       
       
-        <link rel="prev" href="../../chamados/chamado-009/">
+        <link rel="prev" href="../../chamados/chamado-010/">
       
       
         <link rel="next" href="../../troubleshooting/">
@@ -408,6 +408,8 @@
       
         
       
+        
+      
     
     
     
@@ -572,6 +574,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../aulas/aula-05-logs-e-diagnostico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aula 05 — Logs e diagnóstico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../aulas/planejamento-aulas-01-a-05/" class="md-nav__link">
         
   
@@ -611,6 +641,8 @@
       
         
           
+        
+      
         
       
         
@@ -924,6 +956,34 @@
     
   
     Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chamados/chamado-010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chamado 010 — Diagnóstico integrado de incidentes e análise de logs
   
 
     
@@ -2931,7 +2991,7 @@
 
 
 <h1 id="catálogo-de-comandos">Catálogo de comandos<a class="headerlink" href="#catálogo-de-comandos" title="Permanent link">&para;</a></h1>
-<p>Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos Chamados 001 a 009. A presença no catálogo indica que o comando foi estudado ou usado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.</p>
+<p>Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 05 e nos Chamados 001 a 010. A presença no catálogo indica que o comando foi estudado ou usado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.</p>
 <h2 id="1-identificação-e-recursos-do-sistema">1. Identificação e recursos do sistema<a class="headerlink" href="#1-identificação-e-recursos-do-sistema" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2967,7 +3027,15 @@
 </tr>
 <tr>
 <td><code>df -h /</code></td>
-<td>Consultar utilização do sistema de arquivos raiz</td>
+<td>Consultar utilização de blocos do sistema de arquivos raiz</td>
+</tr>
+<tr>
+<td><code>df -i /</code></td>
+<td>Consultar utilização de inodes do sistema de arquivos raiz</td>
+</tr>
+<tr>
+<td><code>date</code> / <code>timedatectl</code></td>
+<td>Consultar data, hora e fuso horário ativo do servidor</td>
 </tr>
 <tr>
 <td><code>top</code></td>
@@ -3104,6 +3172,10 @@
 <td>Consultar estado detalhado da unidade, <code>Main PID</code> e logs recentes</td>
 </tr>
 <tr>
+<td><code>systemctl --failed --no-pager</code></td>
+<td>Listar unidades do <code>systemd</code> em estado de falha</td>
+</tr>
+<tr>
 <td><code>systemctl is-active servico</code></td>
 <td>Verificar se o serviço está ativo na execução atual</td>
 </tr>
@@ -3134,6 +3206,50 @@
 <tr>
 <td><code>journalctl -xeu servico --no-pager</code></td>
 <td>Consultar logs detalhados com mensagens explicativas para diagnóstico de falhas</td>
+</tr>
+<tr>
+<td><code>journalctl --list-boots</code></td>
+<td>Listar inicializações registradas no journal com índice relativo, Boot ID e janela temporal</td>
+</tr>
+<tr>
+<td><code>journalctl -b [-1]</code></td>
+<td>Filtrar registros do boot atual (<code>0</code>) ou anterior (<code>-1</code>)</td>
+</tr>
+<tr>
+<td><code>journalctl -t identificador</code></td>
+<td>Filtrar registros pelo campo <code>SYSLOG_IDENTIFIER</code> (como tags do <code>logger -t</code>)</td>
+</tr>
+<tr>
+<td><code>journalctl -p nivel</code></td>
+<td>Filtrar pela severidade RFC 5424 indicada e todas as mais graves (<code>0</code> a <code>7</code>)</td>
+</tr>
+<tr>
+<td><code>journalctl --since ... --until ...</code></td>
+<td>Recortar eventos por período absoluto ou relativo (<code>systemd.time(7)</code>)</td>
+</tr>
+<tr>
+<td><code>journalctl -f</code></td>
+<td>Acompanhar novos registros em tempo real</td>
+</tr>
+<tr>
+<td><code>journalctl -k</code></td>
+<td>Exibir somente mensagens do kernel no journal</td>
+</tr>
+<tr>
+<td><code>journalctl --disk-usage</code></td>
+<td>Consultar espaço em disco ocupado pelos arquivos do journal</td>
+</tr>
+<tr>
+<td><code>sudo dmesg -T</code></td>
+<td>Ler o <em>kernel ring buffer</em> com data e hora legíveis</td>
+</tr>
+<tr>
+<td><code>logger -t tag -p nivel msg</code></td>
+<td>Enviar mensagem controlada ao syslog/journal para testes e auditoria</td>
+</tr>
+<tr>
+<td><code>logrotate</code></td>
+<td>Gerenciar rotação, compressão e descarte automático de arquivos de log em <code>/etc/logrotate.d/</code></td>
 </tr>
 <tr>
 <td><code>sudo sshd -t</code></td>
@@ -4709,8 +4825,10 @@
 <ul>
 <li><a href="../../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
 <li><a href="../../aulas/aula-04-processos-servicos-pacotes/">Aula 04 — Processos, serviços e pacotes</a></li>
+<li><a href="../../aulas/aula-05-logs-e-diagnostico/">Aula 05 — Logs e diagnóstico</a></li>
 <li><a href="../../chamados/chamado-008/">Chamado 008 — Análise de incidentes</a></li>
 <li><a href="../../chamados/chamado-009/">Chamado 009 — Falha no serviço SSH</a></li>
+<li><a href="../../chamados/chamado-010/">Chamado 010 — Diagnóstico integrado de incidentes</a></li>
 <li><a href="../../troubleshooting/">Base de troubleshooting</a></li>
 </ul>
 <hr />
@@ -4721,6 +4839,7 @@
 <li><a href="../../aulas/aula-02-usuarios-grupos-permissoes/">Aula 02 — Usuários, grupos e permissões</a></li>
 <li><a href="../../aulas/aula-03-arquivos-e-diretorios/">Aula 03 — Arquivos e diretórios</a></li>
 <li><a href="../../aulas/aula-04-processos-servicos-pacotes/">Aula 04 — Processos, serviços e pacotes</a></li>
+<li><a href="../../aulas/aula-05-logs-e-diagnostico/">Aula 05 — Logs e diagnóstico</a></li>
 <li><a href="../../chamados/">Catálogo de chamados</a></li>
 <li><a href="../../troubleshooting/">Troubleshooting</a></li>
 </ul>
@@ -4759,7 +4878,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../../chamados/chamado-009/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração">
+          <a href="../../chamados/chamado-010/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Chamado 010 — Diagnóstico integrado de incidentes e análise de logs">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -4769,7 +4888,7 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração
+                Chamado 010 — Diagnóstico integrado de incidentes e análise de logs
               </div>
             </div>
           </a>
