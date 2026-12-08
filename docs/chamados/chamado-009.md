@@ -301,5 +301,6 @@ As saídas brutas integrais de terminal não foram arquivadas textualmente; port
 - [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
 - [Catálogo de chamados](README.md)
 - [Chamado anterior — 008](chamado-008.md)
+- [Próximo chamado — 010](chamado-010.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)
 - [Base de troubleshooting](../troubleshooting/README.md)

@@ -102,6 +102,7 @@ nav:
       - Aula 02 — Usuários, grupos e permissões: aulas/aula-02-usuarios-grupos-permissoes.md
       - Aula 03 — Arquivos e diretórios: aulas/aula-03-arquivos-e-diretorios.md
       - Aula 04 — Processos, serviços e pacotes: aulas/aula-04-processos-servicos-pacotes.md
+      - Aula 05 — Logs e diagnóstico: aulas/aula-05-logs-e-diagnostico.md
       - Planejamento das aulas 01 a 05: aulas/planejamento-aulas-01-a-05.md
 
   - Chamados técnicos:
@@ -115,6 +116,7 @@ nav:
       - Chamado 007 — Validação de permissões e revogação de acessos: chamados/chamado-007.md
       - Chamado 008 — Falhas recorrentes em servidor de aplicação: chamados/chamado-008.md
       - Chamado 009 — Diagnóstico de falha no serviço SSH após manutenção de configuração: chamados/chamado-009.md
+      - Chamado 010 — Diagnóstico integrado de incidentes e análise de logs: chamados/chamado-010.md
 
   - Base de conhecimento:
       - Catálogo de comandos: comandos/catalogo-de-comandos.md

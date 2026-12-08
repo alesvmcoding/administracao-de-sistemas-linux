@@ -23,11 +23,11 @@ Quando o registro original não está integralmente disponível, o cenário é i
 
 <div class="grid cards" markdown>
 
-- :material-ticket-outline: **9 chamados técnicos**
+- :material-ticket-outline: **10 chamados técnicos**
 
     Cenários práticos documentados.
 
-- :material-book-open-variant: **4 aulas**
+- :material-book-open-variant: **5 aulas**
 
     Conteúdos aplicados em laboratório.
 
@@ -35,9 +35,9 @@ Quando o registro original não está integralmente disponível, o cenário é i
 
     Servidor LAB-LINUX-01.
 
-- :material-folder-multiple-outline: **4 áreas de conhecimento**
+- :material-folder-multiple-outline: **5 áreas de conhecimento**
 
-    Fundamentos, controle de acesso, gerenciamento de arquivos e processos/serviços.
+    Fundamentos, controle de acesso, arquivos, processos/serviços e logs/diagnóstico.
 
 </div>
 
@@ -54,6 +54,7 @@ Quando o registro original não está integralmente disponível, o cenário é i
 | [007](chamado-007.md) | Investigação de permissões em arquivos e diretórios | 02 |
 | [008](chamado-008.md) | Coleta de evidências, análise de logs e diagnóstico de incidentes | 03 |
 | [009](chamado-009.md) | Diagnóstico de falha no serviço SSH após manutenção de configuração | 04 |
+| [010](chamado-010.md) | Diagnóstico integrado de incidentes e análise de logs | 05 |
 
 ---
 
@@ -241,6 +242,32 @@ Chamados relacionados ao gerenciamento de serviços no `systemd`, análise de lo
 
 [Consultar Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
 
+### 5.5. Logs e diagnóstico integrado de incidentes
+
+Chamados relacionados à inspeção de `/var/log`, consultas combinadas no `journalctl`, leitura do kernel, verificação de inodes e portas TCP, e elaboração de parecer técnico estruturado.
+
+<div class="grid cards" markdown>
+
+- :material-file-chart-outline: **Chamado 010**
+
+    ---
+
+    Diagnóstico integrado de incidentes e análise de logs (`app-saipher`).
+
+    **Competências aplicadas:**
+
+    - Linha de base (`free -h`, `df -h`, `df -i`, `ss -tlnp`).
+    - Consulta com `journalctl -b -t` e `/var/log/syslog`.
+    - Correção de permissão (`740` para `750`) e preservação de evidência.
+    - Encerramento gracioso e validação de processo (`SIGTERM`).
+    - Parecer técnico estruturado com timestamps em UTC.
+
+    [:octicons-arrow-right-24: Consultar chamado](chamado-010.md)
+
+</div>
+
+[Consultar Aula 05 — Logs e diagnóstico](../aulas/aula-05-logs-e-diagnostico.md)
+
 ---
 
 ## 6. Distribuição dos chamados
@@ -251,7 +278,8 @@ Chamados relacionados ao gerenciamento de serviços no `systemd`, análise de lo
 | Usuários, grupos e permissões | 5 |
 | Arquivos, diretórios e investigação | 1 |
 | Processos, serviços e pacotes | 1 |
-| **Total** | **9** |
+| Logs e diagnóstico integrado | 1 |
+| **Total** | **10** |
 
 ```mermaid
 pie showData
@@ -260,6 +288,7 @@ pie showData
     "Usuários, grupos e permissões" : 5
     "Arquivos e investigação de incidentes" : 1
     "Processos, serviços e pacotes" : 1
+    "Logs e diagnóstico integrado" : 1
 ```
 
 ## 7. Destaque técnico — Chamado 008
@@ -384,20 +413,20 @@ Todos os chamados seguem o modelo canônico definido em `PADROES.md`, estruturad
 
 | Competência | Chamados relacionados |
 |---|---|
-| Identificação de servidores | 001, 002, 008, 009 |
+| Identificação de servidores | 001, 002, 008, 009, 010 |
 | Diagnóstico de conectividade | 002 |
 | Administração de serviços (`systemd`) | 002, 009 |
 | Administração de usuários | 003, 005, 006, 007 |
 | Administração de grupos | 003, 004, 005, 006, 007 |
-| Gerenciamento de permissões | 004, 006, 007 |
+| Gerenciamento de permissões | 004, 006, 007, 010 |
 | Revogação de acessos | 005, 006, 007 |
-| Manipulação de arquivos | 004, 006, 007, 008 |
+| Manipulação de arquivos | 004, 006, 007, 008, 010 |
 | Pesquisa de arquivos | 008 |
 | Pesquisa textual e expressões regulares | 008 |
-| Preservação de evidências | 008 |
-| Análise de logs e `journalctl` | 008, 009 |
-| Diagnóstico preliminar e troubleshooting de serviços | 008, 009 |
-| Documentação técnica | 001 a 009 |
+| Preservação de evidências | 008, 010 |
+| Análise de logs e `journalctl` | 008, 009, 010 |
+| Diagnóstico integrado e troubleshooting | 008, 009, 010 |
+| Documentação técnica | 001 a 010 |
 
 ## 12. Considerações sobre os registros
 
@@ -429,5 +458,6 @@ Os próximos cenários serão direcionados aos seguintes conhecimentos:
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
 - [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 - [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
+- [Aula 05 — Logs e diagnóstico](../aulas/aula-05-logs-e-diagnostico.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)
 - [Base de troubleshooting](../troubleshooting/README.md)

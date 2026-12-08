@@ -6,7 +6,7 @@ Esta seção centraliza os cenários de diagnóstico documentados nos laboratór
 
 Nenhum incidente histórico completo (com transcrição integral de terminal do início ao fim) foi recuperado dos primeiros laboratórios. Os cenários abaixo representam problemas e correções documentados como referência técnica a partir das aulas e chamados reconstruídos ou parcialmente recuperados.
 
-## 2. Como pensar um troubleshooting Linux (Aulas 01 a 04)
+## 2. Como pensar um troubleshooting Linux (Aulas 01 a 05)
 
 Administrar servidores Linux com segurança exige investigar antes de alterar. Em qualquer incidente real, o administrador atua por camadas, partindo do contexto do servidor e das evidências objetivas até chegar à causa raiz, sem reiniciar serviços às cegas ou aplicar permissões inseguras para "fazer funcionar".
 
@@ -39,7 +39,8 @@ flowchart TD
 | **SSH recusado ou serviço caiu após manutenção** | O que o log do serviço diz sobre o motivo da falha? A porta está em escuta? | `systemctl status ssh`, `journalctl -xeu ssh --no-pager`, `sudo sshd -t`, `sudo ss -tlnp`, conferir NAT (`2222→22`) | Não repetir `sudo systemctl restart` às cegas sem ler `journalctl -xeu`, nem esquecer de validar `is-enabled` |
 | **`Permission denied` em arquivo ou diretório** | Quais grupos estão ativos na sessão? Falta `x` no diretório pai ou dono/grupo está errado? | `whoami`, `id`, `pwd`, `ls -ld`, `ls -l`, testar sem `sudo` | Não aplicar `chmod 777` nem usar `sudo` apenas para contornar erro de caminho ou proprietário |
 | **Desligamento / revogação de usuário** | As 5 camadas (senha, expiração, grupos, sessões/processos e retenção) foram tratadas? | `sudo passwd -l`/`-S`, `sudo usermod --expiredate 1`, `sudo chage -l`, `sudo gpasswd -d`, `who \| grep -w`, `pgrep -a -u`, `ls -ld /home/...` | Não parar apenas no `passwd -l` nem executar `userdel -r` quando há política de retenção |
-| **Análise de incidentes em arquivos de log** | A evidência original está preservada? O filtro foi testado antes de gravar? | `find`, `cp -p`, `wc -l`, `head`/`tail`, `less`, `grep -E "ERROR\|WARNING"`, `diff` + `echo $?` | Não redirecionar (`>`) sobre o arquivo de origem, não deixar `\|` sem aspas e não declarar causa raiz sem prova |
+| **Análise de incidentes em arquivos de log** | A evidência original está preservada? O filtro (`-u` vs. `-t`, UTC) está correto? | `journalctl -b -t/-u`, `journalctl -p`, `/var/log/syslog`, `/var/log/auth.log`, `sudo dmesg -T` | Não redirecionar (`>`) sobre a origem, não confundir `-u` com `-t` nem ignorar fuso UTC |
+| **Disco acusa falta de espaço com GB livres** | Os `inodes` esgotaram ou há logs sem rotação? | `df -h /`, `df -i /`, `journalctl --disk-usage`, `ls -lh /var/log` | Não apagar logs às cegas sem verificar `logrotate` nem antes de coletar evidência |
 | **Instalação, atualização ou remoção de software** | O índice está atualizado? Quais dependências serão afetadas? Preciso manter configs? | `sudo apt update`, `apt policy pacote`, revisar resumo antes de `install`/`upgrade`/`remove`/`purge` | Não confirmar `upgrade` ou `autoremove` sem ler a lista de pacotes que serão alterados ou removidos |
 
 ### 2.3. Checklist mental antes de encerrar qualquer chamado
@@ -82,6 +83,15 @@ flowchart TD
 | Processo suspenso em estado `T` no terminal | Uso de `Ctrl+Z` (`SIGTSTP`) no lugar de `Ctrl+C` (`SIGINT`) | [Aula 04](../aulas/aula-04-processos-servicos-pacotes.md#52-processo-suspenso-em-estado-t-após-ctrlz) |
 | Encerramento abrupto com `SIGKILL` (`-9`) | Forçar parada sem tentar encerramento gracioso com `SIGTERM` (`-15`) | [Aula 04](../aulas/aula-04-processos-servicos-pacotes.md#53-uso-prematuro-de-kill--9-sigkill) |
 | Confusão entre `apt remove`, `apt purge` e `apt autoremove` | `remove` mantém configurações e não executa `autoremove` automaticamente | [Aula 04](../aulas/aula-04-processos-servicos-pacotes.md#54-confusão-entre-remoção-de-pacote-remoção-de-configurações-e-limpeza-de-órfãos) |
+
+### 3.4. Logs e diagnóstico integrado (Aula 05)
+
+| Problema | Causa principal | Referência |
+|---|---|---|
+| Ausência aparente de `/var/log/syslog` | Saída de `ls -lh /var/log` truncada por `head -n 25` antes da letra `s` | [Aula 05](../aulas/aula-05-logs-e-diagnostico.md#5-troubleshooting) |
+| `journalctl -u` retornando `-- No entries --` | Uso de `-u` (unit `systemd`) no lugar de `-t` (`SYSLOG_IDENTIFIER` do `logger`) | [Chamado 010](../chamados/chamado-010.md#8-troubleshooting) |
+| Confusão entre `ext4 journal` e `systemd-journald` | Homônimo entre o diário do sistema de arquivos em disco e o serviço de logs | [Aula 05](../aulas/aula-05-logs-e-diagnostico.md#5-troubleshooting) |
+| Triagem de erros `vmwgfx` e diferença de fuso UTC | Avisos do driver gráfico virtual no VirtualBox e logs em UTC (`+00:00`) vs. horário local | [Aula 05](../aulas/aula-05-logs-e-diagnostico.md#5-troubleshooting) |
 
 ## 4. Modelo padrão para novos registros
 
@@ -1373,8 +1383,10 @@ A resolução deve ser confirmada mediante evidências adequadas, como:
 
 - [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 - [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
+- [Aula 05 — Logs e diagnóstico](../aulas/aula-05-logs-e-diagnostico.md)
 - [Chamado 008 — Falhas recorrentes em servidor de aplicação](../chamados/chamado-008.md)
 - [Chamado 009 — Falha no serviço SSH](../chamados/chamado-009.md)
+- [Chamado 010 — Diagnóstico integrado de incidentes e análise de logs](../chamados/chamado-010.md)
 - [Catálogo de comandos Linux](../comandos/catalogo-de-comandos.md)
 
 ---
@@ -1386,5 +1398,6 @@ A resolução deve ser confirmada mediante evidências adequadas, como:
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
 - [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 - [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
+- [Aula 05 — Logs e diagnóstico](../aulas/aula-05-logs-e-diagnostico.md)
 - [Catálogo de chamados](../chamados/README.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)

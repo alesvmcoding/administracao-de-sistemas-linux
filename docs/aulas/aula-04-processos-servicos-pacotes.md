@@ -651,7 +651,7 @@ Em conformidade com as diretrizes de integridade documental do repositório:
 
 Com a conclusão de processos, serviços e pacotes, a próxima etapa da trilha aprofundará a investigação de logs do sistema operacional, correlação de eventos e diagnóstico integrado de incidentes.
 
-**Próxima aula:** Aula 05 — Logs e diagnóstico (consultar [Planejamento das aulas 01 a 05](planejamento-aulas-01-a-05.md)).
+**Próxima aula:** [Aula 05 — Logs e diagnóstico](aula-05-logs-e-diagnostico.md) (consultar [Planejamento das aulas 01 a 05](planejamento-aulas-01-a-05.md)).
 
 ---
 
@@ -660,6 +660,7 @@ Com a conclusão de processos, serviços e pacotes, a próxima etapa da trilha a
 - [Página inicial](../index.md)
 - [Aula anterior — Arquivos e diretórios](aula-03-arquivos-e-diretorios.md)
 - [Chamado 009 — Falha no serviço SSH](../chamados/chamado-009.md)
+- [Próxima aula — Logs e diagnóstico](aula-05-logs-e-diagnostico.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)
 - [Base de troubleshooting](../troubleshooting/README.md)
 - [Planejamento das aulas 01 a 05](planejamento-aulas-01-a-05.md)

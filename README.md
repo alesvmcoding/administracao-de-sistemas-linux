@@ -152,9 +152,19 @@ O desenvolvimento do projeto segue uma metodologia orientada à prática:
 
 [Consultar documentação da Aula 04](docs/aulas/aula-04-processos-servicos-pacotes.md)
 
-### Próximos conteúdos
+### Aula 05 — Logs e diagnóstico
 
-- Aula 05 — Logs e diagnóstico.
+- Finalidade e estrutura dos registros de log e severidades da RFC 5424 (`0` a `7`).
+- Diretório `/var/log`, grupo `adm`, `rsyslog`, `logrotate`, `systemd-journald` e `dmesg`.
+- Consultas combinadas com `journalctl` (`-u`, `-t`, `--list-boots`, `-b`, `-p`, `--since`, `--until`, `-f`, `-k`, `--disk-usage`).
+- Conversão de fuso UTC vs. horário local e distinção do homônimo `ext4 journal`.
+- Diagnóstico integrado (método SRE, `df -i`, `ss -tlnp`, mudanças recentes e parecer técnico em cinco blocos).
+
+[Consultar documentação da Aula 05](docs/aulas/aula-05-logs-e-diagnostico.md)
+
+### Próximas etapas
+
+- Aprofundamento em redes, monitoramento e serviços de infraestrutura.
 
 ## Progresso dos estudos
 
@@ -164,7 +174,7 @@ O desenvolvimento do projeto segue uma metodologia orientada à prática:
 | 02 | Usuários, grupos e permissões | Concluída |
 | 03 | Arquivos e diretórios | Concluída |
 | 04 | Processos, serviços e pacotes | Concluída |
-| 05 | Logs e diagnóstico | Planejada |
+| 05 | Logs e diagnóstico | Concluída |
 
 ## Simulações de chamados técnicos
 
@@ -183,6 +193,7 @@ Cada registro apresenta o contexto do atendimento, os procedimentos realizados, 
 | [007](docs/chamados/chamado-007.md) | Investigação de permissões em arquivos e diretórios |
 | [008](docs/chamados/chamado-008.md) | Coleta de evidências, análise de logs e diagnóstico de incidentes |
 | [009](docs/chamados/chamado-009.md) | Diagnóstico de falha no serviço SSH após manutenção de configuração |
+| [010](docs/chamados/chamado-010.md) | Diagnóstico integrado de incidentes e análise de logs |
 
 [Consultar catálogo completo de chamados](docs/chamados/README.md)
 
@@ -247,11 +258,11 @@ O atendimento foi documentado mantendo o incidente em investigação.
 | Categoria | Comandos |
 |---|---|
 | Identificação do sistema | `hostname`, `whoami`, `id`, `uptime` |
-| Recursos computacionais | `free`, `df`, `top`, `htop` |
+| Recursos computacionais | `free`, `df -h`, `df -i`, `top`, `htop` |
 | Processos, sinais e jobs | `ps`, `top`, `htop`, `pgrep`, `kill`, `pkill`, `jobs`, `bg`, `fg` |
-| Rede e DNS | `ip`, `ping`, `ss`, `resolvectl`, `getent hosts` |
+| Rede, portas e DNS | `ip`, `ping`, `ss`, `resolvectl`, `getent hosts` |
 | Gerenciamento de pacotes | `apt`, `apt policy` |
-| Serviços e logs de unidade | `systemctl`, `journalctl`, `sshd -t` |
+| Serviços e logs | `systemctl`, `journalctl`, `dmesg`, `logger`, `logrotate`, `sshd -t` |
 | Usuários | `adduser`, `usermod`, `userdel`, `passwd`, `chage` |
 | Grupos | `groupadd`, `groups`, `gpasswd`, `getent` |
 | Permissões | `chmod`, `chown`, `chgrp` |
@@ -288,6 +299,7 @@ Entre os cenários abordados nas atividades estão:
 - Falhas na inicialização de serviços no `systemd` após alteração de configuração.
 - Processos suspensos (`T`) e encerramento seguro com sinais.
 - Diferença entre `apt remove`, `apt purge` e limpeza explícita com `apt autoremove`.
+- Uso de `-u` no lugar de `-t` no `journalctl`, fuso UTC, truncamento por `head`, `ext4 journal` e esgotamento de inodes (`df -i`).
 
 [Consultar base de troubleshooting](docs/troubleshooting/README.md)
 
@@ -314,6 +326,7 @@ administracao-de-sistemas-linux/
 │   │   ├── aula-02-usuarios-grupos-permissoes.md
 │   │   ├── aula-03-arquivos-e-diretorios.md
 │   │   ├── aula-04-processos-servicos-pacotes.md
+│   │   ├── aula-05-logs-e-diagnostico.md
 │   │   └── planejamento-aulas-01-a-05.md
 │   ├── chamados/
 │   │   ├── README.md
@@ -325,7 +338,8 @@ administracao-de-sistemas-linux/
 │   │   ├── chamado-006.md
 │   │   ├── chamado-007.md
 │   │   ├── chamado-008.md
-│   │   └── chamado-009.md
+│   │   ├── chamado-009.md
+│   │   └── chamado-010.md
 │   ├── comandos/
 │   │   └── catalogo-de-comandos.md
 │   ├── troubleshooting/

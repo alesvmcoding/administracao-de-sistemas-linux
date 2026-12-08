@@ -1,6 +1,6 @@
 # Catálogo de comandos
 
-Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos Chamados 001 a 009. A presença no catálogo indica que o comando foi estudado ou usado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.
+Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 05 e nos Chamados 001 a 010. A presença no catálogo indica que o comando foi estudado ou usado como referência técnica, não necessariamente que cada execução possui saída de terminal arquivada.
 
 ## 1. Identificação e recursos do sistema
 
@@ -12,7 +12,9 @@ Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos
 | `cat /etc/os-release` | Identificar a distribuição Linux |
 | `uptime` | Consultar tempo de atividade e carga média |
 | `free -h` | Consultar utilização de memória RAM e swap |
-| `df -h /` | Consultar utilização do sistema de arquivos raiz |
+| `df -h /` | Consultar utilização de blocos do sistema de arquivos raiz |
+| `df -i /` | Consultar utilização de inodes do sistema de arquivos raiz |
+| `date` / `timedatectl` | Consultar data, hora e fuso horário ativo do servidor |
 | `top` | Monitorar processos e consumo de recursos em tempo real |
 | `pwd` | Consultar o diretório de trabalho atual |
 
@@ -51,6 +53,7 @@ Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos
 | `sudo apt purge pacote` | Remover o pacote e os arquivos de configuração gerenciados |
 | `sudo apt autoremove` | Remover explicitamente dependências órfãs não mais necessárias |
 | `systemctl status servico` | Consultar estado detalhado da unidade, `Main PID` e logs recentes |
+| `systemctl --failed --no-pager` | Listar unidades do `systemd` em estado de falha |
 | `systemctl is-active servico` | Verificar se o serviço está ativo na execução atual |
 | `systemctl is-enabled servico` | Verificar se a inicialização automática no boot está habilitada |
 | `systemctl is-failed servico` | Verificar se a unidade encontra-se em estado de falha |
@@ -59,6 +62,17 @@ Lista consolidada dos comandos estudados e referenciados nas Aulas 01 a 04 e nos
 | `sudo systemctl disable servico` | Desabilitar inicialização automática no boot |
 | `journalctl -u servico -n 15 --no-pager` | Consultar os últimos registros de log de uma unidade específica sem paginador |
 | `journalctl -xeu servico --no-pager` | Consultar logs detalhados com mensagens explicativas para diagnóstico de falhas |
+| `journalctl --list-boots` | Listar inicializações registradas no journal com índice relativo, Boot ID e janela temporal |
+| `journalctl -b [-1]` | Filtrar registros do boot atual (`0`) ou anterior (`-1`) |
+| `journalctl -t identificador` | Filtrar registros pelo campo `SYSLOG_IDENTIFIER` (como tags do `logger -t`) |
+| `journalctl -p nivel` | Filtrar pela severidade RFC 5424 indicada e todas as mais graves (`0` a `7`) |
+| `journalctl --since ... --until ...` | Recortar eventos por período absoluto ou relativo (`systemd.time(7)`) |
+| `journalctl -f` | Acompanhar novos registros em tempo real |
+| `journalctl -k` | Exibir somente mensagens do kernel no journal |
+| `journalctl --disk-usage` | Consultar espaço em disco ocupado pelos arquivos do journal |
+| `sudo dmesg -T` | Ler o *kernel ring buffer* com data e hora legíveis |
+| `logger -t tag -p nivel msg` | Enviar mensagem controlada ao syslog/journal para testes e auditoria |
+| `logrotate` | Gerenciar rotação, compressão e descarte automático de arquivos de log em `/etc/logrotate.d/` |
 | `sudo sshd -t` | Validar a sintaxe da configuração do OpenSSH (`/etc/ssh/sshd_config`) antes de `reload`/`restart` *(referência complementar)* |
 
 ## 4. Identidade, usuários, grupos e revogação
@@ -948,8 +962,10 @@ help cd
 
 - [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 - [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
+- [Aula 05 — Logs e diagnóstico](../aulas/aula-05-logs-e-diagnostico.md)
 - [Chamado 008 — Análise de incidentes](../chamados/chamado-008.md)
 - [Chamado 009 — Falha no serviço SSH](../chamados/chamado-009.md)
+- [Chamado 010 — Diagnóstico integrado de incidentes](../chamados/chamado-010.md)
 - [Base de troubleshooting](../troubleshooting/README.md)
 
 ---
@@ -961,5 +977,6 @@ help cd
 - [Aula 02 — Usuários, grupos e permissões](../aulas/aula-02-usuarios-grupos-permissoes.md)
 - [Aula 03 — Arquivos e diretórios](../aulas/aula-03-arquivos-e-diretorios.md)
 - [Aula 04 — Processos, serviços e pacotes](../aulas/aula-04-processos-servicos-pacotes.md)
+- [Aula 05 — Logs e diagnóstico](../aulas/aula-05-logs-e-diagnostico.md)
 - [Catálogo de chamados](../chamados/README.md)
 - [Troubleshooting](../troubleshooting/README.md)

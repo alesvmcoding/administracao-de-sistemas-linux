@@ -14,9 +14,9 @@ As atividades são desenvolvidas em ambiente de laboratório, combinando fundame
 | 02 | Usuários, grupos e permissões | Concluída |
 | 03 | Arquivos e diretórios | Concluída |
 | 04 | Processos, serviços e pacotes | Concluída |
-| 05 | Logs e diagnóstico de incidentes | Próxima aula |
+| 05 | Logs e diagnóstico de incidentes | Concluída |
 
-**Progresso desta etapa: 4 de 5 aulas concluídas (80%).**
+**Progresso desta etapa: 5 de 5 aulas concluídas (100%).**
 
 ## 3. Metodologia de estudos
 
@@ -280,8 +280,10 @@ Competências esperadas:
 
 ## 6. Aula 05 — Logs e diagnóstico de incidentes
 
-!!! info "Próxima aula"
-    Esta aula dará continuidade à trilha após a conclusão da Aula 04, aprofundando a análise de logs do sistema e o diagnóstico integrado de incidentes.
+!!! success "Aula concluída"
+    Os três módulos previstos foram concluídos no laboratório `LAB-LINUX-01`, incluindo a inspeção real de `/var/log`, `dmesg`, filtros no `journalctl`, triagem de erros do kernel e a simulação integrada do [Chamado 010](../chamados/chamado-010.md).
+
+**Documentação consolidada:** [Aula 05 — Logs e diagnóstico](aula-05-logs-e-diagnostico.md) | [Chamado 010](../chamados/chamado-010.md)
 
 ### 6.1. Objetivos
 
@@ -295,61 +297,63 @@ Competências esperadas:
 
 ### 6.2. Módulo 01 — Fundamentos de logs
 
-Conteúdos previstos:
+Conteúdos concluídos:
 
-- [ ] Finalidade dos logs.
-- [ ] Estrutura dos registros.
-- [ ] Classificação de eventos.
-- [ ] Diretório /var/log.
-- [ ] Logs de autenticação.
-- [ ] Logs de serviços.
-- [ ] Registros do kernel.
-- [ ] Identificação de eventos relevantes.
+- [x] Finalidade dos logs.
+- [x] Estrutura dos registros.
+- [x] Classificação de eventos (RFC 5424).
+- [x] Diretório `/var/log`.
+- [x] Logs de autenticação (`/var/log/auth.log`).
+- [x] Logs de serviços (`/var/log/syslog`, `systemd-journald`).
+- [x] Registros do kernel (`dmesg`, `/var/log/kern.log`).
+- [x] Identificação de eventos relevantes.
 
 ### 6.3. Módulo 02 — Consulta de eventos do sistema
 
-Conteúdos previstos:
+Conteúdos concluídos:
 
-- [ ] Introdução ao journalctl.
-- [ ] Consulta de registros do sistema.
-- [ ] Pesquisa por serviço.
-- [ ] Pesquisa por período.
-- [ ] Pesquisa por prioridade.
-- [ ] Consulta dos registros de inicialização.
-- [ ] Acompanhamento de eventos em tempo real.
-- [ ] Combinação de comandos de pesquisa.
+- [x] Introdução ao `journalctl`.
+- [x] Consulta de registros do sistema.
+- [x] Pesquisa por unidade (`-u`) e identificador (`-t`).
+- [x] Pesquisa por período (`--since`, `--until` e fuso UTC).
+- [x] Pesquisa por prioridade (`-p`).
+- [x] Consulta dos registros de inicialização (`--list-boots`, `-b`, `-b -1`).
+- [x] Acompanhamento de eventos em tempo real (`-f`).
+- [x] Combinação de comandos de pesquisa.
 
-**Comandos previstos:**
+**Comandos estudados:**
 
 | Comando | Aplicação |
 |---|---|
-| journalctl | Consultar registros do journal |
-| journalctl -u | Filtrar registros por unidade |
-| journalctl -b | Consultar registros da inicialização atual |
-| journalctl -p | Filtrar registros por prioridade |
-| journalctl --since | Consultar registros a partir de um período |
-| journalctl --until | Limitar o período consultado |
-| journalctl -f | Acompanhar novos registros |
-| dmesg | Consultar mensagens do kernel, conforme permissões |
-| grep | Pesquisar padrões |
-| tail | Consultar registros recentes |
+| `journalctl` | Consultar registros do journal |
+| `journalctl -u` | Filtrar registros por unidade |
+| `journalctl -t` | Filtrar registros por identificador (`SYSLOG_IDENTIFIER`) |
+| `journalctl -b` / `--list-boots` | Consultar registros da inicialização atual ou anterior |
+| `journalctl -p` | Filtrar registros por prioridade |
+| `journalctl --since` | Consultar registros a partir de um período |
+| `journalctl --until` | Limitar o período consultado |
+| `journalctl -f` | Acompanhar novos registros em tempo real |
+| `dmesg -T` | Consultar mensagens do kernel com data/hora legível |
+| `logger` | Enviar mensagens controladas ao syslog/journal |
+| `grep` | Pesquisar padrões |
+| `tail` | Consultar registros recentes |
 
 ### 6.4. Módulo 03 — Diagnóstico de incidentes
 
-Conteúdos previstos:
+Conteúdos concluídos:
 
-- [ ] Identificação de sintomas.
-- [ ] Levantamento de informações.
-- [ ] Verificação de recursos computacionais.
-- [ ] Verificação de processos.
-- [ ] Verificação de serviços.
-- [ ] Análise de conectividade.
-- [ ] Análise de logs.
-- [ ] Construção de linha do tempo.
-- [ ] Correlação de eventos.
-- [ ] Levantamento de hipóteses.
-- [ ] Validação de possíveis causas.
-- [ ] Registro técnico do atendimento.
+- [x] Identificação de sintomas.
+- [x] Levantamento de informações.
+- [x] Verificação de recursos computacionais (`free -h`, `df -h`, `df -i`).
+- [x] Verificação de processos.
+- [x] Verificação de serviços e sockets (`systemctl`, `ss -tlnp`).
+- [x] Análise de conectividade.
+- [x] Análise de logs.
+- [x] Construção de linha do tempo (com conversão UTC).
+- [x] Correlação de eventos.
+- [x] Levantamento de hipóteses.
+- [x] Validação de possíveis causas.
+- [x] Registro técnico do atendimento.
 
 ### 6.5. Aplicação prática integrada
 
@@ -371,14 +375,14 @@ flowchart TD
 
 ### 6.6. Entregáveis previstos
 
-- [ ] Exercícios práticos dos módulos.
-- [ ] Simulação integrada de incidente.
-- [ ] Revisão dos conhecimentos.
-- [ ] Documentação da Aula 05.
-- [ ] Atualização do catálogo de chamados.
-- [ ] Atualização do catálogo de comandos.
-- [ ] Atualização da base de troubleshooting.
-- [ ] Atualização do portal.
+- [x] Exercícios práticos dos módulos.
+- [x] Simulação integrada de incidente ([Chamado 010](../chamados/chamado-010.md)).
+- [x] Revisão dos conhecimentos.
+- [x] Documentação da Aula 05 ([Aula 05](aula-05-logs-e-diagnostico.md)).
+- [x] Atualização do catálogo de chamados.
+- [x] Atualização do catálogo de comandos.
+- [x] Atualização da base de troubleshooting.
+- [x] Atualização do portal.
 
 ---
 
@@ -403,8 +407,8 @@ flowchart TD
 | Administração de processos | 04 | Desenvolvida em laboratório |
 | Administração de serviços | 04 | Desenvolvida em laboratório |
 | Gerenciamento de pacotes | 04 | Desenvolvida em laboratório |
-| Análise de logs do sistema | 05 | Próxima aula |
-| Diagnóstico integrado | 05 | Próxima aula |
+| Análise de logs do sistema | 05 | Desenvolvida em laboratório |
+| Diagnóstico integrado | 05 | Desenvolvida em laboratório |
 
 ## 8. Evolução do projeto
 
@@ -413,7 +417,7 @@ flowchart LR
     A["Aula 01<br>Concluída"] --> B["Aula 02<br>Concluída"]
     B --> C["Aula 03<br>Concluída"]
     C --> D["Aula 04<br>Concluída"]
-    D --> E["Aula 05<br>Próxima aula"]
+    D --> E["Aula 05<br>Concluída"]
 ```
 
 ## 9. Continuidade dos estudos
@@ -431,6 +435,7 @@ A continuidade será definida conforme o planejamento de estudos vigente, respei
 - [Aula 02 — Usuários, grupos e permissões](aula-02-usuarios-grupos-permissoes.md)
 - [Aula 03 — Arquivos e diretórios](aula-03-arquivos-e-diretorios.md)
 - [Aula 04 — Processos, serviços e pacotes](aula-04-processos-servicos-pacotes.md)
+- [Aula 05 — Logs e diagnóstico](aula-05-logs-e-diagnostico.md)
 - [Catálogo de chamados](../chamados/README.md)
 - [Catálogo de comandos](../comandos/catalogo-de-comandos.md)
 - [Base de troubleshooting](../troubleshooting/README.md)

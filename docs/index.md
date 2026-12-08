@@ -20,9 +20,9 @@
 <div class="linux-spec-row"><span class="linux-spec-key">HOST</span><span class="linux-spec-val">LAB-LINUX-01 (VirtualBox)</span></div>
 <div class="linux-spec-row"><span class="linux-spec-key">OS</span><span class="linux-spec-val">Ubuntu Server</span></div>
 <div class="linux-spec-row"><span class="linux-spec-key">ACCESS</span><span class="linux-spec-val">OpenSSH :22 / host :2222</span></div>
-<div class="linux-spec-row"><span class="linux-spec-key">AULAS</span><span class="linux-spec-val">01–04 concluídas · 05 planejada</span></div>
-<div class="linux-spec-row"><span class="linux-spec-key">CHAMADOS</span><span class="linux-spec-val">001–009 documentados</span></div>
-<div class="linux-spec-row"><span class="linux-spec-key">STACK</span><span class="linux-spec-val">systemd · apt · bash · grep · ssh</span></div>
+<div class="linux-spec-row"><span class="linux-spec-key">AULAS</span><span class="linux-spec-val">01–05 concluídas (bloco base)</span></div>
+<div class="linux-spec-row"><span class="linux-spec-key">CHAMADOS</span><span class="linux-spec-val">001–010 documentados</span></div>
+<div class="linux-spec-row"><span class="linux-spec-key">STACK</span><span class="linux-spec-val">systemd · journalctl · apt · bash · ssh</span></div>
 <div class="linux-ansi-palette" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </div>
 </div>
@@ -89,7 +89,7 @@
 | 02 | [Usuários, grupos e permissões](aulas/aula-02-usuarios-grupos-permissoes.md) | Concluída |
 | 03 | [Arquivos e diretórios](aulas/aula-03-arquivos-e-diretorios.md) | Concluída |
 | 04 | [Processos, serviços e pacotes](aulas/aula-04-processos-servicos-pacotes.md) | Concluída |
-| 05 | Logs e diagnóstico | Planejada |
+| 05 | [Logs e diagnóstico](aulas/aula-05-logs-e-diagnostico.md) | Concluída |
 
 ### Aula 01 — Fundamentos Linux
 
@@ -114,6 +114,12 @@ Manipulação de arquivos, pesquisa de conteúdo, expressões regulares, redirec
 Monitoramento de processos, sinais e controle de jobs, gerenciamento de serviços com `systemd` e `journalctl`, e administração de pacotes com `apt`.
 
 [Consultar Aula 04 :material-arrow-right:](aulas/aula-04-processos-servicos-pacotes.md)
+
+### Aula 05 — Logs e diagnóstico
+
+Estrutura de logs no `/var/log`, severidades da RFC 5424, consultas combinadas no `journalctl`, leitura do kernel (`dmesg`), conversão de fuso UTC e diagnóstico integrado de incidentes.
+
+[Consultar Aula 05 :material-arrow-right:](aulas/aula-05-logs-e-diagnostico.md)
 
 ## Ambiente de laboratório
 
@@ -174,6 +180,7 @@ Os chamados documentam situações práticas relacionadas à administração de 
 | [007](chamados/chamado-007.md) | Investigação de permissões |
 | [008](chamados/chamado-008.md) | Coleta de evidências e análise de incidentes |
 | [009](chamados/chamado-009.md) | Diagnóstico de falha no serviço SSH após manutenção de configuração |
+| [010](chamados/chamado-010.md) | Diagnóstico integrado de incidentes e análise de logs |
 
 ## Destaque — Chamado 008
 
