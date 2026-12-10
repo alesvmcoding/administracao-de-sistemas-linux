@@ -1023,10 +1023,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#82-dificuldades-identificadas" class="md-nav__link">
+  <a href="#82-ações-de-desenvolvimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.2. Dificuldades identificadas
+        8.2. Ações de desenvolvimento
       
     </span>
   </a>
@@ -1034,21 +1034,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#83-ações-de-desenvolvimento" class="md-nav__link">
+  <a href="#83-evolução-observada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.3. Ações de desenvolvimento
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#84-evolução-observada" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.4. Evolução observada
+        8.3. Evolução observada
       
     </span>
   </a>
@@ -2048,10 +2037,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#82-dificuldades-identificadas" class="md-nav__link">
+  <a href="#82-ações-de-desenvolvimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.2. Dificuldades identificadas
+        8.2. Ações de desenvolvimento
       
     </span>
   </a>
@@ -2059,21 +2048,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#83-ações-de-desenvolvimento" class="md-nav__link">
+  <a href="#83-evolução-observada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.3. Ações de desenvolvimento
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#84-evolução-observada" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.4. Evolução observada
+        8.3. Evolução observada
       
     </span>
   </a>
@@ -2645,21 +2623,14 @@ Status: Concluída</p>
 <h2 id="8-evolução-do-aprendizado">8. Evolução do aprendizado<a class="headerlink" href="#8-evolução-do-aprendizado" title="Permanent link">&para;</a></h2>
 <h3 id="81-conhecimentos-iniciais">8.1. Conhecimentos iniciais<a class="headerlink" href="#81-conhecimentos-iniciais" title="Permanent link">&para;</a></h3>
 <p>Antes da Aula 05, os logs haviam sido explorados por arquivos de texto estáticos com <code>grep</code> na Aula 03 (<a href="../../chamados/chamado-008/">Chamado 008</a>) e por unidade isolada do <code>systemd</code> (<code>journalctl -xeu ssh</code>) na Aula 04 (<a href="../../chamados/chamado-009/">Chamado 009</a>).</p>
-<h3 id="82-dificuldades-identificadas">8.2. Dificuldades identificadas<a class="headerlink" href="#82-dificuldades-identificadas" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Inferir ausência de <code>/var/log/syslog</code> a partir de uma saída truncada por <code>head -n 25</code>.</li>
-<li>Diferenciar o homônimo <code>ext4 journal</code> (transações de sistema de arquivos) do serviço <code>systemd-journald</code>.</li>
-<li>Lembrar de cabeça todas as flags combinadas de <code>journalctl</code> (<code>-b</code> vs. <code>-b -1</code>, <code>-t</code> vs. <code>-u</code>, <code>-p</code>) junto com a conversão para UTC.</li>
-<li>Separar o horário real do evento no log do horário da coleta ao redigir o parecer final e evitar concluir recuperação da aplicação sem novo teste após o ajuste.</li>
-</ul>
-<h3 id="83-ações-de-desenvolvimento">8.3. Ações de desenvolvimento<a class="headerlink" href="#83-ações-de-desenvolvimento" title="Permanent link">&para;</a></h3>
+<h3 id="82-ações-de-desenvolvimento">8.2. Ações de desenvolvimento<a class="headerlink" href="#82-ações-de-desenvolvimento" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Inspeção real no <code>LAB-LINUX-01</code> das permissões do grupo <code>adm</code>, <code>sudo dmesg -T</code>, <code>--list-boots</code> e alertas de kernel.</li>
 <li>Adoção de uma sequência fixa de quatro perguntas para construir filtros no <code>journalctl</code> (<em>O quê? Qual boot? Qual janela em UTC? Qual gravidade + <code>--no-pager</code>?</em>).</li>
 <li>Triagem das 3 mensagens reais <code>vmwgfx</code> no boot da VM para distinguir ruído de hipervisor de incidentes operacionais.</li>
-<li>Execução integrada do <a href="../../chamados/chamado-010/">Chamado 010</a>, incluindo autocorreção de <code>-u</code> para <code>-t</code> e de buscas em <code>/var/log/syslog</code>.</li>
+<li>Execução integrada do <a href="../../chamados/chamado-010/">Chamado 010</a> com consulta combinada em <code>journalctl</code> e <code>/var/log/syslog</code>.</li>
 </ul>
-<h3 id="84-evolução-observada">8.4. Evolução observada<a class="headerlink" href="#84-evolução-observada" title="Permanent link">&para;</a></h3>
+<h3 id="83-evolução-observada">8.3. Evolução observada<a class="headerlink" href="#83-evolução-observada" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>

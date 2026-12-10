@@ -1021,10 +1021,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#103-dificuldade-de-acesso-remoto" class="md-nav__link">
+  <a href="#103-falha-de-acesso-remoto-via-ssh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        10.3. Dificuldade de acesso remoto
+        10.3. Falha de acesso remoto via SSH
       
     </span>
   </a>
@@ -1121,10 +1121,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#132-dificuldades-identificadas" class="md-nav__link">
+  <a href="#132-ações-de-desenvolvimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.2. Dificuldades identificadas
+        13.2. Ações de desenvolvimento
       
     </span>
   </a>
@@ -1132,10 +1132,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#133-ações-de-desenvolvimento" class="md-nav__link">
+  <a href="#133-evolução-observada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.3. Ações de desenvolvimento
+        13.3. Evolução observada
       
     </span>
   </a>
@@ -1143,21 +1143,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#134-evolução-observada" class="md-nav__link">
+  <a href="#134-resultado-do-aprendizado" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.4. Evolução observada
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#135-resultado-do-aprendizado" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13.5. Resultado do aprendizado
+        13.4. Resultado do aprendizado
       
     </span>
   </a>
@@ -2357,10 +2346,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#103-dificuldade-de-acesso-remoto" class="md-nav__link">
+  <a href="#103-falha-de-acesso-remoto-via-ssh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        10.3. Dificuldade de acesso remoto
+        10.3. Falha de acesso remoto via SSH
       
     </span>
   </a>
@@ -2457,10 +2446,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#132-dificuldades-identificadas" class="md-nav__link">
+  <a href="#132-ações-de-desenvolvimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.2. Dificuldades identificadas
+        13.2. Ações de desenvolvimento
       
     </span>
   </a>
@@ -2468,10 +2457,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#133-ações-de-desenvolvimento" class="md-nav__link">
+  <a href="#133-evolução-observada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.3. Ações de desenvolvimento
+        13.3. Evolução observada
       
     </span>
   </a>
@@ -2479,21 +2468,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#134-evolução-observada" class="md-nav__link">
+  <a href="#134-resultado-do-aprendizado" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.4. Evolução observada
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#135-resultado-do-aprendizado" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13.5. Resultado do aprendizado
+        13.4. Resultado do aprendizado
       
     </span>
   </a>
@@ -3302,9 +3280,7 @@ diretórios do sistema de arquivos Linux.</p>
 <li><strong>O serviço está ativo, habilitado e escutando na porta certa?</strong> (<code>systemctl status</code>/<code>is-active</code>/<code>is-enabled</code>, <code>sudo ss -tlnp</code>): separa falhas internas do serviço de falhas de rede/NAT.</li>
 </ol>
 <h2 id="10-troubleshooting">10. Troubleshooting<a class="headerlink" href="#10-troubleshooting" title="Permanent link">&para;</a></h2>
-<p>Esta seção documenta dificuldades encontradas durante
-o aprendizado e os conhecimentos adquiridos a partir
-da investigação e resolução dos problemas.</p>
+<p>Esta seção documenta cenários comuns de diagnóstico em laboratório e os procedimentos de investigação e resolução.</p>
 <h3 id="101-comando-cat-aparentemente-travado">10.1. Comando cat aparentemente travado<a class="headerlink" href="#101-comando-cat-aparentemente-travado" title="Permanent link">&para;</a></h3>
 <p><strong>Sintoma</strong></p>
 <p>O terminal permaneceu aguardando uma ação após a
@@ -3331,9 +3307,9 @@ comandos antes de considerar uma falha no sistema.</p>
 <p>Compreensão da estrutura dos comandos systemctl:</p>
 <div class="language-text highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>systemctl ACAO SERVICO
 </code></pre></div>
-<h3 id="103-dificuldade-de-acesso-remoto">10.3. Dificuldade de acesso remoto<a class="headerlink" href="#103-dificuldade-de-acesso-remoto" title="Permanent link">&para;</a></h3>
+<h3 id="103-falha-de-acesso-remoto-via-ssh">10.3. Falha de acesso remoto via SSH<a class="headerlink" href="#103-falha-de-acesso-remoto-via-ssh" title="Permanent link">&para;</a></h3>
 <p><strong>Sintoma</strong></p>
-<p>Dificuldade inicial para estabelecer uma conexão SSH
+<p>Falha ao estabelecer uma conexão SSH
 com o servidor virtualizado.</p>
 <p><strong>Pontos analisados</strong></p>
 <ul>
@@ -3475,16 +3451,7 @@ não uma certificação profissional.</p>
 <p>O início da trilha foi direcionado à familiarização
 com o terminal Linux, identificação do ambiente e
 execução de comandos administrativos fundamentais.</p>
-<h3 id="132-dificuldades-identificadas">13.2. Dificuldades identificadas<a class="headerlink" href="#132-dificuldades-identificadas" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Interpretação dos indicadores de memória.</li>
-<li>Identificação de processos em execução.</li>
-<li>Diferenciação entre serviços ativos e habilitados.</li>
-<li>Compreensão dos comandos <code>apt update</code> e <code>apt upgrade</code>.</li>
-<li>Sintaxe dos comandos administrativos.</li>
-<li>Configuração do acesso remoto em ambiente virtualizado.</li>
-</ul>
-<h3 id="133-ações-de-desenvolvimento">13.3. Ações de desenvolvimento<a class="headerlink" href="#133-ações-de-desenvolvimento" title="Permanent link">&para;</a></h3>
+<h3 id="132-ações-de-desenvolvimento">13.2. Ações de desenvolvimento<a class="headerlink" href="#132-ações-de-desenvolvimento" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Revisão dos conceitos fundamentais.</li>
 <li>Repetição dos procedimentos em laboratório.</li>
@@ -3494,7 +3461,7 @@ execução de comandos administrativos fundamentais.</p>
 <li>Consolidação dos conhecimentos por meio de
   exercícios teóricos e práticos.</li>
 </ul>
-<h3 id="134-evolução-observada">13.4. Evolução observada<a class="headerlink" href="#134-evolução-observada" title="Permanent link">&para;</a></h3>
+<h3 id="133-evolução-observada">13.3. Evolução observada<a class="headerlink" href="#133-evolução-observada" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3545,8 +3512,8 @@ execução de comandos administrativos fundamentais.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="135-resultado-do-aprendizado">13.5. Resultado do aprendizado<a class="headerlink" href="#135-resultado-do-aprendizado" title="Permanent link">&para;</a></h3>
-<p>Esta etapa consolidou a identificação de servidores, análise de memória (<code>available</code>) e disco, diagnóstico em camadas de rede e configuração básica de SSH e <code>systemd</code>. As dificuldades iniciais com sintaxe e leitura de indicadores foram tratadas com prática em laboratório e revisão.</p>
+<h3 id="134-resultado-do-aprendizado">13.4. Resultado do aprendizado<a class="headerlink" href="#134-resultado-do-aprendizado" title="Permanent link">&para;</a></h3>
+<p>Esta etapa consolidou a identificação de servidores, análise de memória (<code>available</code>) e disco, diagnóstico em camadas de rede e configuração básica de SSH e <code>systemd</code>.</p>
 <h2 id="14-observação-documental">14. Observação documental<a class="headerlink" href="#14-observação-documental" title="Permanent link">&para;</a></h2>
 <p>Os chamados 001 e 002 foram reconstruídos
 retrospectivamente com base nos conteúdos estudados

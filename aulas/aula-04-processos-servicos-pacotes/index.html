@@ -1117,10 +1117,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#82-dificuldades-identificadas" class="md-nav__link">
+  <a href="#82-ações-de-desenvolvimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.2. Dificuldades identificadas
+        8.2. Ações de desenvolvimento
       
     </span>
   </a>
@@ -1128,21 +1128,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#83-ações-de-desenvolvimento" class="md-nav__link">
+  <a href="#83-evolução-observada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.3. Ações de desenvolvimento
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#84-evolução-observada" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.4. Evolução observada
+        8.3. Evolução observada
       
     </span>
   </a>
@@ -2298,10 +2287,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#82-dificuldades-identificadas" class="md-nav__link">
+  <a href="#82-ações-de-desenvolvimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.2. Dificuldades identificadas
+        8.2. Ações de desenvolvimento
       
     </span>
   </a>
@@ -2309,21 +2298,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#83-ações-de-desenvolvimento" class="md-nav__link">
+  <a href="#83-evolução-observada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.3. Ações de desenvolvimento
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#84-evolução-observada" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8.4. Evolução observada
+        8.3. Evolução observada
       
     </span>
   </a>
@@ -3470,21 +3448,14 @@ Status: Concluída</p>
 <h2 id="8-evolução-do-aprendizado">8. Evolução do aprendizado<a class="headerlink" href="#8-evolução-do-aprendizado" title="Permanent link">&para;</a></h2>
 <h3 id="81-conhecimentos-iniciais">8.1. Conhecimentos iniciais<a class="headerlink" href="#81-conhecimentos-iniciais" title="Permanent link">&para;</a></h3>
 <p>Antes desta aula, o gerenciamento de pacotes e serviços havia sido introduzido de forma básica na Aula 01 para viabilizar o acesso remoto via OpenSSH. A Aula 04 aprofundou a visão de execução interna do Linux, conectando processos, sinais, gerenciamento de unidades pelo <code>systemd</code>, leitura de logs por serviço e manutenção segura de pacotes.</p>
-<h3 id="82-dificuldades-identificadas">8.2. Dificuldades identificadas<a class="headerlink" href="#82-dificuldades-identificadas" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Diferenciar conceitualmente <code>daemon</code> (processo em execução) e <code>unit</code> (definição controlada pelo <code>systemd</code>).</li>
-<li>Lembrar de consultar os logs da unidade com <code>journalctl</code> antes de tentar reiniciar um serviço em falha após mudança de configuração.</li>
-<li>Distinguir na prática quando <code>reload</code> é preferível a <code>restart</code> em serviços ativos.</li>
-<li>Compreender que <code>apt remove</code> mantém arquivos de configuração e não remove automaticamente pacotes órfãos sem <code>apt autoremove</code>.</li>
-</ul>
-<h3 id="83-ações-de-desenvolvimento">8.3. Ações de desenvolvimento<a class="headerlink" href="#83-ações-de-desenvolvimento" title="Permanent link">&para;</a></h3>
+<h3 id="82-ações-de-desenvolvimento">8.2. Ações de desenvolvimento<a class="headerlink" href="#82-ações-de-desenvolvimento" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Prática direta no <code>LAB-LINUX-01</code> com comandos de inspeção de processos, controle de jobs e envio de sinais.</li>
 <li>Leitura guiada de saída real do <code>journalctl -u ssh -n 15 --no-pager</code> correlacionando sinal <code>SIGTERM</code>, evento de boot e autenticação de <code>lab_user</code>.</li>
 <li>Exercício prático e simulação de incidente no <code>ssh.service</code> consolidando o Módulo 02.</li>
 <li>Teste prático de instalação e remoção do pacote <code>tree</code>, observando etapas do <code>apt</code>/<code>dpkg</code> e avisos de dependências.</li>
 </ul>
-<h3 id="84-evolução-observada">8.4. Evolução observada<a class="headerlink" href="#84-evolução-observada" title="Permanent link">&para;</a></h3>
+<h3 id="83-evolução-observada">8.3. Evolução observada<a class="headerlink" href="#83-evolução-observada" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>

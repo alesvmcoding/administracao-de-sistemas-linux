@@ -2109,7 +2109,7 @@
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>journalctl<span class="w"> </span>-b<span class="w"> </span>-t<span class="w"> </span>app-saipher<span class="w"> </span>--no-pager
 </code></pre></div>
 <p><strong>Solução / Orientação técnica</strong></p>
-<p>Usar <code>-t</code> (<code>SYSLOG_IDENTIFIER</code>) para eventos enviados com <code>logger -t</code>, reservando <code>-u</code> apenas para units do <code>systemd</code>. (Também foram corrigidos na prática um erro de digitação <code>app=saipher</code> por <code>app-saipher</code> e o caminho <code>lab_chamado_10</code> por <code>lab_chamado_010</code>.)</p>
+<p>Usar <code>-t</code> (<code>SYSLOG_IDENTIFIER</code>) para eventos enviados com <code>logger -t</code>, reservando <code>-u</code> apenas para units do <code>systemd</code>.</p>
 <p><strong>Aprendizado</strong></p>
 <p>Inspecionar o conteúdo e a contagem de linhas (<code>wc -l</code>) logo após redirecionar evita arquivar saídas vazias ou mensagens <code>-- No entries --</code> como evidência válida.</p>
 <h3 id="82-grep--e-errorwarning-no-varlogsyslog-sem-retornar-os-eventos-do-cenário">8.2. <code>grep -E "ERROR|WARNING"</code> no <code>/var/log/syslog</code> sem retornar os eventos do cenário<a class="headerlink" href="#82-grep--e-errorwarning-no-varlogsyslog-sem-retornar-os-eventos-do-cenário" title="Permanent link">&para;</a></h3>
@@ -2125,7 +2125,7 @@
 <p>Prioridades numéricas estruturadas no <code>journald</code> são mais confiáveis que buscas textuais por palavras-chave genéricas.</p>
 <h3 id="83-precisão-de-linha-do-tempo-e-afirmações-sem-teste-pós-correção-no-parecer">8.3. Precisão de linha do tempo e afirmações sem teste pós-correção no parecer<a class="headerlink" href="#83-precisão-de-linha-do-tempo-e-afirmações-sem-teste-pós-correção-no-parecer" title="Permanent link">&para;</a></h3>
 <p><strong>Sintoma</strong></p>
-<p>O rascunho inicial do parecer registrou o horário da coleta (<code>21:51:12 UTC</code>) no lugar do horário dos eventos (<code>21:48:19 UTC</code>) e concluiu que a aplicação voltou a gravar sem um novo teste pós-ajuste.</p>
+<p>Registrar o horário da coleta (<code>21:51:12 UTC</code>) no lugar do horário dos eventos no log (<code>21:48:19 UTC</code>) ou declarar normalização sem teste pós-ajuste compromete a linha do tempo e a rastreabilidade do incidente.</p>
 <p><strong>Solução / Orientação técnica</strong></p>
 <p>Separar claramente o horário do incidente nos logs (<code>21:48:19 UTC</code>) do horário da coleta (<code>21:51:12 UTC</code>), incluir as linhas literais do erro no corpo do parecer e registrar o status real após o <code>chmod 750</code>: permissão ajustada, aguardando validação de nova gravação pela aplicação.</p>
 <p><strong>Aprendizado</strong></p>
