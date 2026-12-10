@@ -443,9 +443,7 @@ Ao encerrar esta etapa, o modelo mental consolidado para qualquer atendimento in
 
 ## 10. Troubleshooting
 
-Esta seção documenta dificuldades encontradas durante
-o aprendizado e os conhecimentos adquiridos a partir
-da investigação e resolução dos problemas.
+Esta seção documenta cenários comuns de diagnóstico em laboratório e os procedimentos de investigação e resolução.
 
 ### 10.1. Comando cat aparentemente travado
 
@@ -495,11 +493,11 @@ Compreensão da estrutura dos comandos systemctl:
 systemctl ACAO SERVICO
 ```
 
-### 10.3. Dificuldade de acesso remoto
+### 10.3. Falha de acesso remoto via SSH
 
 **Sintoma**
 
-Dificuldade inicial para estabelecer uma conexão SSH
+Falha ao estabelecer uma conexão SSH
 com o servidor virtualizado.
 
 **Pontos analisados**
@@ -628,16 +626,7 @@ O início da trilha foi direcionado à familiarização
 com o terminal Linux, identificação do ambiente e
 execução de comandos administrativos fundamentais.
 
-### 13.2. Dificuldades identificadas
-
-- Interpretação dos indicadores de memória.
-- Identificação de processos em execução.
-- Diferenciação entre serviços ativos e habilitados.
-- Compreensão dos comandos `apt update` e `apt upgrade`.
-- Sintaxe dos comandos administrativos.
-- Configuração do acesso remoto em ambiente virtualizado.
-
-### 13.3. Ações de desenvolvimento
+### 13.2. Ações de desenvolvimento
 
 - Revisão dos conceitos fundamentais.
 - Repetição dos procedimentos em laboratório.
@@ -647,7 +636,7 @@ execução de comandos administrativos fundamentais.
 - Consolidação dos conhecimentos por meio de
   exercícios teóricos e práticos.
 
-### 13.4. Evolução observada
+### 13.3. Evolução observada
 
 | Conhecimento | Evolução |
 |---|---|
@@ -662,9 +651,9 @@ execução de comandos administrativos fundamentais.
 | SSH | Configuração e uso de acesso remoto |
 | Troubleshooting | Investigação de erros de sintaxe e configuração |
 
-### 13.5. Resultado do aprendizado
+### 13.4. Resultado do aprendizado
 
-Esta etapa consolidou a identificação de servidores, análise de memória (`available`) e disco, diagnóstico em camadas de rede e configuração básica de SSH e `systemd`. As dificuldades iniciais com sintaxe e leitura de indicadores foram tratadas com prática em laboratório e revisão.
+Esta etapa consolidou a identificação de servidores, análise de memória (`available`) e disco, diagnóstico em camadas de rede e configuração básica de SSH e `systemd`.
 
 ## 14. Observação documental
 

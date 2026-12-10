@@ -341,21 +341,14 @@ Simulação prática executada ao final da Aula 05 no `LAB-LINUX-01`, integrando
 
 Antes da Aula 05, os logs haviam sido explorados por arquivos de texto estáticos com `grep` na Aula 03 ([Chamado 008](../chamados/chamado-008.md)) e por unidade isolada do `systemd` (`journalctl -xeu ssh`) na Aula 04 ([Chamado 009](../chamados/chamado-009.md)).
 
-### 8.2. Dificuldades identificadas
-
-- Inferir ausência de `/var/log/syslog` a partir de uma saída truncada por `head -n 25`.
-- Diferenciar o homônimo `ext4 journal` (transações de sistema de arquivos) do serviço `systemd-journald`.
-- Lembrar de cabeça todas as flags combinadas de `journalctl` (`-b` vs. `-b -1`, `-t` vs. `-u`, `-p`) junto com a conversão para UTC.
-- Separar o horário real do evento no log do horário da coleta ao redigir o parecer final e evitar concluir recuperação da aplicação sem novo teste após o ajuste.
-
-### 8.3. Ações de desenvolvimento
+### 8.2. Ações de desenvolvimento
 
 - Inspeção real no `LAB-LINUX-01` das permissões do grupo `adm`, `sudo dmesg -T`, `--list-boots` e alertas de kernel.
 - Adoção de uma sequência fixa de quatro perguntas para construir filtros no `journalctl` (*O quê? Qual boot? Qual janela em UTC? Qual gravidade + `--no-pager`?*).
 - Triagem das 3 mensagens reais `vmwgfx` no boot da VM para distinguir ruído de hipervisor de incidentes operacionais.
-- Execução integrada do [Chamado 010](../chamados/chamado-010.md), incluindo autocorreção de `-u` para `-t` e de buscas em `/var/log/syslog`.
+- Execução integrada do [Chamado 010](../chamados/chamado-010.md) com consulta combinada em `journalctl` e `/var/log/syslog`.
 
-### 8.4. Evolução observada
+### 8.3. Evolução observada
 
 | Conhecimento | Evolução |
 |---|---|

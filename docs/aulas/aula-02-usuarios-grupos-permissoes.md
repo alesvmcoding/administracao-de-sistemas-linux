@@ -528,9 +528,7 @@ Em ambientes corporativos, avaliar também:
 
 ## 8. Troubleshooting
 
-Esta seção documenta dificuldades encontradas durante
-os laboratórios, os procedimentos de investigação
-e os conhecimentos adquiridos.
+Esta seção documenta cenários comuns de diagnóstico em laboratório, os procedimentos de investigação e os aprendizados técnicos.
 
 ### 8.1. Falha de autenticação sudo
 
@@ -992,18 +990,7 @@ de usuários e grupos no Linux, avançando progressivamente
 para o gerenciamento de permissões, proprietários
 e controle de acessos.
 
-### 11.2. Principais dificuldades identificadas
-
-- Diferenciar grupos principais e suplementares.
-- Memorizar os parâmetros `-g`, `-G` e `-aG`.
-- Interpretar permissões de diretórios.
-- Compreender a exclusão de arquivos sem permissão
-  de escrita no próprio arquivo.
-- Diferenciar bloqueio de senha e expiração de conta.
-- Validar completamente a revogação de acessos.
-- Utilizar caminhos corretos durante os testes.
-
-### 11.3. Ações de desenvolvimento
+### 11.2. Ações de desenvolvimento
 
 - Revisão dos conceitos fundamentais.
 - Repetição dos procedimentos administrativos.
@@ -1014,7 +1001,7 @@ e controle de acessos.
 - Validação prática das soluções.
 - Registro dos conhecimentos adquiridos.
 
-### 11.4. Evolução observada
+### 11.3. Evolução observada
 
 | Conhecimento | Evolução |
 |---|---|
@@ -1031,7 +1018,7 @@ e controle de acessos.
 | Auditoria | Preservação de dados durante a revogação |
 | Troubleshooting | Investigação de erros de acesso e configuração |
 
-### 11.5. Conhecimentos consolidados nos laboratórios
+### 11.4. Conhecimentos consolidados nos laboratórios
 
 - Associação de usuários a grupos suplementares.
 - Configuração de proprietários e permissões.

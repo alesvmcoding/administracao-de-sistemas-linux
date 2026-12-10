@@ -134,7 +134,7 @@ Esta seção reúne problemas identificados durante as atividades da Aula 03 e d
 | ARQ-017 | Alteração da sequência cronológica dos eventos | Análise de logs |
 | ARQ-018 | Quantidade incorreta de linhas no head e tail | Sintaxe |
 | ARQ-019 | Falha ao retornar ao diretório anterior | Navegação |
-| ARQ-020 | Dificuldade na listagem recursiva | Navegação |
+| ARQ-020 | Listagem recursiva de diretórios | Navegação |
 
 !!! info "Aplicabilidade"
     Os procedimentos apresentados foram desenvolvidos ou discutidos em ambiente de laboratório.
@@ -1184,7 +1184,7 @@ Respeitar a separação entre o comando e seus argumentos.
 
 ---
 
-### ARQ-020 — Dificuldade na listagem recursiva
+### ARQ-020 — Listagem recursiva de diretórios
 
 **Categoria:** Navegação.
 

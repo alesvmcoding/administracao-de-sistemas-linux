@@ -594,21 +594,14 @@ As competências acima representam os conteúdos estudados e praticados nesta et
 
 Antes desta aula, o gerenciamento de pacotes e serviços havia sido introduzido de forma básica na Aula 01 para viabilizar o acesso remoto via OpenSSH. A Aula 04 aprofundou a visão de execução interna do Linux, conectando processos, sinais, gerenciamento de unidades pelo `systemd`, leitura de logs por serviço e manutenção segura de pacotes.
 
-### 8.2. Dificuldades identificadas
-
-- Diferenciar conceitualmente `daemon` (processo em execução) e `unit` (definição controlada pelo `systemd`).
-- Lembrar de consultar os logs da unidade com `journalctl` antes de tentar reiniciar um serviço em falha após mudança de configuração.
-- Distinguir na prática quando `reload` é preferível a `restart` em serviços ativos.
-- Compreender que `apt remove` mantém arquivos de configuração e não remove automaticamente pacotes órfãos sem `apt autoremove`.
-
-### 8.3. Ações de desenvolvimento
+### 8.2. Ações de desenvolvimento
 
 - Prática direta no `LAB-LINUX-01` com comandos de inspeção de processos, controle de jobs e envio de sinais.
 - Leitura guiada de saída real do `journalctl -u ssh -n 15 --no-pager` correlacionando sinal `SIGTERM`, evento de boot e autenticação de `lab_user`.
 - Exercício prático e simulação de incidente no `ssh.service` consolidando o Módulo 02.
 - Teste prático de instalação e remoção do pacote `tree`, observando etapas do `apt`/`dpkg` e avisos de dependências.
 
-### 8.4. Evolução observada
+### 8.3. Evolução observada
 
 | Conhecimento | Evolução |
 |---|---|

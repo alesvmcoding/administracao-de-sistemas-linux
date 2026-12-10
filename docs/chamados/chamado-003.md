@@ -169,7 +169,7 @@ Não foi recuperada uma transcrição integral dos comandos e resultados associa
 
 ### 8.1. Criação de grupos
 
-**Dificuldade identificada**
+**Cenário técnico**
 
 Diferenciar a criação de um grupo da associação de um usuário a um grupo existente.
 

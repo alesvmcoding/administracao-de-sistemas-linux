@@ -743,20 +743,13 @@ flowchart TD
 
 A aula partiu da estrutura básica de diretórios e permissões estudada nas Aulas 01 e 02, avançando para manipulação segura de arquivos, pesquisa avançada, filtros textuais e organização de evidências em incidentes.
 
-### 10.2. Dificuldades identificadas
-
-- Diferenciar o uso de `-type` e `-name` no `find` e compreender o atraso de indexação do `locate`.
-- Proteger o operador `|` com aspas em expressões regulares estendidas no `grep -E`.
-- Evitar sobrescritas indevidas, direcionamentos para diretórios e duplicação de registros com `>>`.
-- Manter a padronização rigorosa de nomes de relatórios e separar evidências de saídas de análise.
-
-### 10.3. Ações de desenvolvimento
+### 10.2. Ações de desenvolvimento
 
 - Execução prática dos exercícios em `~/lab_arquivos` após reconstrução do laboratório.
 - Consulta sistemática ao `--help` e `man` diante de dúvidas de parâmetros (como `ls -R` e `wc -l`).
 - Aplicação integrada na simulação do Chamado 008, com validação de contagens (`wc -l`) e integridade (`diff` + `echo $?`).
 
-### 10.4. Evolução observada
+### 10.3. Evolução observada
 
 | Conhecimento | Evolução |
 |---|---|

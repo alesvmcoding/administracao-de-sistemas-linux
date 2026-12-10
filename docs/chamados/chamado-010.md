@@ -175,7 +175,7 @@ journalctl -b -t app-saipher --no-pager
 
 **Solução / Orientação técnica**
 
-Usar `-t` (`SYSLOG_IDENTIFIER`) para eventos enviados com `logger -t`, reservando `-u` apenas para units do `systemd`. (Também foram corrigidos na prática um erro de digitação `app=saipher` por `app-saipher` e o caminho `lab_chamado_10` por `lab_chamado_010`.)
+Usar `-t` (`SYSLOG_IDENTIFIER`) para eventos enviados com `logger -t`, reservando `-u` apenas para units do `systemd`.
 
 **Aprendizado**
 
@@ -206,7 +206,7 @@ Prioridades numéricas estruturadas no `journald` são mais confiáveis que busc
 
 **Sintoma**
 
-O rascunho inicial do parecer registrou o horário da coleta (`21:51:12 UTC`) no lugar do horário dos eventos (`21:48:19 UTC`) e concluiu que a aplicação voltou a gravar sem um novo teste pós-ajuste.
+Registrar o horário da coleta (`21:51:12 UTC`) no lugar do horário dos eventos no log (`21:48:19 UTC`) ou declarar normalização sem teste pós-ajuste compromete a linha do tempo e a rastreabilidade do incidente.
 
 **Solução / Orientação técnica**
 

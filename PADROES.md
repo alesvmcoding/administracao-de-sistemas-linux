@@ -26,7 +26,7 @@ Este documento define a estrutura padrão de todos os arquivos Markdown do repos
    - Nós Mermaid que contenham espaços, barras (`/`) ou travessões/hífens (`-`, `—`) devem usar aspas duplas: `A["Ubuntu Server — LAB-LINUX-01"]`.
 6. **Integridade documental e privacidade:**
    - Nunca fabricar ou simular saídas de terminal como se fossem evidências reais.
-   - Nunca publicar notas, pontuações ou resultados de avaliações pessoais na documentação pública do repositório ou do portal MkDocs (esses registros pertencem exclusivamente ao ambiente privado de estudos).
+   - Nunca publicar notas, pontuações, resultados de avaliações pessoais ou dificuldades pessoais de aprendizagem na documentação pública do repositório ou do portal MkDocs (esses registros pertencem exclusivamente ao ambiente privado de estudos).
    - Diferenciar explicitamente **informações recuperadas/evidências reais** de **procedimentos técnicos de referência**.
    - Classificação única de `Status documental` para chamados:
      - `Em andamento` — atividade em execução.
@@ -131,9 +131,8 @@ Resumo do cenário e conhecimentos relacionados.
 ## 6. Evolução do aprendizado
 
 ### 6.1. Conhecimentos iniciais
-### 6.2. Dificuldades identificadas
-### 6.3. Ações de desenvolvimento
-### 6.4. Evolução observada
+### 6.2. Ações de desenvolvimento
+### 6.3. Evolução observada
 
 | Conhecimento | Evolução |
 |---|---|
